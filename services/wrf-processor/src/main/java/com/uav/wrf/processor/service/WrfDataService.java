@@ -439,10 +439,6 @@ public class WrfDataService {
             }
 
             Map<String, Object> payload = asMapOrNull(parsed.get("payload"));
-            Map<String, Object> risk = asMapOrNull(parsed.get("risk"));
-            Map<String, Object> turbulence = asMapOrNull(risk == null ? null : risk.get("turbulence"));
-            Map<String, Object> visibility = asMapOrNull(risk == null ? null : risk.get("visibility"));
-            Map<String, Object> summary = asMapOrNull(risk == null ? null : risk.get("summary"));
 
             Map<String, Object> statistics = new HashMap<>();
             statistics.put("fileId", fileId);
@@ -460,23 +456,26 @@ public class WrfDataService {
             statistics.put("turbulence_tke",
                     basicStats(flattenNumbers(payload == null ? null : payload.get("tke")), 0.0, "m2 s-2"));
 
-            Map<String, Object> visStats = new HashMap<>();
-            putIfNotNull(visStats, "min", numOrNull(visibility == null ? null : visibility.get("visibility_min_m")));
-            putIfNotNull(visStats, "mean", numOrNull(visibility == null ? null : visibility.get("visibility_mean_m")));
-            visStats.put("unit", "m");
-            statistics.put("visibility_m", visStats);
-
-            Map<String, Object> lightning = new HashMap<>();
-            putIfNotNull(lightning, "risk_score", numOrNull(summary == null ? null : summary.get("risk_score")));
-            if (summary != null && summary.get("risk_level") != null) {
-                lightning.put("risk_level", summary.get("risk_level"));
+            // ★ 2026-11-28：三个风险块直接复用 /turbulence、/visibility、/lightning-risk 的同一套计算，
+            //   避免 /stats 与专用端点给出两套量纲（曾把整体 risk_score(0~1) 误标成闪电风险）。
+            Optional<WrfRisk> riskOptional = loadRisk(file);
+            if (riskOptional.isPresent()) {
+                WrfRisk risk = riskOptional.get();
+                int heightM = height instanceof Number ? ((Number) height).intValue() : 100;
+                statistics.put("turbulence",
+                        WrfRiskMetrics.turbulence(risk.tkeMean, risk.tkeMax, risk.tkeMin,
+                                risk.dissipationRate, heightM));
+                statistics.put("visibility",
+                        WrfRiskMetrics.visibility(risk.visibilityMinM, risk.visibilityMeanM,
+                                risk.extinctionCoefficient, risk.surfaceTemperatureC,
+                                risk.surfaceHumidityPercent));
+                statistics.put("lightning_risk",
+                        WrfRiskMetrics.lightningRisk(risk.capeMax, risk.capeMean, risk.cinMin,
+                                risk.lclMean, risk.lfcMean));
+                statistics.put("riskDataSource", risk.dataSource);
+            } else {
+                statistics.put("riskNote", "解析器未返回 risk 块，湍流/能见度/闪电未计算");
             }
-            statistics.put("lightning_risk", lightning);
-
-            Map<String, Object> turbSummary = new HashMap<>();
-            putIfNotNull(turbSummary, "tke_mean", numOrNull(turbulence == null ? null : turbulence.get("tke_mean")));
-            putIfNotNull(turbSummary, "tke_max", numOrNull(turbulence == null ? null : turbulence.get("tke_max")));
-            statistics.put("parser_turbulence", turbSummary);
 
             return Map.of("success", true, "data", statistics);
         } catch (Exception e) {
