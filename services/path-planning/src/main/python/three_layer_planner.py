@@ -23,6 +23,20 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+# ★ 2026-11-28（19 条之条 19）：续航冗余。
+#   旧实现直接把 max_endurance 当可用续航，没有任何安全余量；
+#   现在按"保留 15%（可配 15%–20%）最大续航"作为预留，可用续航 =
+#   max_endurance * (1 - ratio)。环境变量 PLANNING_ENDURANCE_REDUNDANCY 可调。
+ENDURANCE_REDUNDANCY_RATIO = float(
+    os.environ.get('PLANNING_ENDURANCE_REDUNDANCY', '0.15'))
+ENDURANCE_REDUNDANCY_RATIO = min(0.20, max(0.15, ENDURANCE_REDUNDANCY_RATIO))
+
+
+def _emit(obj):
+    """★ 2026-11-28：结果只走 stdout（Java 侧解析 stdout），日志仍走 stderr。"""
+    print(json.dumps(obj, ensure_ascii=False, default=str), flush=True)
+
+
 # 尝试导入风险映射模块
 try:
     # 添加data-assimilation-platform的路径
@@ -116,7 +130,10 @@ class Drone:
         self.max_endurance = max_endurance
         self.max_speed = max_speed
         self.current_payload = 0.0
-        self.current_endurance = max_endurance
+        # ★ 条 19：可用续航 = 最大续航 × (1 - 冗余比例)，预留部分不可用于任务分配。
+        self.endurance_redundancy_ratio = ENDURANCE_REDUNDANCY_RATIO
+        self.usable_endurance = max_endurance * (1.0 - ENDURANCE_REDUNDANCY_RATIO)
+        self.current_endurance = self.usable_endurance
 
 
 class Task:
@@ -199,7 +216,10 @@ class VRPTWPlanner:
                     'tasks': [],
                     'total_distance': 0,
                     'total_time': 0,
-                    'total_payload': 0
+                    'total_payload': 0,
+                    'max_endurance': drone.max_endurance,
+                    'usable_endurance': round(drone.usable_endurance, 2),
+                    'endurance_redundancy_ratio': drone.endurance_redundancy_ratio
                 }
 
                 current_location = (0, 0)  # 假设基地位置
@@ -266,7 +286,12 @@ class VRPTWPlanner:
             result = {
                 'success': True,
                 'routes': routes,
-                'unassigned_tasks': [task.id for task in unassigned_tasks]
+                'unassigned_tasks': [task.id for task in unassigned_tasks],
+                'endurance_reserve': {
+                    'ratio': ENDURANCE_REDUNDANCY_RATIO,
+                    'policy': 'usable_endurance = max_endurance * (1 - ratio)',
+                    'note': '条 19 续航冗余；预留部分不参与任务分配'
+                }
             }
 
             # 缓存结果
@@ -1100,7 +1125,7 @@ def main():
     主函数
     """
     if len(sys.argv) < 2:
-        logger.info(json.dumps({
+        _emit(({
             'success': False,
             'error': '缺少命令参数'
         }))
@@ -1111,7 +1136,7 @@ def main():
     if command == 'vrptw':
         # VRPTW规划
         if len(sys.argv) < 3:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': '缺少输入数据'
             }))
@@ -1139,10 +1164,10 @@ def main():
 
             vrptw = VRPTWPlanner(drones, tasks, weather_data)
             result = vrptw.plan()
-            logger.info(json.dumps(result))
+            _emit((result))
 
         except Exception as e:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': str(e)
             }))
@@ -1150,7 +1175,7 @@ def main():
     elif command == 'astar':
         # A*规划
         if len(sys.argv) < 3:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': '缺少输入数据'
             }))
@@ -1180,10 +1205,10 @@ def main():
 
             a_star = AStarPlanner(weather_data, obstacles, no_fly_zones)
             result = a_star.plan(start, goal)
-            logger.info(json.dumps(result))
+            _emit((result))
 
         except Exception as e:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': str(e)
             }))
@@ -1191,7 +1216,7 @@ def main():
     elif command == 'dwa':
         # DWA规划
         if len(sys.argv) < 3:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': '缺少输入数据'
             }))
@@ -1214,10 +1239,10 @@ def main():
 
             dwa = DWAPlanner(weather_data, obstacles)
             result = dwa.plan(current_pose, goal)
-            logger.info(json.dumps(result))
+            _emit((result))
 
         except Exception as e:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': str(e)
             }))
@@ -1225,7 +1250,7 @@ def main():
     elif command == 'full':
         # 完整路径规划
         if len(sys.argv) < 3:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': '缺少输入数据'
             }))
@@ -1267,10 +1292,10 @@ def main():
 
             planner = ThreeLayerPlanner(drones, tasks, weather_data, obstacles, no_fly_zones)
             result = planner.plan()
-            logger.info(json.dumps(result))
+            _emit((result))
 
         except Exception as e:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': str(e)
             }))
@@ -1278,7 +1303,7 @@ def main():
     elif command == 'derrt':
         # DE-RRT*路径规划
         if len(sys.argv) < 3:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': '缺少输入数据'
             }))
@@ -1308,10 +1333,10 @@ def main():
 
             derrt_star = DERRTStarPlanner(weather_data, obstacles, no_fly_zones)
             result = derrt_star.plan(start, goal)
-            logger.info(json.dumps(result))
+            _emit((result))
 
         except Exception as e:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': str(e)
             }))
@@ -1319,7 +1344,7 @@ def main():
     elif command == 'replan':
         # 动态重规划
         if len(sys.argv) < 3:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': '缺少输入数据'
             }))
@@ -1367,16 +1392,16 @@ def main():
                 new_weather_data,
                 new_obstacles,
                 new_no_fly_zones)
-            logger.info(json.dumps(result))
+            _emit((result))
 
         except Exception as e:
-            logger.info(json.dumps({
+            _emit(({
                 'success': False,
                 'error': str(e)
             }))
 
     else:
-        logger.info(json.dumps({
+        _emit(({
             'success': False,
             'error': '未知命令'
         }))

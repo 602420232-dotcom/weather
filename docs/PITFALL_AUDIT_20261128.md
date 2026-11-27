@@ -59,3 +59,12 @@ docker exec trae-wrf-processor head -3 /app/python/wrf_processor.py   # 应是"�
 | 17 | 规划服务脚本路径失效 | `/api/planning/*` 500 `Script not in allowed list` / `Script file does not exist` | `planning.python-script: ${user.dir}/src/main/python/...` 在容器内不存在；且 invoker 白名单只认**文件名**不认绝对路径 | compose 设 `UAV_PYTHON_SCRIPT_PATH=/app/python`、`PLANNING_PYTHON_SCRIPT=three_layer_planner.py` |
 | 18 | `/api/planning/full` 契约不成立 | 数组形式的 `drones/tasks` 无法反序列化进 `Map` 字段；且 Java 发 `weatherData`，脚本读 `weather_data` | DTO 字段类型与脚本契约不一致 | DTO 改为 `Object` 忠实透传 + 键名规范化（controller） |
 | 19 | 超时/内存双重不足 | 30 s 超时；512M 限制下 Python 子进程被 SIGKILL（rc=137） | `uav.python.timeout` 默认 30 s；每架建 10 m 风险网格 | 超时设 180 s、内存上限提高；**根因（OOM）未解决**，见 perf 报告 |
+
+## 补充（2026-11-28，条 19 过程中新发现）
+
+| # | 坑 | 现象 | 根因 | 处理 |
+|---|---|---|---|---|
+| 20 | 规划脚本结果写进 stderr | `/api/planning/vrptw` 返回 `{"success":false,"error":"Failed to parse result","raw":""}` | 脚本用 `logger.info(json.dumps(result))`（日志走 stderr），Java 解析 stdout | 加 `_emit()` 把结果 print 到 stdout（20 处替换） |
+| 21 | 条 19 续航冗余缺失 | 规划直接把 `max_endurance` 当可用续航 | 无安全余量 | 新增 `usable_endurance = max_endurance × (1 − ratio)`，ratio 默认 15%（可配 15–20%），`/vrptw` 响应含 `endurance_reserve` |
+
+另：`/api/planning/vrptw` 实测 **0.48 s**（3 架/10 点），而 `/api/planning/full` 在 A*/RRT* 阶段即使 3 架/10 点也会 OOM —— 说明 OOM 是 `full` 的搜索阶段无界增长，与输入规模弱相关（已记入 perf 报告）。
