@@ -16,6 +16,17 @@ import os
 import logging
 import threading
 import concurrent.futures
+
+# ★ 2026-11-28（19 条之条 13）：熵权法多目标权重（原先 entropy_weight.py 是死代码）。
+try:
+    from entropy_weight import auto_assign_weights
+    ENTROPY_WEIGHT_AVAILABLE = True
+except Exception as _entropy_err:  # pragma: no cover
+    ENTROPY_WEIGHT_AVAILABLE = False
+    logger.warning("熵权法模块不可用，退回等权: %s", _entropy_err)
+
+    def auto_assign_weights(candidate_scores, objective_names):
+        return {n: 1.0 / len(objective_names) for n in objective_names}
 from typing import List, Dict, Optional, Tuple
 
 logging.basicConfig(
@@ -226,19 +237,47 @@ class VRPTWPlanner:
                 current_time = 0.0
 
                 while unassigned_tasks and drone.current_endurance > 0:
-                    # 选择最近的任务
-                    nearest_task = None
-                    min_distance = float('inf')
-
+                    # ★ 条 13：熵权法多目标选点（距离 / 飞行时间 / 载荷占用）
+                    candidates = []
                     for task in unassigned_tasks:
+                        if drone.current_payload + task.demand > drone.max_payload:
+                            continue
                         distance = self.calculate_distance(current_location, task.location)
-                        if (distance < min_distance and
-                                drone.current_payload + task.demand <= drone.max_payload):
-                            min_distance = distance
-                            nearest_task = task
-
-                    if not nearest_task:
+                        flight = self.calculate_time(distance, drone.max_speed)
+                        candidates.append({
+                            'task': task,
+                            'distance': distance,
+                            'time': flight,
+                            'payload_after': drone.current_payload + task.demand
+                        })
+                    if not candidates:
                         break
+
+                    objective_names = ['distance', 'time', 'payload_after']
+                    equal_weights = {n: 1.0 / len(objective_names) for n in objective_names}
+                    if len(candidates) == 1:
+                        # 熵权法要求 n>=2（1 行时 ln(1)=0 会除零），单候选直接等权。
+                        weights = equal_weights
+                    else:
+                        weights = auto_assign_weights(
+                            [{n: c[n] for n in objective_names} for c in candidates],
+                            objective_names)
+                        # 数值兜底：NaN / 负数 / 和不归一时退回等权。
+                        if (any((w != w) or w < 0 for w in weights.values())
+                                or abs(sum(weights.values()) - 1.0) > 1e-6):
+                            weights = equal_weights
+                    mins = {n: min(c[n] for c in candidates) for n in objective_names}
+                    maxs = {n: max(c[n] for c in candidates) for n in objective_names}
+
+                    def _normalize(value, name):
+                        span = maxs[name] - mins[name]
+                        return 0.0 if span < 1e-12 else (value - mins[name]) / span
+
+                    best = min(candidates, key=lambda c: sum(
+                        weights[n] * _normalize(c[n], n) for n in objective_names))
+                    nearest_task = best['task']
+                    min_distance = best['distance']
+                    route.setdefault('entropy_weight_steps', []).append(weights)
 
                     # 计算飞行时间
                     flight_time = self.calculate_time(min_distance, drone.max_speed)
@@ -281,12 +320,24 @@ class VRPTWPlanner:
                     route['total_time'] += return_time
                     drone.current_endurance -= return_time
 
+                steps = route.pop('entropy_weight_steps', None)
+                if steps:
+                    route['entropy_weights'] = {
+                        name: round(sum(step[name] for step in steps) / len(steps), 4)
+                        for name in steps[0]
+                    }
+
                 routes.append(route)
 
             result = {
                 'success': True,
                 'routes': routes,
                 'unassigned_tasks': [task.id for task in unassigned_tasks],
+                'entropy_weighting': {
+                    'enabled': ENTROPY_WEIGHT_AVAILABLE,
+                    'objectives': ['distance', 'time', 'payload_after'],
+                    'method': 'entropy weight (entropy_weight.py), min-max normalized before scoring'
+                },
                 'endurance_reserve': {
                     'ratio': ENDURANCE_REDUNDANCY_RATIO,
                     'policy': 'usable_endurance = max_endurance * (1 - ratio)',
