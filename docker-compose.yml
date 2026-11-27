@@ -23,6 +23,7 @@ services:
       - SPRING_DATA_REDIS_PORT=6379
       - SPRING_DATA_REDIS_PASSWORD=UavRedis2024!
       - UAV_JWT_SECRET=${JWT_SECRET}
+      - JWT_SECRET=${JWT_SECRET}
     restart: always
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8088/actuator/health"]
@@ -52,6 +53,7 @@ services:
       SPRING_MAIN_ALLOW_BEAN_DEFINITION_OVERRIDING: "true"
       SPRING_DATASOURCE_HIKARI_INITIALIZATION_FAIL_TIMEOUT: "-1"
       UAV_JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET}
       UAV_SECURITY_ACTUATOR_PUBLIC: "true"
       SPRING_DATA_REDIS_HOST: uav-redis
       SPRING_DATA_REDIS_PORT: 6379
@@ -92,6 +94,7 @@ services:
       SPRING_MAIN_ALLOW_BEAN_DEFINITION_OVERRIDING: "true"
       SPRING_DATASOURCE_HIKARI_INITIALIZATION_FAIL_TIMEOUT: "-1"
       UAV_JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET}
       SPRING_DATA_REDIS_HOST: uav-redis
       SPRING_DATA_REDIS_PORT: 6379
       SPRING_DATA_REDIS_PASSWORD: UavRedis2024!
@@ -133,6 +136,7 @@ services:
       SPRING_DATA_REDIS_PORT: 6379
       SPRING_DATA_REDIS_PASSWORD: UavRedis2024!
       UAV_JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET}
       UAV_SECURITY_ACTUATOR_PUBLIC: "true"
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
       SPRING_DATASOURCE_URL: jdbc:mysql://uav-mysql:3306/meteor_forecast?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
@@ -171,6 +175,7 @@ services:
       SPRING_DATA_REDIS_PASSWORD: UavRedis2024!
       SPRING_DATASOURCE_HIKARI_INITIALIZATION_FAIL_TIMEOUT: "-1"
       UAV_JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET}
       UAV_SECURITY_ACTUATOR_PUBLIC: "true"
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
       SPRING_DATASOURCE_URL: jdbc:mysql://uav-mysql:3306/path_planning?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
@@ -215,6 +220,7 @@ services:
       NACOS_SERVER: uav-nacos:8848
       SERVICES_WRF_PROCESSOR_URL: http://trae-wrf-processor:8081/api/wrf
       UAV_JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET}
       UAV_SECURITY_ACTUATOR_PUBLIC: "true"
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
       SERVICES_DATA_ASSIMILATION_URL: http://trae-data-assimilation:8084/api/assimilation
@@ -252,6 +258,7 @@ services:
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-rootpass}
       UAV_JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET}
       UAV_SECURITY_ACTUATOR_PUBLIC: "true"
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
       SPRING_JPA_HIBERNATE_DDL_AUTO: update

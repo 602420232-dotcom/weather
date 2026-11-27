@@ -29,7 +29,7 @@ spring:
           lower-case-service-id: true
       routes:
         - id: uav-platform
-          uri: lb://uav-platform
+          uri: lb://uav-platform-service
           predicates:
             - Path=/api/platform/**
           filters:
@@ -38,9 +38,8 @@ spring:
                 key-resolver: "#{@userKeyResolver}"
                 rate-limiter: "#{@defaultRateLimiter}"
                 status-code: TOO_MANY_REQUESTS
-            - StripPrefix=1
         - id: path-planning
-          uri: lb://path-planning
+          uri: lb://path-planning-service
           predicates:
             - Path=/api/planning/**
           filters:
@@ -48,9 +47,8 @@ spring:
               args:
                 key-resolver: "#{@userKeyResolver}"
                 rate-limiter: "#{@defaultRateLimiter}"
-            - StripPrefix=1
         - id: wrf-processor
-          uri: lb://wrf-processor
+          uri: lb://wrf-processor-service
           predicates:
             - Path=/api/wrf/**
           filters:
@@ -58,7 +56,6 @@ spring:
               args:
                 key-resolver: "#{@userKeyResolver}"
                 rate-limiter: "#{@defaultRateLimiter}"
-            - StripPrefix=1
         - id: weather-collector
           uri: lb://uav-weather-collector
           predicates:
@@ -68,6 +65,14 @@ spring:
               args:
                 key-resolver: "#{@userKeyResolver}"
                 rate-limiter: "#{@strictRateLimiter}"
+        - id: meteor-forecast
+          uri: lb://meteor-forecast-service
+          predicates:
+            - Path=/api/forecast/**
+        - id: data-assimilation
+          uri: lb://data-assimilation-service
+          predicates:
+            - Path=/api/assimilation/**
       globalcors:
         cors-configurations:
           '[/**]':
