@@ -53,6 +53,9 @@ public class PlanningController {
         params.put("constraints", request.getConstraints());
         params.put("obstacles", request.getObstacles() != null ? request.getObstacles() : java.util.List.of());
         params.put("no_fly_zones", request.getNoFlyZones() != null ? request.getNoFlyZones() : java.util.List.of());
+        params.put("start", request.getStart());
+        params.put("goal", request.getGoal());
+        params.put("current_pose", request.getCurrentPose());
         params.values().removeIf(java.util.Objects::isNull);
         return params;
     }

@@ -1,0 +1,16 @@
+{
+  "endpoint": "POST /api/planning/{astar|dwa}",
+  "capturedAt": "2026-11-28T07:11:00+08:00",
+  "concurrency": 1,
+  "note": "单次动态重规划延迟；Python 子进程模型（每次请求新进程）",
+  "cases": [
+    { "algo": "astar", "start": [0, 0], "goal": [300, 300],   "n": 10, "ok": 10, "p50ms": 174, "p95ms": 210, "maxMs": 210 },
+    { "algo": "astar", "start": [0, 0], "goal": [3000, 3000], "n": 10, "ok": 10, "p50ms": 202, "p95ms": 228, "maxMs": 228 },
+    { "algo": "dwa",   "pose": [0, 0, 0], "goal": [300, 300], "n": 10, "ok": 10, "p50ms": 169, "p95ms": 200, "maxMs": 200 }
+  ],
+  "verdict": {
+    "single_shot_le_5s": true,
+    "note": "A*/DWA 单次 p95 ≤ 228 ms，满足条 12 的 5 s 动态重规划；/api/planning/full 仍因搜索阶段 OOM 不达标（见 perf 报告）"
+  },
+  "prerequisiteFix": "PathPlanningRequest 增加 start/goal/currentPose 透传（此前 astar/dwa 因缺参不可用）"
+}

@@ -30,6 +30,15 @@ public class PathPlanningRequest {
 
     private Object noFlyZones;
 
+    /** A* 起点：[x, y]（局部坐标，米） */
+    private Object start;
+
+    /** A* 终点：[x, y] */
+    private Object goal;
+
+    /** DWA 当前位姿：[x, y, theta] */
+    private Object currentPose;
+
     public PathPlanningRequest() {}
 
     public String getAlgorithm() { return algorithm; }
@@ -52,4 +61,13 @@ public class PathPlanningRequest {
 
     public Object getNoFlyZones() { return noFlyZones; }
     public void setNoFlyZones(Object noFlyZones) { this.noFlyZones = noFlyZones; }
+
+    public Object getStart() { return start; }
+    public void setStart(Object start) { this.start = start; }
+
+    public Object getGoal() { return goal; }
+    public void setGoal(Object goal) { this.goal = goal; }
+
+    public Object getCurrentPose() { return currentPose; }
+    public void setCurrentPose(Object currentPose) { this.currentPose = currentPose; }
 }
