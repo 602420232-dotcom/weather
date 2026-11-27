@@ -1,0 +1,33 @@
+{
+  "tiao": [1, 2, 16],
+  "capturedAt": "2026-11-28T07:16:00+08:00",
+  "data": "D:\\weather\\pathplan_truth (17 cases, truth/pathplan, 100 m wind)",
+  "tiao1": {
+    "claim": "低空风速预报误差 ≤0.5 m/s",
+    "measurement": "model-vs-model RMSE (17 cases x 100 m wind)",
+    "samplesPerLead": 326757,
+    "rmseByLeadHours": [
+      { "lead_h": 0, "u": 1.069, "v": 1.151, "speed": 0.999 },
+      { "lead_h": 1, "u": 1.206, "v": 1.312, "speed": 1.175 },
+      { "lead_h": 2, "u": 1.232, "v": 1.328, "speed": 1.261 },
+      { "lead_h": 3, "u": 1.227, "v": 1.372, "speed": 1.386 },
+      { "lead_h": 4, "u": 1.310, "v": 1.475, "speed": 1.594 },
+      { "lead_h": 5, "u": 1.550, "v": 1.627, "speed": 1.894 },
+      { "lead_h": 6, "u": 1.837, "v": 1.811, "speed": 2.191 }
+    ],
+    "otherBasis": "obs O-B 24 h: U 0.85 / V 1.60 m/s (docs/20 §2.1)",
+    "verdict": "not met (>=1.0 m/s at 0-1 h; 0.85/1.60 m/s by O-B)",
+    "caveat": "model-vs-model 只能视为两套 WRF 配置差异，不是与观测的真误差"
+  },
+  "tiao2": {
+    "claim": "气象更新频率 5 分钟/次",
+    "measured": "3 km WRF ~1.8 min per forecast hour => 24 h ~44 min",
+    "verdict": "not met for WRF baseline",
+    "recommendedWording": "AI 推理层提供 5 分钟级更新；WRF 基准场逐小时"
+  },
+  "tiao16": {
+    "claim": "WRF 微尺度",
+    "verdict": "用词错误：3 km 属中尺度",
+    "recommendedWording": "3 km 中尺度 WRF + 统计降尺度/概率降尺度"
+  }
+}
