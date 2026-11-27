@@ -40,3 +40,14 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST localhost:8088/api/auth/login -
 # 8/9
 docker exec trae-wrf-processor head -3 /app/python/wrf_processor.py   # 应是"重写版 v2"
 ```
+
+## 补充（2026-11-28，C1 浏览器 E2E 过程中新发现，已全部修复）
+
+| # | 坑 | 现象 | 根因 | 处理 |
+|---|---|---|---|---|
+| 11 | 前端 nginx 上游名不存在 | `/api/*` 502 | nginx 写 `uav-gateway:8088`，实际容器 `trae-uav-gateway` | 上游改为实际容器名（gateway/fengwu/model-engine/tianzi/fenglei） |
+| 12 | 前端镜像 dist 是旧构建 | `/netcdf-preview` 显示 404（SPA 路由不存在） | 镜像 6 月构建，9-26 新增路由只在源码 | 本地 `npm run build` 后重建镜像 |
+| 13 | 分片上传 413 | 5 MB 分片被拒 | nginx `client_max_body_size` 默认 1 MB | server 级设 256 MB |
+| 14 | 浏览器分片 403（空 body） | curl 同 token 200、浏览器 403 | 网关 CORS 白名单不含 `http://127.0.0.1:3000` | 网关 `CORS_ORIGINS` 加该 origin |
+| 15 | 分片落盘失败 FileSystemException | `{"error":"分片落盘失败: FileSystemException"}` | `/data` 只读挂载，但 chunk 写 `<wrf.data-path>/chunks` | `WRF_DATA_PATH=/app/data`（可写），样例仍从 `/data` 只读读 |
+| 16 | 浏览器 401 | 分片请求不带 Authorization | `useTokenManager` 要求 localStorage 存 `{token,payload,expiresAt}` JSON，E2E 只存了裸 token | E2E 按真实格式注入 |

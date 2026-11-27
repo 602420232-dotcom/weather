@@ -1,0 +1,16 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "url": "http://127.0.0.1:3000/netcdf-preview",
+  "title": "NetCDF 剖面预览 - 基于 WRF 气象驱动的无人机路径规划系统",
+  "realDataLoaded": true,
+  "hasDemoMode": true,
+  "sampleValues": [
+    "26°C",
+    "100m",
+    "100m"
+  ],
+  "alerts": [
+    "已加载文件：demo.nc（19.68 MB）"
+  ],
+  "capturedAt": "2026-11-27T22:41:09.855Z"
+}

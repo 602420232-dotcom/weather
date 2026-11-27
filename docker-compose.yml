@@ -24,6 +24,7 @@ services:
       - SPRING_DATA_REDIS_PASSWORD=UavRedis2024!
       - UAV_JWT_SECRET=${JWT_SECRET}
       - JWT_SECRET=${JWT_SECRET}
+      - CORS_ORIGINS=http://127.0.0.1:3000,http://localhost:3000
     restart: always
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8088/actuator/health"]
@@ -62,6 +63,7 @@ services:
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_DATASOURCE_URL: jdbc:mysql://uav-mysql:3306/wrf_processor?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       UAV_PYTHON_SCRIPT_PATH: /app/python
+      WRF_DATA_PATH: /app/data
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-rootpass}
       NACOS_SERVER: uav-nacos:8848
