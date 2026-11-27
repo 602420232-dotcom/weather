@@ -1,0 +1,44 @@
+[
+  {
+    "name": "gw-wrf-stats",
+    "status": 500,
+    "ms": 941,
+    "body": "响应状态代码未指示成功: 500 (Internal Server Error)。"
+  },
+  {
+    "name": "gw-wrf-list",
+    "status": 500,
+    "ms": 50,
+    "body": "响应状态代码未指示成功: 500 (Internal Server Error)。"
+  },
+  {
+    "name": "gw-wrf-layers",
+    "status": 500,
+    "ms": 25,
+    "body": "响应状态代码未指示成功: 500 (Internal Server Error)。"
+  },
+  {
+    "name": "gw-wrf-turbulence",
+    "status": 500,
+    "ms": 23,
+    "body": "响应状态代码未指示成功: 500 (Internal Server Error)。"
+  },
+  {
+    "name": "gw-platform-weather",
+    "status": 500,
+    "ms": 743,
+    "body": "响应状态代码未指示成功: 500 (Internal Server Error)。"
+  },
+  {
+    "name": "gw-forecast-models",
+    "status": 500,
+    "ms": 376,
+    "body": "响应状态代码未指示成功: 500 (Internal Server Error)。"
+  },
+  {
+    "name": "gw-planning-full",
+    "status": 400,
+    "ms": 1736,
+    "body": "响应状态代码未指示成功: 400 (Bad Request)。"
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "name": "gw-health",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/actuator/health",
+    "status": 200,
+    "ms": 157,
+    "ok": true,
+    "body": "123 34 115 116 97 116 117 115 34 58 34 85 80 34 44 34 103 114 111 117 112 115 34 58 91 34 108 105 118 101 110 101 115 115 34 44 34 114 101 97 100 105 110 101 115 115 34 93 44 34 99 111 109 112 111 110 101 110 116 115 34 58 123 34 100 105 115 99 111 118 101 114 121 67 111 109 112 111 115 105 116 101 34 58 123 34 115 116 97 116 117 115 34 58 34 85 80 34 44 34 99 111 109 112 111 110 101 110 116 115 3..."
+  },
+  {
+    "name": "gw-wrf-stats",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/api/wrf/stats",
+    "status": 503,
+    "ms": 729,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 503 (Service Unavailable)。"
+  },
+  {
+    "name": "gw-wrf-list",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/api/wrf/list",
+    "status": 503,
+    "ms": 16,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 503 (Service Unavailable)。"
+  },
+  {
+    "name": "gw-wrf-layers",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/api/wrf/height-layers",
+    "status": 503,
+    "ms": 11,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 503 (Service Unavailable)。"
+  },
+  {
+    "name": "gw-platform-weather",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/api/platform/weather",
+    "status": 503,
+    "ms": 41,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 503 (Service Unavailable)。"
+  },
+  {
+    "name": "gw-planning-full",
+    "method": "POST",
+    "url": "http://127.0.0.1:8088/api/planning/full",
+    "status": 503,
+    "ms": 62,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 503 (Service Unavailable)。"
+  },
+  {
+    "name": "direct-forecast-models",
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/api/forecast/models",
+    "status": 401,
+    "ms": 26,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 401 (Unauthorized)。"
+  },
+  {
+    "name": "direct-forecast-realtime",
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/api/forecast/realtime",
+    "status": 401,
+    "ms": 11,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 401 (Unauthorized)。"
+  },
+  {
+    "name": "direct-assim-variance",
+    "method": "POST",
+    "url": "http://127.0.0.1:8084/api/assimilation/variance",
+    "status": 401,
+    "ms": 18,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 401 (Unauthorized)。"
+  },
+  {
+    "name": "direct-wrf-turbulence",
+    "method": "GET",
+    "url": "http://127.0.0.1:8081/api/wrf/turbulence?height=100",
+    "status": 401,
+    "ms": 12,
+    "ok": false,
+    "body": "响应状态代码未指示成功: 401 (Unauthorized)。"
+  },
+  {
+    "name": "frontend-root",
+    "method": "GET",
+    "url": "http://127.0.0.1:3000/",
+    "status": 200,
+    "ms": 112,
+    "ok": true,
+    "body": "<!DOCTYPE html> <html lang=\"zh-CN\"> <head> <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data: blob: https: https://*.tile.openstreetmap.org https://*.cesium.com; font-src 'self' data:..."
+  }
+]
