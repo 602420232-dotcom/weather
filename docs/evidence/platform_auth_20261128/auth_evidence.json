@@ -1,0 +1,42 @@
+[
+  {
+    "endpoint": "/api/auth/login (gateway)",
+    "status": 200,
+    "username": "admin",
+    "roles": "ADMIN",
+    "token_len": 304,
+    "expires_in": 7200
+  },
+  {
+    "endpoint": "/api/auth/login wrong pwd",
+    "status": 401,
+    "username": "",
+    "roles": "",
+    "token_len": 0,
+    "expires_in": 0
+  },
+  {
+    "endpoint": "/api/wrf/stats",
+    "status": "anon=401 auth=500",
+    "username": "",
+    "roles": "",
+    "token_len": 0,
+    "expires_in": 0
+  },
+  {
+    "endpoint": "/api/platform/weather?fileId=demo",
+    "status": "anon=401 auth=500",
+    "username": "",
+    "roles": "",
+    "token_len": 0,
+    "expires_in": 0
+  },
+  {
+    "endpoint": "/api/forecast/models",
+    "status": "anon=401 auth=500",
+    "username": "",
+    "roles": "",
+    "token_len": 0,
+    "expires_in": 0
+  }
+]

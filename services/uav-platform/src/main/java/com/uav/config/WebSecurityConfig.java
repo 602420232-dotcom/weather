@@ -25,7 +25,7 @@ public class WebSecurityConfig {
             .cors(cors -> {})
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/public/**", "/actuator/health").permitAll()
+                .requestMatchers("/api/public/**", "/api/auth/**", "/actuator/health").permitAll()
                 .anyRequest().authenticated()
             )
             .httpBasic(httpBasic -> {});

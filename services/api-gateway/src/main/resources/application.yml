@@ -65,6 +65,10 @@ spring:
               args:
                 key-resolver: "#{@userKeyResolver}"
                 rate-limiter: "#{@strictRateLimiter}"
+        - id: auth
+          uri: lb://uav-platform-service
+          predicates:
+            - Path=/api/auth/**
         - id: meteor-forecast
           uri: lb://meteor-forecast-service
           predicates:
