@@ -34,6 +34,15 @@ public class ForecastController {
         return pythonScriptInvoker.executeAsMap(pythonScriptPath, "predict", params);
     }
 
+    /**
+     * 10–15 分钟临近预报（条 11 最小实现）：持久性 + 线性趋势外推。
+     * 入参：{horizon_minutes, series:[{t,u,v,temp}], thresholds:{wind_speed_ms}}
+     */
+    @PostMapping("/nowcast")
+    public Map<String, Object> nowcast(@RequestBody Map<String, Object> request) {
+        return pythonScriptInvoker.executeAsMap("nowcast.py", "nowcast", request);
+    }
+
     @PostMapping("/correct")
     public Map<String, Object> correct(@Valid @RequestBody ForecastRequest request) {
         Map<String, Object> params = Map.of(

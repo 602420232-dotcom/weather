@@ -30,6 +30,7 @@ public class PythonScriptInvoker {
 
     private static final Set<String> ALLOWED_SCRIPTS = Set.of(
             "meteor_forecast.py",
+            "nowcast.py",
             "path_planner.py",
             "assimilation.py",
             "three_layer_planner.py",
@@ -50,7 +51,7 @@ public class PythonScriptInvoker {
             "global_path", "local_avoidance",
             "parse", "validate", "transform",
             "execute", "batch", "variance",
-            "correct", "get_forecast", "get_detailed_forecast", "get_realtime_weather"
+            "correct", "nowcast", "get_forecast", "get_detailed_forecast", "get_realtime_weather"
     );
 
     private static final Set<String> ALLOWED_EXECUTABLES = Set.of(

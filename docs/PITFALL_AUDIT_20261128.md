@@ -68,3 +68,9 @@ docker exec trae-wrf-processor head -3 /app/python/wrf_processor.py   # 应是"�
 | 21 | 条 19 续航冗余缺失 | 规划直接把 `max_endurance` 当可用续航 | 无安全余量 | 新增 `usable_endurance = max_endurance × (1 − ratio)`，ratio 默认 15%（可配 15–20%），`/vrptw` 响应含 `endurance_reserve` |
 
 另：`/api/planning/vrptw` 实测 **0.48 s**（3 架/10 点），而 `/api/planning/full` 在 A*/RRT* 阶段即使 3 架/10 点也会 OOM —— 说明 OOM 是 `full` 的搜索阶段无界增长，与输入规模弱相关（已记入 perf 报告）。
+
+## 补充（2026-11-28，条 11 nowcast 过程中新发现）
+
+| # | 坑 | 现象 | 根因 | 处理 |
+|---|---|---|---|---|
+| 22 | 服务 jar 实际路径与镜像构建位置不一致（第二种） | `/api/forecast/nowcast` 返回 500 `No static resource api/forecast/nowcast`（新端点不存在） | meteor-forecast 容器 `cwd=/app`，`java -jar app.jar` 实际加载 **`/app/app.jar`**；补丁被拷到 `/app.jar` | 镜像同时写 `/app/app.jar` 与 `/app.jar`（并 rc）。**每个服务都要确认 cwd 与 jar 路径**（uav-platform 是 `/app.jar`，meteor-forecast 是 `/app/app.jar`） |
