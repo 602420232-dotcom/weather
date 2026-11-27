@@ -61,10 +61,13 @@ services:
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_DATASOURCE_URL: jdbc:mysql://uav-mysql:3306/wrf_processor?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      UAV_PYTHON_SCRIPT_PATH: /app/python
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-rootpass}
       NACOS_SERVER: uav-nacos:8848
       JAVA_TOOL_OPTIONS: "-Xmx384m"
+    volumes:
+      - D:/weather/_platform_data/wrf:/data:ro
     restart: always
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]

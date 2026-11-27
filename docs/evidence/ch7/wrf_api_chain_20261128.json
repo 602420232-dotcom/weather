@@ -1,0 +1,38 @@
+[
+  {
+    "endpoint": "/api/wrf/stats",
+    "status": 200,
+    "success": true,
+    "bytes": 674
+  },
+  {
+    "endpoint": "/api/wrf/data",
+    "status": 200,
+    "success": true,
+    "bytes": 9613
+  },
+  {
+    "endpoint": "/api/wrf/height-layers",
+    "status": 200,
+    "success": true,
+    "bytes": 1877
+  },
+  {
+    "endpoint": "/api/wrf/turbulence",
+    "status": 200,
+    "success": true,
+    "bytes": 948
+  },
+  {
+    "endpoint": "/api/wrf/visibility",
+    "status": 200,
+    "success": true,
+    "bytes": 966
+  },
+  {
+    "endpoint": "/api/wrf/lightning-risk",
+    "status": 200,
+    "success": true,
+    "bytes": 1001
+  }
+]

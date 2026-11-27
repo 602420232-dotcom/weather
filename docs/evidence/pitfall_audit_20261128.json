@@ -1,0 +1,51 @@
+[
+  {
+    "id": "1",
+    "item": "jar 落在 /app.jar",
+    "expect": "/app.jar == 新构建 jar",
+    "actual": "md5 一致=True",
+    "ok": true
+  },
+  {
+    "id": "2",
+    "item": "网关 lb:// 与实际注册名一致",
+    "expect": "无裸名",
+    "actual": "bare=[] all=[data-assimilation-service,meteor-forecast-service,path-planning-service,uav-platform-service,uav-weather-collector,wrf-processor-service]",
+    "ok": true
+  },
+  {
+    "id": "3",
+    "item": "StripPrefix 已删",
+    "expect": "0 处",
+    "actual": "count=0",
+    "ok": true
+  },
+  {
+    "id": "4",
+    "item": "JWT_SECRET ≥64 且注入",
+    "expect": "len≥64 + 登录 200",
+    "actual": "len=98 login=True",
+    "ok": true
+  },
+  {
+    "id": "5",
+    "item": "DB 密码一致 + 5 库存在",
+    "expect": "0 缺库",
+    "actual": "缺=无",
+    "ok": true
+  },
+  {
+    "id": "6",
+    "item": "kafka healthy",
+    "expect": "running healthy",
+    "actual": "running healthy",
+    "ok": true
+  },
+  {
+    "id": "7",
+    "item": "登录走 /api/auth/**（/api/v1 被过滤器拦）",
+    "expect": "gateway/api/auth=401 且 direct/api/v1=401",
+    "actual": "gw_api/auth=401 direct_api/v1=401",
+    "ok": true
+  }
+]

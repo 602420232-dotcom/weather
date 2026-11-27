@@ -203,6 +203,9 @@ server {
 | 5 | 服务启动即失败 | 缺 5 个库 / DB 密码与 mysql root 不一致 | `init-db.sql` 已补库；两处 `.env` 密码对齐 |
 | 6 | kafka 启动即退出 `NodeExistsException` | zookeeper 里残留旧 broker 节点 `/brokers/ids/1` | 重建 zookeeper（清数据）或删该节点后重启 kafka |
 | 7 | `http://.../api/v1/auth/login` 401 | JWT 过滤器只放行 `/api/auth/`、`/api/public/`、`/actuator/` | 登录走 `/api/auth/login` |
+| 8 | 三个风险端点总返回"解析器未返回 risk 块" | ghcr 镜像里的 `/app/python/wrf_processor.py` 是**6 月旧版**（把 `argv[1]` 当文件路径），9-24 重写版只在源码里 | 重建镜像时 `COPY services/wrf-processor/src/main/python/ /app/python/` |
+| 9 | Python 子进程起不来（接口仍报"未返回 risk 块"） | `uav.python.script-path` 默认 `src/main/python`，容器里不存在 → `ProcessBuilder.directory` 失败 | compose 设 `UAV_PYTHON_SCRIPT_PATH: /app/python`（`UAV_PYTHON_EXECUTABLE` 可选） |
+| 10 | `/api/wrf/stats` 返回带 `placeholderNote` 的常量 | 该端点原本就是硬编码占位（代码里明写）；与解析链路无关 | 2026-11-28 已改为从真实 wrfout 计算（`placeholder:false`），镜像需含新 jar |
 
 ---
 

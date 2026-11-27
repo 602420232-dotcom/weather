@@ -416,21 +416,154 @@ public class WrfDataService {
         if (optionalWrfDataFile.isEmpty()) {
             return Map.of("success", false, "message", "File not found: " + fileId);
         }
-        Map<String, Object> statistics = new HashMap<>();
-        statistics.put("fileId", fileId);
-        // ⚠️ 诚实标注：本端点的六个统计块**仍是硬编码占位值**（不属于 C2 的三项，
-        //    故本轮未接线）。打上显式标记，避免它像三个诊断端点那样"看起来是通的"。
-        statistics.put("placeholder", true);
-        statistics.put("placeholderNote", "本端点统计量尚未接入真实 wrfout，"
-                + "数值为占位常量；/turbulence 与 /visibility 已接入真实数据");
-        statistics.put("wind_speed", Map.of("min", 5.2, "max", 14.8, "mean", 9.5, "std", 2.3));
-        statistics.put("temperature", Map.of("min", 15.1, "max", 29.8, "mean", 22.3, "std", 3.1));
-        statistics.put("humidity", Map.of("min", 41.2, "max", 79.5, "mean", 60.8, "std", 8.2));
-        statistics.put("turbulence_tke", Map.of("min", 0.3, "max", 2.8, "mean", 1.2, "std", 0.6));
-        statistics.put("visibility_m", Map.of("min", 5000, "max", 20000, "mean", 12000, "std", 3500));
-        statistics.put("lightning_risk_score", Map.of("min", 5, "max", 75, "mean", 28, "std", 15));
-        return Map.of("success", true, "data", statistics);
+        WrfDataFile file = optionalWrfDataFile.get();
+        if (file.getFilePath() == null || file.getFilePath().isBlank()) {
+            return Map.of("success", false, "message", "该记录没有 filePath");
+        }
+        String script = pythonScriptPath;
+        if (script == null || script.isBlank()) {
+            return Map.of("success", false, "message", "wrf.python-script 未配置");
+        }
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("filePath", file.getFilePath());
+        Object height = file.getHeight() != null ? file.getHeight() : 100;
+        params.put("height", height);
+
+        try {
+            Map<String, Object> parsed = pythonScriptInvoker.executeAsMap(script, "parse", params);
+            if (parsed == null || !Boolean.TRUE.equals(parsed.get("success"))) {
+                Object err = parsed == null ? "null" : parsed.get("error");
+                return Map.of("success", false, "fileId", fileId,
+                        "message", "解析器未返回成功结果: " + err);
+            }
+
+            Map<String, Object> payload = asMapOrNull(parsed.get("payload"));
+            Map<String, Object> risk = asMapOrNull(parsed.get("risk"));
+            Map<String, Object> turbulence = asMapOrNull(risk == null ? null : risk.get("turbulence"));
+            Map<String, Object> visibility = asMapOrNull(risk == null ? null : risk.get("visibility"));
+            Map<String, Object> summary = asMapOrNull(risk == null ? null : risk.get("summary"));
+
+            Map<String, Object> statistics = new HashMap<>();
+            statistics.put("fileId", fileId);
+            // ★ 2026-11-28：本端点改为**从真实 wrfout 计算**，不再返回占位常量。
+            statistics.put("placeholder", false);
+            statistics.put("source", "wrfout:" + file.getFileName());
+            statistics.put("height_m", height);
+
+            statistics.put("temperature",
+                    basicStats(flattenNumbers(payload == null ? null : payload.get("temperature")), -273.15, "°C"));
+            statistics.put("humidity",
+                    basicStats(flattenNumbers(payload == null ? null : payload.get("rh")), 0.0, "%"));
+            statistics.put("wind_speed",
+                    basicStats(flattenNumbers(payload == null ? null : payload.get("wind_speed")), 0.0, "m s-1"));
+            statistics.put("turbulence_tke",
+                    basicStats(flattenNumbers(payload == null ? null : payload.get("tke")), 0.0, "m2 s-2"));
+
+            Map<String, Object> visStats = new HashMap<>();
+            putIfNotNull(visStats, "min", numOrNull(visibility == null ? null : visibility.get("visibility_min_m")));
+            putIfNotNull(visStats, "mean", numOrNull(visibility == null ? null : visibility.get("visibility_mean_m")));
+            visStats.put("unit", "m");
+            statistics.put("visibility_m", visStats);
+
+            Map<String, Object> lightning = new HashMap<>();
+            putIfNotNull(lightning, "risk_score", numOrNull(summary == null ? null : summary.get("risk_score")));
+            if (summary != null && summary.get("risk_level") != null) {
+                lightning.put("risk_level", summary.get("risk_level"));
+            }
+            statistics.put("lightning_risk", lightning);
+
+            Map<String, Object> turbSummary = new HashMap<>();
+            putIfNotNull(turbSummary, "tke_mean", numOrNull(turbulence == null ? null : turbulence.get("tke_mean")));
+            putIfNotNull(turbSummary, "tke_max", numOrNull(turbulence == null ? null : turbulence.get("tke_max")));
+            statistics.put("parser_turbulence", turbSummary);
+
+            return Map.of("success", true, "data", statistics);
+        } catch (Exception e) {
+            log.error("统计量计算失败 fileId={}", fileId, e);
+            return Map.of("success", false, "fileId", fileId, "message", "统计失败: " + e.getMessage());
+        }
     }
+
+    // ---------- 统计辅助（2026-11-28，/stats 真实化） ----------
+
+    private static Map<String, Object> asMapOrNull(Object value) {
+        if (value instanceof Map<?, ?> map) {
+            Map<String, Object> out = new HashMap<>();
+            map.forEach((k, v) -> out.put(String.valueOf(k), v));
+            return out;
+        }
+        return null;
+    }
+
+    private static void putIfNotNull(Map<String, Object> target, String key, Object value) {
+        if (value != null) {
+            target.put(key, value);
+        }
+    }
+
+    private static Double numOrNull(Object value) {
+        if (value instanceof Number number) {
+            return number.doubleValue();
+        }
+        return null;
+    }
+
+    /** 把 payload 里形如 [[...],[...]] 或 [...] 的数值展开成一维。 */
+    private static double[] flattenNumbers(Object value) {
+        List<Double> out = new ArrayList<>();
+        collectNumbers(value, out);
+        double[] arr = new double[out.size()];
+        for (int i = 0; i < out.size(); i++) {
+            arr[i] = out.get(i);
+        }
+        return arr;
+    }
+
+    private static void collectNumbers(Object value, List<Double> out) {
+        if (value instanceof Number number) {
+            out.add(number.doubleValue());
+        } else if (value instanceof Iterable<?> iterable) {
+            for (Object item : iterable) {
+                collectNumbers(item, out);
+            }
+        }
+    }
+
+    private static Map<String, Object> basicStats(double[] values, double offset, String unit) {
+        Map<String, Object> stats = new HashMap<>();
+        stats.put("unit", unit);
+        if (values == null || values.length == 0) {
+            stats.put("count", 0);
+            return stats;
+        }
+        double min = Double.POSITIVE_INFINITY;
+        double max = Double.NEGATIVE_INFINITY;
+        double sum = 0.0;
+        for (double raw : values) {
+            double v = raw + offset;
+            min = Math.min(min, v);
+            max = Math.max(max, v);
+            sum += v;
+        }
+        double mean = sum / values.length;
+        double sq = 0.0;
+        for (double raw : values) {
+            double d = (raw + offset) - mean;
+            sq += d * d;
+        }
+        stats.put("count", values.length);
+        stats.put("min", round(min));
+        stats.put("max", round(max));
+        stats.put("mean", round(mean));
+        stats.put("std", round(Math.sqrt(sq / values.length)));
+        return stats;
+    }
+
+    private static double round(double v) {
+        return Math.round(v * 10000.0) / 10000.0;
+    }
+
 
     public Map<String, Object> getDetail(Long id) {
         Optional<WrfDataFile> optionalWrfDataFile = findById(id);
