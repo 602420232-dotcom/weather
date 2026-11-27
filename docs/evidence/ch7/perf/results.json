@@ -1,0 +1,33 @@
+{
+  "endpoint": "POST /api/planning/full",
+  "capturedAt": "2026-11-28T06:58:00+08:00",
+  "method": "gateway 8088 + demo JWT; payload generated (drones/tasks), weather_data empty",
+  "container": "trae-path-planning",
+  "limitBefore": "512M",
+  "results": [
+    { "drones": 10, "tasks": 200, "memLimitM": 512,  "outcome": "oom", "exitCode": 137, "elapsedSec": 7.0 },
+    { "drones": 10, "tasks": 200, "memLimitM": 1536, "outcome": "oom", "exitCode": 137, "elapsedSec": 20.0 },
+    { "drones": 10, "tasks": 200, "memLimitM": 4096, "outcome": "oom", "exitCode": 137, "elapsedSec": 104.6 },
+    { "drones": 10, "tasks": 10,  "memLimitM": 4096, "outcome": "oom", "exitCode": 137, "elapsedSec": 68.0 },
+    { "drones": 10, "tasks": 50,  "memLimitM": 4096, "outcome": "oom", "exitCode": 137, "elapsedSec": 60.1 },
+    { "drones": 5,  "tasks": 100, "memLimitM": 4096, "outcome": "oom", "exitCode": 137, "elapsedSec": 67.2 }
+  ],
+  "verdict": {
+    "latency_le_5s": false,
+    "concurrency_ge_20": false,
+    "drones_ge_10": false,
+    "tasks_ge_200": false,
+    "success_rate_ge_95": false
+  },
+  "rootCauseHypothesis": [
+    "每次请求新建 Python 子进程（无进程池）",
+    "Python 侧按架建 10 m 风险网格 + A*/RRT* 搜索，峰值内存超过容器上限",
+    "任务数不是主因：10 架/10 点同样 OOM"
+  ],
+  "remediation": [
+    "解析器常驻化（去掉每请求启动开销）",
+    "裁剪搜索域/复用风险网格/限制 RRT* 节点",
+    "规划改异步任务模型",
+    "或复核指标语义（在线时延 vs 离线批处理时限）"
+  ]
+}

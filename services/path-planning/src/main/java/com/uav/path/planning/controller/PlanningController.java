@@ -43,12 +43,17 @@ public class PlanningController {
     }
 
     private Map<String, Object> toParams(PathPlanningRequest request) {
-        return Map.of(
-            "algorithm", request.getAlgorithm(),
-            "drones", request.getDrones(),
-            "tasks", request.getTasks(),
-            "weatherData", request.getWeatherData(),
-            "constraints", request.getConstraints()
-        );
+        // ★ 2026-11-28：忠实透传 + 键名规范化（Python 侧读的是 snake_case：
+        //   drones / tasks / weather_data / obstacles / no_fly_zones）。
+        Map<String, Object> params = new java.util.HashMap<>();
+        params.put("algorithm", request.getAlgorithm());
+        params.put("drones", request.getDrones());
+        params.put("tasks", request.getTasks());
+        params.put("weather_data", request.getWeatherData());
+        params.put("constraints", request.getConstraints());
+        params.put("obstacles", request.getObstacles() != null ? request.getObstacles() : java.util.List.of());
+        params.put("no_fly_zones", request.getNoFlyZones() != null ? request.getNoFlyZones() : java.util.List.of());
+        params.values().removeIf(java.util.Objects::isNull);
+        return params;
     }
 }

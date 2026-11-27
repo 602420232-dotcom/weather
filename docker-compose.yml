@@ -184,6 +184,10 @@ services:
       UAV_SECURITY_ACTUATOR_PUBLIC: "true"
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
       SPRING_DATASOURCE_URL: jdbc:mysql://uav-mysql:3306/path_planning?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      UAV_PYTHON_SCRIPT_PATH: /app/python
+      PLANNING_PYTHON_SCRIPT: three_layer_planner.py
+      JAVA_TOOL_OPTIONS: "-Xmx512m"
+      UAV_PYTHON_TIMEOUT: "180000"
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-rootpass}
       NACOS_SERVER: uav-nacos:8848
@@ -197,9 +201,9 @@ services:
     deploy:
       resources:
         limits:
-          memory: 512M
+          memory: 4096M
         reservations:
-          memory: 256M
+          memory: 512M
     networks:
       - uav-net
 

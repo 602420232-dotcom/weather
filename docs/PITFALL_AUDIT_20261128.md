@@ -51,3 +51,11 @@ docker exec trae-wrf-processor head -3 /app/python/wrf_processor.py   # 应是"�
 | 14 | 浏览器分片 403（空 body） | curl 同 token 200、浏览器 403 | 网关 CORS 白名单不含 `http://127.0.0.1:3000` | 网关 `CORS_ORIGINS` 加该 origin |
 | 15 | 分片落盘失败 FileSystemException | `{"error":"分片落盘失败: FileSystemException"}` | `/data` 只读挂载，但 chunk 写 `<wrf.data-path>/chunks` | `WRF_DATA_PATH=/app/data`（可写），样例仍从 `/data` 只读读 |
 | 16 | 浏览器 401 | 分片请求不带 Authorization | `useTokenManager` 要求 localStorage 存 `{token,payload,expiresAt}` JSON，E2E 只存了裸 token | E2E 按真实格式注入 |
+
+## 补充（2026-11-28，条 4 压测过程中新发现，已修复/已记录）
+
+| # | 坑 | 现象 | 根因 | 处理 |
+|---|---|---|---|---|
+| 17 | 规划服务脚本路径失效 | `/api/planning/*` 500 `Script not in allowed list` / `Script file does not exist` | `planning.python-script: ${user.dir}/src/main/python/...` 在容器内不存在；且 invoker 白名单只认**文件名**不认绝对路径 | compose 设 `UAV_PYTHON_SCRIPT_PATH=/app/python`、`PLANNING_PYTHON_SCRIPT=three_layer_planner.py` |
+| 18 | `/api/planning/full` 契约不成立 | 数组形式的 `drones/tasks` 无法反序列化进 `Map` 字段；且 Java 发 `weatherData`，脚本读 `weather_data` | DTO 字段类型与脚本契约不一致 | DTO 改为 `Object` 忠实透传 + 键名规范化（controller） |
+| 19 | 超时/内存双重不足 | 30 s 超时；512M 限制下 Python 子进程被 SIGKILL（rc=137） | `uav.python.timeout` 默认 30 s；每架建 10 m 风险网格 | 超时设 180 s、内存上限提高；**根因（OOM）未解决**，见 perf 报告 |
