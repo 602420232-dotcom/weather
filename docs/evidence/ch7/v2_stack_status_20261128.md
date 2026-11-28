@@ -222,3 +222,9 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 移除 91 处角色回退，全仓 `hasAnyRole`=0；新增 223 条端点授权 seed（幂等 340→340）。
 - 角色权限 107/92/76/42/23；admin/operator/tenant 允许 200，observer 读 200/越权 403，无 token 403。
 - 证据 `perf/p6_rbac_permission_only.json`、`perf/p6_rbac_permission_only_observer.json`。
+
+
+## 告警投递自监控（2026-11-29）
+
+- Prometheus 新增 alertmanager 抓取（alertmanager:9093，up）；规则 `AlertmanagerNotificationFailing`（increase 失败 >0，5m 窗口）。
+- 演练：停接收器后失败计数 7→15，规则 firing（value≈9.63）；恢复接收器可正常送达；证据 `p6_alertmanager_selfmonitor_20261129.md`。
