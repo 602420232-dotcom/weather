@@ -65,3 +65,18 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 `D:\weather\platform\uav-platform-v2` 与 `D:\Developer\workplace\py\iteam\trae\uav-platform-v2`
 是**同一物理目录**（`docker-compose.yml` 的 NTFS File ID 完全相同），不是两份副本。
 2026-11-28 曾误当副本归档，已恢复；**不要**再做"去重/归档"。
+
+
+## P4-4 批处理在 V2 落地（2026-11-28 晚）
+
+- 链路：`planning-api`（Kafka `uav.algorithm.tasks`）→ `algorithm-engine`（vrptw）→ Kafka `uav.algorithm.results` → `planning-api` consumer → `mission_plan`。
+- 修复项：
+  1. `@PreAuthorize` 改为 `hasAnyRole('ADMIN','OPERATOR')` / `hasAnyRole(...,'VIEWER')`（原 `hasAuthority('planning:write')` 无人拥有）；
+  2. planning-api 补 `spring-boot-starter-kafka`（Boot 4 拆分模块，原构建缺 KafkaTemplate）；
+  3. Kafka producer `delivery.timeout.ms` 30000→120000（必须 ≥ linger+request.timeout）；
+  4. planning-api mission 参数补 VRPTW 契约（start/waypoints/num_vehicles/capacity/speed）；
+  5. **algorithm-engine 补 Kafka task consumer**（原先只有 HTTP submit，任务永远不被消费）；
+  6. scheduler 支持外部 task_id（沿用 Java UUID），结果状态改大写 `SUCCESS/FAILED`；
+  7. planning-api consumer 支持 `routes` 结构落库。
+- 实测（`perf/v2_mission_10x200_20261128.json`）：10 架 / **200 单 → 38 条路线、4.7 s、SUCCESS、mission_plan 已落库**。
+- 已知偏差：VRPTW 当前未使用 `num_vehicles` 约束（38 条路线 > 10 架）；如需严格 10 架，需修正规划器的车队上限。

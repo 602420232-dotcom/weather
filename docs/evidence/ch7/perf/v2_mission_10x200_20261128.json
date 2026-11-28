@@ -1,0 +1,14 @@
+{
+  "stack": "uav-platform-v2: planning-api (Kafka task) -> algorithm-engine (vrptw) -> Kafka result -> planning-api consumer",
+  "payload": {
+    "tasks": 200,
+    "uavs": 10
+  },
+  "taskId": "3a0c98aa775343fca691a6e540390ab1",
+  "status": "SUCCESS",
+  "elapsed_s": 4.7,
+  "routes": 38,
+  "vehiclesUsed": 38,
+  "totalCost": 17.669770857857753,
+  "missionPlanSaved": true
+}
