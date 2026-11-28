@@ -239,3 +239,15 @@ server {
 仍已把工作区转 LF 并加 `.gitattributes`（`*.sh text eol=lf`）保证 Windows/WSL 一致。
 
 **未覆盖**：独立 dockerd 上的全新构建（14 镜像）、WSL 内 CUDA、子模块 `uav-platform-v2` 的脚本、init-db 重放。真正上服务器前建议补做"干净 Linux + 从源码 build"的演练。
+
+### 14.1 独立 dockerd 全量构建（2026-11-28 完成）
+
+在 WSL 里起独立 dockerd（`/var/lib/docker-native`，socket `/var/run/docker-native.sock`），**13/13 服务镜像全部从源码构建成功**（45.56 GB）。详见 `docs/evidence/ch7/native_build_20261128.md`。
+
+关键经验（正式服务器会复用）：
+
+1. **Docker Hub 可能被 DNS 污染**：先配 `registry-mirrors` 再构建（本次用 daocloud/1ms/xuanyuan 三选一，daocloud 可用）；
+2. **Maven/pip/apt 在国内会限速**：构建前在基础镜像层注入 aliyun 源（或服务器上配 `~/.m2/settings.xml`、`pip.conf`、`sources.list`），可把构build从数小时压到 ~1 小时；
+3. `docker compose build` 的 bake 模式在多次中断/重启后可能卡在 `load local bake definitions`，逐服务构建更稳；
+4. 后台构建务必 `setsid nohup`，否则父 shell 退出即被回收；
+5. model-engine（CUDA + torch）是最大镜像（9.79 GB），server 构建需预留 ≥50 GB 磁盘与 ≥30 GB 构建缓存空间。
