@@ -188,7 +188,7 @@ services:
       UAV_PYTHON_SCRIPT_PATH: /app/python
       PLANNING_PYTHON_SCRIPT: three_layer_planner.py
       JAVA_TOOL_OPTIONS: "-Xmx512m"
-      UAV_PYTHON_TIMEOUT: "180000"
+      UAV_PYTHON_TIMEOUT: "300000"
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-rootpass}
       NACOS_SERVER: uav-nacos:8848
@@ -202,7 +202,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 4096M
+          memory: 6144M
         reservations:
           memory: 512M
     networks:

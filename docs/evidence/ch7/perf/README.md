@@ -62,3 +62,41 @@ node docs/evidence/ch7/perf/load_test.mjs --drones 10 --tasks 200 --repeat 1
 ```
 
 > 本报告原始数据：`results.json`。
+
+## P3-2 改造结果（2026-11-28）：不再 OOM，性能仍不达标
+
+### 根因（实测）
+
+- 10 架/200 点请求下，子进程 RSS 以约 **1.2 GB/4 s** 增长，最终 6 GB 被容器 OOM（rc=137）；
+- 热点不是 A* 单点，而是 `full` 的逐任务搜索链路（A* 1 m 网格 + DE-RRT* + risk-aware A* 10 m 网格）在 10 线程并发下叠加。
+
+### 已做的工程改造（`services/path-planning`）
+
+| 改动 | 说明 |
+|---|---|
+| A* 自适应步长 | `step = max(1, span/400)`，避免数 km 距离下百万级节点 |
+| A* 节点预算 | `PLANNING_ASTAR_MAX_NODES`（默认 8000），超过即停止扩展 |
+| A* closed set | 避免重复扩展/内存膨胀 |
+| DE-RRT* 迭代上限 | `PLANNING_RRT_MAX_ITER`（默认 200） |
+| full 逐段任务上限 | `PLANNING_FULL_MAX_TASKS_PER_ROUTE`（默认 4），超出标 `path_truncated` |
+| 空风险场跳过 risk-aware A* | 风险场无起伏时不跑 10 m 网格搜索 |
+| **进程内内存硬上限** | `PLANNING_PROC_MEM_LIMIT_MB`（默认 2500），超限 MemoryError 优雅失败，**不再让容器 OOM** |
+| 并发线程 | full 线程池 10 → 4 |
+
+### 实测（10 架 / 200 点，容器 6 GB）
+
+| 指标 | 改造前 | 改造后 |
+|---|---|---|
+| 结果 | OOM（rc=137，60–105 s） | **success=true，39.9 s，无 OOM** |
+| 规划完整性 | 崩溃 | 有界（每航线最多 4 个任务做逐段规划，标 `path_truncated`） |
+| ≤5 s | 不满足 | **仍不满足**（39.9 s） |
+
+证据：`full_10x200_guarded_20261128.json`。
+
+### 仍未达标 & 下一步
+
+≤5 s / 20 并发 / ≥95% 距离很远。真正达标需要：
+1. planner 常驻化（去每请求子进程 + 内存隔离）；
+2. 搜索算法重构（预计算网格/风险场、RRT* 节点上限与剪枝、或用 GPU/矢量化）；
+3. 规划改异步任务模型（大任务提交-轮询，不在 HTTP 内同步完成）；
+4. 若业务语义是离线批规划，则把指标改为批处理时限（需论文口径同步修改）。

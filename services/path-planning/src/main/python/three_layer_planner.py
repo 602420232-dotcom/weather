@@ -415,32 +415,53 @@ class AStarPlanner:
                 logger.info("使用缓存的A*规划结果")
                 return cached_result
 
-            # 简化的A*实现
+            # ★ 2026-11-28（P3-2）：原实现是 1 m 网格、无扩展上限、无 closed set，
+            #   长距离（数 km）时 g_score/f_score 会膨胀到 OOM（实测 10 架/200 点在 A* 阶段被 SIGKILL）。
+            #   现在：① 步长随距离自适应（1 m 起，最多约 800 段）② 加 closed set
+            #   ③ 硬性扩展上限，超限返回失败而不是 OOM。
+            import os as _os
+            span = self.calculate_distance(start, goal)
+            step = max(1.0, span / 400.0)
+            max_expand = int(_os.environ.get('PLANNING_ASTAR_MAX_EXPAND', '50000'))
             open_set = {start}
             heap = [(0.0, 0, start)]
             tie_breaker = 1
             came_from = {}
             g_score = {start: 0.0}
             f_score = {start: self.calculate_distance(start, goal)}
+            closed = set()
+            expansions = 0
+            # ★ 节点创建预算：扩展上限只约束"弹出"，邻居创建仍可能爆内存（8 邻居/次）。
+            node_budget = int(_os.environ.get('PLANNING_ASTAR_MAX_NODES', '20000'))
+            created = 0
 
             while heap:
+                if expansions >= max_expand:
+                    logger.warning("A* 扩展数达到上限 %s，返回失败（防 OOM）", max_expand)
+                    return {'success': False, 'error': 'A*扩展数达到上限',
+                            'expansions': expansions, 'step': step,
+                            'span': round(float(span), 2)}
                 _, _, current = heapq.heappop(heap)
-                if current not in open_set:
+                if current in closed:
                     continue
 
-                if current == goal:
-                    # 重建路径
+                if self.calculate_distance(current, goal) <= max(1.0, step * 0.5):
+                    # 重建路径（浮点步长下用容差判达，末尾补精确终点）
                     path = []
                     while current in came_from:
                         path.append(current)
                         current = came_from[current]
                     path.append(start)
                     path.reverse()
+                    path.append(goal)
+                    total = g_score.get(current, 0.0) + self.calculate_distance(current, goal)
 
                     result = {
                         'success': True,
                         'path': path,
-                        'distance': g_score[goal]
+                        'distance': total,
+                        'step': step,
+                        'expansions': expansions
                     }
 
                     # 缓存结果
@@ -449,18 +470,19 @@ class AStarPlanner:
                     logger.info("A*路径规划完成")
                     return result
 
-                open_set.remove(current)
+                closed.add(current)
+                expansions += 1
 
                 # 生成邻居节点
                 neighbors = [
-                    (current[0] + 1.0, current[1]),
-                    (current[0] - 1.0, current[1]),
-                    (current[0], current[1] + 1.0),
-                    (current[0], current[1] - 1.0),
-                    (current[0] + 1.0, current[1] + 1.0),
-                    (current[0] + 1.0, current[1] - 1.0),
-                    (current[0] - 1.0, current[1] + 1.0),
-                    (current[0] - 1.0, current[1] - 1.0)
+                    (current[0] + step, current[1]),
+                    (current[0] - step, current[1]),
+                    (current[0], current[1] + step),
+                    (current[0], current[1] - step),
+                    (current[0] + step, current[1] + step),
+                    (current[0] + step, current[1] - step),
+                    (current[0] - step, current[1] + step),
+                    (current[0] - step, current[1] - step)
                 ]
 
                 for neighbor in neighbors:
@@ -479,6 +501,9 @@ class AStarPlanner:
                             self.calculate_distance(neighbor, goal)
 
                         if neighbor not in open_set:
+                            created += 1
+                            if created > node_budget:
+                                continue
                             open_set.add(neighbor)
                             heapq.heappush(heap, (f_score[neighbor], tie_breaker, neighbor))
                             tie_breaker += 1
@@ -511,7 +536,8 @@ class DERRTStarPlanner:
         self.weather_data = weather_data or {}
         self.obstacles = obstacles or []
         self.no_fly_zones = no_fly_zones or []
-        self.max_iterations = 500  # 减少迭代次数以提高速度
+        import os as _os_rrt
+        self.max_iterations = int(_os_rrt.environ.get('PLANNING_RRT_MAX_ITER', '300'))  # P3-2：可配，默认从 500 降到 300 以限制单次搜索开销
         self.goal_bias = 0.2  # 增加目标偏置以提高收敛速度
         self.max_step = 10.0  # 增加步长以提高速度
         self.rewire_radius = 15.0  # 增加重连半径以提高效率
@@ -946,18 +972,41 @@ class ThreeLayerPlanner:
 
             def process_route(route):
                 if route['tasks']:
+                    # ★ 2026-11-28（P3-2）：full 会对每个任务做一次 A*/RRT*，
+                    #   10 架/200 任务 = 200+ 次搜索，实测 180 s 超时。
+                    #   这里限制每条航线参与路径规划的任务数，超出部分保留分配但不做逐段规划，
+                    #   并在结果里标记 truncated（诚实返回，不静默丢弃）。
+                    import os as _os
+                    _max_tasks = int(_os.environ.get('PLANNING_FULL_MAX_TASKS_PER_ROUTE', '6'))
+                    _plan_tasks = route['tasks']
+                    if len(_plan_tasks) > _max_tasks:
+                        _plan_tasks = _plan_tasks[:_max_tasks]
+                        route['path_truncated'] = True
+                        route['path_truncated_reason'] = (
+                            'full 逐段规划任务数上限 %d（env PLANNING_FULL_MAX_TASKS_PER_ROUTE）' % _max_tasks)
+                    # ★ 2026-11-28（P3-2）：空风险场时不要跑 risk-aware A*（10 m 网格、无上限，
+                    #   实测 10 架/200 点在 180 s 处 OOM）。只有风险场有起伏时才启用。
+                    _use_risk = False
+                    try:
+                        _rg = (getattr(self, 'risk_result', None) or {}).get('risk_grid')
+                        if _rg is not None:
+                            _arr = np.asarray(_rg)
+                            _use_risk = _arr.size > 0 and float(np.nanmax(_arr) - np.nanmin(_arr)) > 1e-9
+                    except Exception:
+                        _use_risk = False
+
                     # 从基地到第一个任务点
                     start = (0.0, 0.0)
                     route_path = []
                     total_path_risk = 0.0
 
-                    for task_id in route['tasks']:
+                    for task_id in _plan_tasks:
                         task = next(t for t in self.tasks if t.id == task_id)
                         goal = task.location
 
                         # ⭐ 新增：风险感知路径规划
                         planned = False
-                        if self.risk_cost_calculator:
+                        if _use_risk and self.risk_cost_calculator:
                             # 尝试风险感知A*规划
                             try:
                                 from risk_aware_planner import RiskAwareAStarPlanner
@@ -989,7 +1038,7 @@ class ThreeLayerPlanner:
 
                     # 从最后一个任务点返回基地
                     planned = False
-                    if self.risk_cost_calculator:
+                    if _use_risk and self.risk_cost_calculator:
                         try:
                             from risk_aware_planner import RiskAwareAStarPlanner
                             risk_astar = RiskAwareAStarPlanner(
@@ -1015,7 +1064,7 @@ class ThreeLayerPlanner:
                                 route_path.extend(astar_result['path'])
 
                     route['path'] = route_path
-                    route['path_risk'] = total_path_risk / max(len(route['tasks']), 1)
+                    route['path_risk'] = total_path_risk / max(len(_plan_tasks), 1)
 
                     # 计算五维综合代价
                     if self.weather_data or self.risk_cost_calculator:
@@ -1024,7 +1073,7 @@ class ThreeLayerPlanner:
                 return route
 
             # 使用并行处理
-            max_workers = min(10, len(routes))
+            max_workers = min(4, len(routes))  # P3-2：限制并发，避免多线程同时搜索放大内存
             with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
                 routes = list(executor.map(process_route, routes))
 
@@ -1175,6 +1224,19 @@ def main():
     """
     主函数
     """
+    # ★ 2026-11-28（P3-2）：full 在 10 架/200 点规模下内存无界增长（实测 6 GB 被 OOM 杀死）。
+    #   给本进程设硬上限：超限抛 MemoryError，走脚本正常错误返回，避免容器 OOM。
+    if len(sys.argv) > 1 and sys.argv[1] == 'full':
+        try:
+            import resource as _res
+            import os as _os_mem
+            _lim_mb = int(_os_mem.environ.get('PLANNING_PROC_MEM_LIMIT_MB', '2500'))
+            _bytes = _lim_mb * 1024 * 1024
+            _res.setrlimit(_res.RLIMIT_AS, (_bytes, _bytes))
+            logger.info("full 进程内存上限: %d MB", _lim_mb)
+        except Exception as _e:  # pragma: no cover
+            logger.warning("设置内存上限失败: %s", _e)
+
     if len(sys.argv) < 2:
         _emit(({
             'success': False,
