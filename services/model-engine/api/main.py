@@ -297,6 +297,63 @@ def health():
     return {"status": "healthy", "device": str(device)}
 
 
+@app.get("/api/v1/model-layer/risk")
+def model_layer_risk(lat: float, lon: float):
+    """P3-5：用 model-layer 的 GPR 权重产物做风险估计，并做 scorecard 门控。
+
+    - 模型产物：`MODEL_LAYER_ARTIFACT`（默认 /app/model-layer-artifacts/gpr_risk_artifact.joblib）
+    - 门控：`MODEL_LAYER_SCORECARD`（默认 /app/model-layer-scorecards/scorecard_wrf_era5.json）
+      缺记分卡 ⇒ fusion_allowed=false（不给出融合结论，落实 model-layer 的"无卡不融合"纪律）
+    """
+    import json
+    import os
+
+    artifact_path = os.environ.get("MODEL_LAYER_ARTIFACT",
+                                   "/app/model-layer-artifacts/gpr_risk_artifact.joblib")
+    scorecard_path = os.environ.get("MODEL_LAYER_SCORECARD",
+                                    "/app/model-layer-scorecards/scorecard_wrf_era5.json")
+    if not os.path.exists(artifact_path):
+        raise HTTPException(status_code=503, detail={"available": False,
+                                                     "reason": "artifact missing: " + artifact_path})
+    try:
+        import joblib
+        import numpy as np
+
+        bundle = joblib.load(artifact_path)
+        gpr, sx, sy = bundle["gpr"], bundle["scaler_x"], bundle["scaler_y"]
+        pred = sy.inverse_transform(
+            gpr.predict(sx.transform(np.array([[lat, lon]], dtype=float))).reshape(-1, 1)).ravel()
+        value = round(float(pred[0]), 3)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=500, detail={"available": False, "error": str(exc)})
+
+    scorecard = None
+    fusion_allowed = False
+    if os.path.exists(scorecard_path):
+        try:
+            with open(scorecard_path, encoding="utf-8") as fh:
+                sc = json.load(fh)
+            row = None
+            for key in (sc.get("rows") or {}):
+                row = sc["rows"][key]
+                break
+            scorecard = {"path": scorecard_path, "schema": sc.get("schema"),
+                         "row": row, "note": "scorecard 依据；t2m 口径待核（见 docs/137）"}
+            fusion_allowed = True
+        except Exception as exc:  # noqa: BLE001
+            scorecard = {"path": scorecard_path, "error": str(exc)}
+
+    return {
+        "available": True,
+        "lat": lat, "lon": lon,
+        "gpr_abs_wind_residual_mps": value,
+        "artifact": artifact_path,
+        "scorecard": scorecard,
+        "fusion_allowed": fusion_allowed,
+        "reason": None if fusion_allowed else "no scorecard ⇒ 拒绝融合（model-layer 纪律）",
+    }
+
+
 @app.get("/api/v1/model-layer/status")
 def model_layer_status():
     """P2-2 服务引用：以包形式导入 `services/model-layer`（cfo/scorecard）。

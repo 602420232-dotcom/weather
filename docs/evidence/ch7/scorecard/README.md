@@ -71,3 +71,16 @@ docker exec trae-uav-model-engine sh -c 'SC_FIELDS=/tmp/fengwu_fields.npz SC_MOD
 补齐需按 `fetch_all_cases.py` 逐例拉取 ARCO/ERA5（外部网络 + 凭据）。
 
 产物：`scorecard_fengwu_lead{6,12,18}_20261128.json`、`scorecard_fengwu_multilead_20261128.json`。
+
+
+## model-layer 在线接入（P3-5，2026-11-28）
+
+`model-engine` 新增 `GET /api/v1/model-layer/risk?lat=&lon=`：
+
+- 加载 `gpr_risk_artifact.joblib`（P1-7 产物）→ 输出 `gpr_abs_wind_residual_mps`；
+- 读取记分卡 JSON（`MODEL_LAYER_SCORECARD`）作为**融合门控依据**：
+  - 有记分卡 → `fusion_allowed=true`，并返回 scorecard 行（t2m/u10/v10 的 rmse/bias/n）；
+  - 无记分卡 → `fusion_allowed=false`，`reason="no scorecard ⇒ 拒绝融合（model-layer 纪律）"`。
+
+实测（30.6N, 104.0E）：GPR 1.494 m/s；有卡时 fusion_allowed=true；去掉 scorecard 路径后 fusion_allowed=false。
+证据：`model_layer_risk_endpoint_20261128.json`。

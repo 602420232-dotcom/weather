@@ -265,3 +265,15 @@ server {
 
 原生引擎只做了构建、未起栈；小栈起跑、条 4 改造、冷偏差、记分卡扩展、model-layer 在线接入等
 P3 任务与优先级见 `D:\weather\docs\138_P3任务规划_20261128.md`（平台侧执行计划）。
+
+
+### 14.4 原生引擎小栈（P3-1）
+
+已在本机 WSL 原生 dockerd 上起 7 容器（mysql/redis/nacos + platform/gateway/wrf/frontend），
+端口 18080/18088/18081/18000；登录、注册真实 wrfout、`/api/wrf/stats`、前端全部 200。
+复现与清理见 `docs/evidence/ch7/p3_stack/README.md`。
+
+### 14.5 model-layer 在线接入（P3-5）
+
+`GET /api/v1/model-layer/risk?lat=&lon=`：GPR 权重 + scorecard 融合门控（无卡拒绝融合）。
+证据见 `docs/evidence/ch7/scorecard/README.md` 末节。
