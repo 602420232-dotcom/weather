@@ -79,4 +79,4 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
   6. scheduler 支持外部 task_id（沿用 Java UUID），结果状态改大写 `SUCCESS/FAILED`；
   7. planning-api consumer 支持 `routes` 结构落库。
 - 实测（`perf/v2_mission_10x200_20261128.json`）：10 架 / **200 单 → 38 条路线、4.7 s、SUCCESS、mission_plan 已落库**。
-- 已知偏差：VRPTW 当前未使用 `num_vehicles` 约束（38 条路线 > 10 架）；如需严格 10 架，需修正规划器的车队上限。
+- 已知偏差（已修复）：原 VRPTW 未使用 `num_vehicles`（38 条路线 > 10 架）。2026-11-28 晚加“车队上限强制归并”（方向感知最佳归并 + 均衡重打包兜底），实测 **10 架/200 单 → 恰好 10 条路线、4.1 s**，证据 `perf/v2_mission_10x200_fleet10_20261128.json`。
