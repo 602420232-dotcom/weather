@@ -129,6 +129,15 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 
 - `gateway/api-gateway/application.yml`：`management.server.port=8089`，`management.endpoints.web.exposure.include=health,info,metrics,prometheus`；移除 `actuator` 自引用路由。
 - 网关健康检查改探 `http://localhost:8089/actuator/health`（compose）。
+- 其余 7 个 Java 服务 actuator 已放行；Prometheus target 10/10 up。
 - Prometheus 目标 `uav-gateway:8089` **up**；网关不再因抓取而 OOM。
-- 其余 Java 服务的 `/actuator/prometheus` 仍 403（安全策略未放行），监控 target 中显示 down；如需全量指标，需在 common-security 放行 actuator 后重建各服务（未做）。
+- ~~其余 Java 服务 `/actuator/prometheus` 403~~ → 已在 `common-security` 放行 `/actuator/**` 并重建 7 个服务；2026-11-29 实测 **10/10 Prometheus target 全部 up**。
 - 系统管理页权限表补齐：`scripts/patch-20261128-rbac.sql`（sys_user/sys_role/sys_permission 列差异）。
+
+
+## 2026-11-29 收尾
+
+- `/actuator/**` 在 `common-security` permitAll（内网）；7 个 Java 服务重建后指标端点全部 200。
+- console `public/vite.svg` 补齐（288 B UAV 图标），`/vite.svg` 200。
+- `scripts/patch-20261128-rbac.sql` 已挂入 MySQL init 目录并加入 `deploy.sh` 部署步骤（幂等，重复列错误忽略）。
+- conflict-alerts 支持 `offset`/`limit` 分页：`limit=1&offset=1`、`status` 过滤、`limit=999` 上限 200 均实测通过。

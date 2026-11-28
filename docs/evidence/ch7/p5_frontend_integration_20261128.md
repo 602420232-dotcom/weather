@@ -40,3 +40,14 @@ UI 实测（Playwright）：气象页单点查询出结果（位置 116.4,39.9 /
 2. **网关管理端口**：`management.server.port=8089`，暴露 health/metrics/prometheus；移除自引用 `/actuator/**` 路由；compose 健康检查改探 8089；Prometheus 目标 `uav-gateway:8089` **up**，网关 OOM 未再出现。
 3. **系统管理页 500**：补 `sys_user.role/deleted`、`sys_role.status/deleted`、`sys_permission` 缺失列（`scripts/patch-20261128-rbac.sql`）；`DatabaseController` 修复 `rows/columns` 保留字别名；网关补 `/users,/roles,/permissions,/database,/experiments` 路由；RoleList 做后端 snake_case → 前端字段映射。
 4. **catch-all 回归**：26 个真实路由 + 3 个已删除路由 + 3 个未知路径 = **32/32 通过**；未知/旧地址均回落 `/dashboard`；全站仅剩 `/vite.svg` 404（静态图标缺失，无功能影响）。证据 `perf/catch_all_regression_20261128.json`、截图 18/19。
+
+
+## 第三轮修复（2026-11-29）
+
+1. **actuator 全放行**：`common-security/SecurityConfig` 增加 `/actuator/**` permitAll；重建 platform/weather/risk/assimilation/observation/utm/planning 七个服务，指标端点全部 200；Prometheus target 10/10 up。
+2. **/vite.svg**：新增 `console/public/vite.svg`（UAV 图标），重建 console 后 `/vite.svg` 200。
+3. **RBAC 补丁入部署**：`scripts/patch-20261128-rbac.sql` 挂到 MySQL `docker-entrypoint-initdb.d`，并在 `deploy.sh` 启动 MySQL 后执行（幂等）。
+4. **conflict-alerts 分页**：新增 `offset` 参数（`LIMIT offset, limit`，limit 上限 200）；curl 实测：
+   - `limit=1` → 1 条；`limit=1&offset=1` → 第 2 条；
+   - `status=RESOLVED` → 仅 RESOLVED 行；`status=ACTIVE&limit=1&offset=1` 组合正确；
+   - `limit=999` → 服务端按 200 封顶。
