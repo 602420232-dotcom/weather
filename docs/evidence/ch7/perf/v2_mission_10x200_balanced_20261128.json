@@ -1,0 +1,26 @@
+{
+  "test": "VRPTW fleet=10, balance_weight=0.5 + rebalance pass",
+  "uavs": 10,
+  "tasks": 200,
+  "status": "SUCCESS",
+  "elapsed_s": 4.1,
+  "vehicles_used": 10,
+  "routes": 10,
+  "total_cost": 5.92189836186995,
+  "loads": [
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "load_min": 20.0,
+  "load_max": 20.0,
+  "load_avg": 20.0,
+  "spread": 0.0
+}
