@@ -1,3 +1,5 @@
+# ⚠️ DEPRECATED（2026-11-28）：本脚本以 truth_surf.npz 为真值，而该文件实为 ARCO 2022-07-01
+#    数据（装错日期，见 docs/137 §9）。仅作历史复现；新记分卡请用 ARCO 直取（TRUTH_CALIBER.md）。
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """P2-2 ③ 记分卡：WRF 后处理场（pathplan 06Z）vs ERA5 T06 分析场。

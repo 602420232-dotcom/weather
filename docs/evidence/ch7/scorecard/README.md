@@ -1,3 +1,7 @@
+> **真值口径（必读）**：本目录**唯一可用真值 = ARCO ERA5 原始 chunk**（GCS 直取）。
+> `truth_surf.npz` 已废弃（实为 2022-07-01 数据，见 `TRUTH_CALIBER.md` 与 `D:\weather\docs\137 §9`）。
+> 旧 `scorecard_wrf_era5.json` / `scorecard_fengwu_*` 的 t2m 列作废，仅作管道证据。
+
 # P2-2 ③ 记分卡产物（2026-11-28）
 
 > 路线 B（用户拍板先做）已出产物；随后把 **A（风乌）** 也跑通——GPU 已启用，风乌输出直接打分。

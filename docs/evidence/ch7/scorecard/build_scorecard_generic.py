@@ -1,3 +1,5 @@
+# ⚠️ 注意（2026-11-28）：默认 SC_TRUTH=/tmp/truth_surf.npz 已废弃（实为 2022-07-01 数据）。
+#    新用途请改用 ARCO 原始 chunk 作为真值，见 TRUTH_CALIBER.md。
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """通用记分卡：任意模型（WRF/FengWu）在 WRF 域上的场 → ERA5 0.25° 域内子集打分。
