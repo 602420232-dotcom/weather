@@ -8,9 +8,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # 安装 Python 依赖
+# ★ 2026-11-28 修：原写法 `... 2>/dev/null || pip install numpy scipy torch` 会在
+#   requirements 安装**瞬时失败**时静默回退，产出缺 fastapi/uvicorn 的镜像
+#   （实测：构建成功但容器起不来 `exec: "uvicorn": executable file not found`）。
+#   现在失败即构建失败，不再掩盖。
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt 2>/dev/null || \
-    pip install --no-cache-dir numpy scipy torch --only-binary=:all:
+ENV PIP_DEFAULT_TIMEOUT=180
+RUN pip install --no-cache-dir --timeout 180 --retries 10 -r requirements.txt
 
 # model-engine 代码
 COPY . /app/model-engine/

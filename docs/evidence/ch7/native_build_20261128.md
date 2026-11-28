@@ -54,3 +54,35 @@
 2. 仅"构建成功"，**未在原生引擎上 `up` 跑起来**（端口/网络与现有栈冲突，需要独立端口映射或停现有栈）；
 3. 镜像源注入是环境层 hack（retag 基础镜像），不是仓库/CI 的正式方案；正式服务器建议在 `daemon.json` + `~/.m2/settings.xml` + `pip.conf` 层面配置；
 4. 构建缓存 30 GB 未清理（`docker builder prune` 可回收）。
+
+## 构建后抽检（重要：构建成功 ≠ 镜像可用）
+
+对构建产物做启动/内容抽检，发现 **model-engine 首次"构建成功"但缺 fastapi/uvicorn**：
+
+- 原因：Dockerfile 原写法 `pip install -r requirements.txt 2>/dev/null || pip install numpy scipy torch`——
+  首次安装在下载 539 MB torch 时 **read timeout**，stderr 被丢弃，静默回退只装了 3 个包；
+- 现象：`docker run` 报 `exec: "uvicorn": executable file not found in $PATH`；
+- 修复（已入仓 `services/model-engine/Dockerfile`）：
+  1. 去掉 `2>/dev/null || fallback`，失败即构建失败；
+  2. 加 `ENV PIP_DEFAULT_TIMEOUT=180` 与 `--timeout 180 --retries 10`；
+- 重建结果：model-engine **10.8 GB**，`fastapi 0.165.0 / uvicorn 0.54.0 / torch 2.15.0+cu132`，
+  `docker run` 能起 uvicorn（日志显示设备 cpu，原生引擎未配 GPU runtime）。
+
+其余镜像抽检：
+
+| 镜像 | 检查 | 结果 |
+|---|---|---|
+| api-gateway | `/app/app.jar` 存在 | ✅ 76 MB |
+| frontend | `nginx -v` + html 资产 | ✅ nginx 1.31.10 |
+| model-engine | fastapi/uvicorn/torch + 启动 | ✅（修复后） |
+
+## 环境清理提示
+
+原生 dockerd 仍在 WSL 内运行（data-root `/var/lib/docker-native`，约 43 GB）。回收：
+
+```bash
+# 只清构建缓存（保留镜像）
+DOCKER_HOST=unix:///var/run/docker-native.sock docker builder prune -af
+# 或彻底停掉并删除数据
+pkill -f "dockerd.*docker-native"; sudo rm -rf /var/lib/docker-native
+```
