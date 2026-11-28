@@ -141,3 +141,12 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - console `public/vite.svg` 补齐（288 B UAV 图标），`/vite.svg` 200。
 - `scripts/patch-20261128-rbac.sql` 已挂入 MySQL init 目录并加入 `deploy.sh` 部署步骤（幂等，重复列错误忽略）。
 - conflict-alerts 支持 `offset`/`limit` 分页：`limit=1&offset=1`、`status` 过滤、`limit=999` 上限 200 均实测通过。
+
+
+## 2026-11-29 Swagger / zookeeper / deploy.sh
+
+- **Swagger 放行**：`common-security` 增加 `/v3/api-docs/**`、`/swagger-ui/**`、`/swagger-ui.html` permitAll；重建 7 个 Java 服务后 `curl /v3/api-docs` 全部 200（8251/8252/8253/8254/8255/8256/8259）。
+- **zookeeper healthcheck**：compose 增加 `echo srvr | nc -w 2 localhost 2181 | grep -q Mode`；重建后 `healthy`。
+- **deploy.sh 幂等验证**：默认会先 build_all（本机 Dockerfile 构建失败），已支持 `SKIP_BUILD=1` 复用镜像；`SKIP_BUILD=1 bash scripts/deploy.sh` 连续跑通，RBAC 补丁重复应用不报错、列保持不变、19 容器恢复 healthy。
+- **JWT_SECRET 修复**：`.env` 的 JWT_SECRET 不是合法 Base64，服务重建后 `JwtService` 校验失败导致 7 个服务退出；已轮换为 48 字节 Base64（64 字符），重建后全部 healthy。
+- 注意：deploy.sh 会 recreate gateway，**必须重启 console**（nginx 缓存上游 IP），否则登录 502。
