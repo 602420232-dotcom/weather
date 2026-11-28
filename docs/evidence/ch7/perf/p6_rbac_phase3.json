@@ -1,0 +1,92 @@
+[
+  {
+    "name": "obs_weather_region",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_risk_history",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_assim_tasks",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_gpr_uncertainty",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_observation_tasks",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_observation_decisions",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_utm_airspaces",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_utm_conflicts",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_planning_tasks",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_algorithms_denied",
+    "http": 403,
+    "expected": 403,
+    "pass": true
+  },
+  {
+    "name": "obs_mission_denied",
+    "http": 403,
+    "expected": 403,
+    "pass": true
+  },
+  {
+    "name": "admin_algorithms",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "admin_experiments",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "admin_tenants",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "admin_utm_env",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  }
+]

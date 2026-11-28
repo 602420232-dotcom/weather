@@ -62,3 +62,10 @@
 - 6 服务 41 端点双轨；AccessDenied → HTTP 403；读注解含 OBSERVER。
 - OBSERVER 复测 10/10：7 读 200、3 写 403；admin 写回归成功；OBSERVER seed 幂等。
 - 剩余 50 端点角色回退（权限键未定义）。
+
+
+## 阶段 3 状态（2026-11-29 深夜）
+
+- 全部控制器端点已双轨（0 个纯角色注解）；新增 32 权限键（共 107）。
+- 角色权限：SUPER_ADMIN 107 / TENANT_ADMIN 92 / OPERATOR 53 / OBSERVER 40 / ALGORITHM_ADMIN 23。
+- OBSERVER+admin 复测 15/15；角色回退暂留，待 OPERATOR/TENANT_ADMIN 回归后移除。

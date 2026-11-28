@@ -207,3 +207,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 6 服务 41 端点双轨迁移；AccessDenied 统一 HTTP 403；读回退含 OBSERVER。
 - OBSERVER 复测 10/10（7 读 200 / 3 写 403）；admin 写回归成功；seed 幂等 38→38。
 - 剩余约 50 端点角色回退待补权限键；证据 `perf/p6_rbac_phase2_observer.json`。
+
+
+## RBAC 阶段 3（2026-11-29）
+
+- 剩余 50 端点迁移完成，全仓无纯角色注解；新增 32 权限键（107 总数），seed 幂等。
+- 角色权限基数：1/2/3/4/5 → 107/92/53/40/23。
+- OBSERVER+admin 复测 15/15（读 200、越权 403）；证据 `perf/p6_rbac_phase3.json`。
+- 角色回退保留，待 OPERATOR/TENANT_ADMIN 回归后再移除。

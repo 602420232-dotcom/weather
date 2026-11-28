@@ -1,0 +1,434 @@
+[
+ {
+  "service": "assimilation-api",
+  "file": "GprPostprocessController.java",
+  "line": 36,
+  "base": "/api/v1/assimilation",
+  "http": "POST",
+  "path": "/gpr-postprocess",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "assimilation-api",
+  "file": "GprPostprocessController.java",
+  "line": 53,
+  "base": "/api/v1/assimilation",
+  "http": "GET",
+  "path": "/gpr/uncertainty",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER','OBSERVER')"
+ },
+ {
+  "service": "observation-api",
+  "file": "ObservationController.java",
+  "line": 50,
+  "base": "/api/v1/observation/tasks",
+  "http": "POST",
+  "path": "",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "observation-api",
+  "file": "ObservationDecisionController.java",
+  "line": 52,
+  "base": "/api/v1/observation/decisions",
+  "http": "GET",
+  "path": "",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER','OBSERVER')"
+ },
+ {
+  "service": "utm-api",
+  "file": "ConflictAlertController.java",
+  "line": 29,
+  "base": "/api/v1/utm",
+  "http": "GET",
+  "path": "/conflict-alerts",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER','OBSERVER')"
+ },
+ {
+  "service": "utm-api",
+  "file": "FlightPlanController.java",
+  "line": 24,
+  "base": "/api/v1/flight-plans",
+  "http": "POST",
+  "path": "",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "utm-api",
+  "file": "UtmEnvironmentController.java",
+  "line": 42,
+  "base": "/api/v1/utm/environment",
+  "http": "GET",
+  "path": "/config",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'OPERATOR')"
+ },
+ {
+  "service": "utm-api",
+  "file": "UtmEnvironmentController.java",
+  "line": 63,
+  "base": "/api/v1/utm/environment",
+  "http": "POST",
+  "path": "/switch",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "utm-api",
+  "file": "UtmEnvironmentController.java",
+  "line": 110,
+  "base": "/api/v1/utm/environment",
+  "http": "POST",
+  "path": "/test-connection",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 43,
+  "base": "/api/v1/algorithms",
+  "http": "POST",
+  "path": "/register",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 62,
+  "base": "/api/v1/algorithms",
+  "http": "GET",
+  "path": "",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 80,
+  "base": "/api/v1/algorithms",
+  "http": "GET",
+  "path": "/{id}",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 94,
+  "base": "/api/v1/algorithms",
+  "http": "DELETE",
+  "path": "/{id}",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 105,
+  "base": "/api/v1/algorithms",
+  "http": "POST",
+  "path": "/{id}/versions",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 119,
+  "base": "/api/v1/algorithms",
+  "http": "GET",
+  "path": "/{id}/versions",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 134,
+  "base": "/api/v1/algorithms",
+  "http": "POST",
+  "path": "/{id}/health-check",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 145,
+  "base": "/api/v1/algorithms",
+  "http": "POST",
+  "path": "/health-check-all",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 158,
+  "base": "/api/v1/algorithms",
+  "http": "GET",
+  "path": "/registry/stats",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 169,
+  "base": "/api/v1/algorithms",
+  "http": "GET",
+  "path": "/registry/{category}",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 180,
+  "base": "/api/v1/algorithms",
+  "http": "PUT",
+  "path": "/registry/{id}/status",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 193,
+  "base": "/api/v1/algorithms",
+  "http": "POST",
+  "path": "/registry/{id}/test",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN', 'OPERATOR')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AlgorithmRegistryController.java",
+  "line": 206,
+  "base": "/api/v1/algorithms",
+  "http": "POST",
+  "path": "/{id}/status",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ApiKeyController.java",
+  "line": 31,
+  "base": "/api/v1/api-keys",
+  "http": "POST",
+  "path": "",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ApiKeyController.java",
+  "line": 55,
+  "base": "/api/v1/api-keys",
+  "http": "GET",
+  "path": "/tenant/{tenantId}",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "platform-api",
+  "file": "AuthController.java",
+  "line": 180,
+  "base": "/api/v1/auth",
+  "http": "POST",
+  "path": "/reset-password",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 45,
+  "base": "/api/v1/experiments",
+  "http": "GET",
+  "path": "",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 56,
+  "base": "/api/v1/experiments",
+  "http": "GET",
+  "path": "/{id}",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 71,
+  "base": "/api/v1/experiments",
+  "http": "POST",
+  "path": "",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 82,
+  "base": "/api/v1/experiments",
+  "http": "DELETE",
+  "path": "/{id}",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 97,
+  "base": "/api/v1/experiments",
+  "http": "POST",
+  "path": "/{id}/snapshot",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 112,
+  "base": "/api/v1/experiments",
+  "http": "GET",
+  "path": "/{id}/snapshot",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 129,
+  "base": "/api/v1/experiments",
+  "http": "POST",
+  "path": "/{id}/restore",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 147,
+  "base": "/api/v1/experiments",
+  "http": "POST",
+  "path": "/compare",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 180,
+  "base": "/api/v1/experiments",
+  "http": "GET",
+  "path": "/{id}/report",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "ExperimentController.java",
+  "line": 197,
+  "base": "/api/v1/experiments",
+  "http": "GET",
+  "path": "/metrics/summary",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'ALGORITHM_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "SystemConfigController.java",
+  "line": 56,
+  "base": "/api/v1/system/config",
+  "http": "PUT",
+  "path": "/demo-mode",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "TenantController.java",
+  "line": 35,
+  "base": "/api/v1/tenants",
+  "http": "POST",
+  "path": "",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN')"
+ },
+ {
+  "service": "platform-api",
+  "file": "TenantController.java",
+  "line": 58,
+  "base": "/api/v1/tenants",
+  "http": "GET",
+  "path": "/{id}",
+  "roles": "hasAnyRole('SUPER_ADMIN', 'TENANT_ADMIN', 'OPERATOR')"
+ },
+ {
+  "service": "planning-api",
+  "file": "MpcController.java",
+  "line": 31,
+  "base": "/api/v1/planning/mpc",
+  "http": "POST",
+  "path": "/submit",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "planning-api",
+  "file": "MpcController.java",
+  "line": 41,
+  "base": "/api/v1/planning/mpc",
+  "http": "GET",
+  "path": "/tasks/{taskId}",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER')"
+ },
+ {
+  "service": "planning-api",
+  "file": "MpcController.java",
+  "line": 54,
+  "base": "/api/v1/planning/mpc",
+  "http": "GET",
+  "path": "/tasks/{taskId}/result",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER')"
+ },
+ {
+  "service": "planning-api",
+  "file": "MpcController.java",
+  "line": 67,
+  "base": "/api/v1/planning/mpc",
+  "http": "POST",
+  "path": "/update-position",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "planning-api",
+  "file": "MpcController.java",
+  "line": 77,
+  "base": "/api/v1/planning/mpc",
+  "http": "POST",
+  "path": "/tasks/{taskId}/cancel",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "planning-api",
+  "file": "PlanningController.java",
+  "line": 55,
+  "base": "/api/v1/planning",
+  "http": "POST",
+  "path": "/path",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ },
+ {
+  "service": "planning-api",
+  "file": "PlanningController.java",
+  "line": 95,
+  "base": "/api/v1/planning",
+  "http": "GET",
+  "path": "/tasks/{id}",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER','OBSERVER')"
+ },
+ {
+  "service": "planning-api",
+  "file": "PlanningController.java",
+  "line": 121,
+  "base": "/api/v1/planning",
+  "http": "GET",
+  "path": "/tasks/{id}/result",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER','OBSERVER')"
+ },
+ {
+  "service": "planning-api",
+  "file": "PlanningController.java",
+  "line": 147,
+  "base": "/api/v1/planning",
+  "http": "GET",
+  "path": "/tasks/{id}/mission",
+  "roles": "hasAnyRole('ADMIN','OPERATOR','VIEWER','OBSERVER')"
+ },
+ {
+  "service": "planning-api",
+  "file": "PlanningController.java",
+  "line": 191,
+  "base": "/api/v1/planning",
+  "http": "POST",
+  "path": "/tasks/{id}/cancel",
+  "roles": "hasAnyRole('ADMIN','OPERATOR')"
+ }
+]

@@ -38,3 +38,13 @@
 - 复测（OBSERVER token）：weather/risk/assimilation/observation/utm/planning 7 个读接口全 200；planning mission（合法体）/weather point/risk assess 写接口 403；**10/10 通过**；admin 写回归成功。
 - 剩余：约 50 个端点仍角色回退（缺对应 resource_key）；阶段 3 补齐权限数据后迁移并移除回退。
 - 注意：参数校验先于方法级鉴权，畸形请求体可能先返回业务 1000；拒绝语义用合法请求验证。
+
+
+## 阶段 3（2026-11-29 深夜）
+
+- 改进注解解析（支持无参 `@PostMapping`/`@GetMapping`），迁移**剩余 50 个**端点；全仓控制器 `@PreAuthorize("hasAnyRole...")` 计数 **0**，全部进入 `@perm.has(key) or hasAnyRole(...)` 双轨。
+- 新增 **32 个权限键**（utm/conflict-alerts、environment、algorithms、experiments、system config、auth reset、assimilation gpr 等），`sys_permission` 75→107。
+- 新增 `scripts/seed-rbac-phase3-perms.sql`（权限键 + 按原注解角色授权，幂等），挂入 MySQL init + deploy.sh；重复执行 107→107。
+- 角色权限基数：SUPER_ADMIN 107、TENANT_ADMIN 92、OPERATOR 53、OBSERVER 40、ALGORITHM_ADMIN 23。
+- 复测（OBSERVER + admin）：15/15 通过——9 个读接口 200（含 gpr uncertainty、observation decisions、utm conflict-alerts）；observer 访问 algorithms 403、写 mission 403；admin algorithms/experiments/tenants/utm-env 200。
+- **角色回退仍保留**（安全网）：待 OPERATOR/TENANT_ADMIN 全量回归后再移除，当前不宣称"已完全去角色化"。
