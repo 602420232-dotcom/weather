@@ -1,0 +1,72 @@
+[
+  {
+    "name": "weather_region",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":[{\"altitude\":null,\"cloudCover\":62.43500899563104,\"createdAt\":\"2026-11-2"
+  },
+  {
+    "name": "risk_history",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":[{\"createdAt\":\"2026-11-28T19:07:02.758049657\",\"factorsJson\":null,\"id\":1"
+  },
+  {
+    "name": "assimilation_tasks",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[],\"size\":10,\"total\":0},\"message\":\"suc"
+  },
+  {
+    "name": "observation_tasks",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795"
+  },
+  {
+    "name": "utm_airspaces",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795"
+  },
+  {
+    "name": "utm_conflict_alerts",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795"
+  },
+  {
+    "name": "planning_tasks",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":[{\"algorithmType\":\"VRPTW\",\"completedAt\":\"2026-11-28T18:41:55\",\"createdA"
+  },
+  {
+    "name": "planning_mission_write_valid",
+    "http": 403,
+    "expected": 403,
+    "pass": true,
+    "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":"
+  },
+  {
+    "name": "weather_point_write",
+    "http": 403,
+    "expected": 403,
+    "pass": true,
+    "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":"
+  },
+  {
+    "name": "risk_assess_write",
+    "http": 403,
+    "expected": 403,
+    "pass": true,
+    "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":"
+  }
+]
