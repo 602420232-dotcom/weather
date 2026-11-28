@@ -1,54 +1,53 @@
-# P2-2 ③ 记分卡产物：WRF 后处理场 vs ERA5 T06（2026-11-28）
+# P2-2 ③ 记分卡产物（2026-11-28）
 
-> 路线 B（用户 2026-11-28 拍板：先 B，通过后再跑 A=风乌全球）。
-> 目标：让模型层的 `scorecard.build()` **真正跑出一次记分卡 JSON**，而不是只停留在"代码存在"。
+> 路线 B（用户拍板先做）已出产物；随后把 **A（风乌）** 也跑通——GPU 已启用，风乌输出直接打分。
+> 两份产物使用**同一批真值、同一批 500 个目标格点、同一套模型层 `scorecard.build()`**，可直接对比。
 
-## 结果
+## 结果对比（T+6 h，2026-09-15，ERA5 T06 分析场为真值）
 
-`scorecard_wrf_era5.json`（`schema: scorecard/1`）：
+| 模型 | t2m RMSE | t2m bias | u10 RMSE | v10 RMSE | n |
+|---|---|---|---|---|---|
+| WRF 3 km（pathplan 06Z） | 6.92 K | −6.03 K | 2.12 m/s | 1.71 m/s | 500 |
+| **FengWu v2 fp16**（WRF 域输出） | **5.81 K** | **−4.94 K** | **1.61 m/s** | **1.30 m/s** | 500 |
 
-| 变量 | RMSE | bias | n |
-|---|---|---|---|
-| t2m | **6.92 K** | −6.03 K | 500 |
-| u10 | **2.12 m/s** | −0.85 m/s | 500 |
-| v10 | **1.71 m/s** | −0.35 m/s | 500 |
+**解读**：风乌在三个变量上均优于 WRF 3 km（符合预期）；但两者都相对 ERA5 系统偏冷（−5～−6 K）。
 
-- 模型：`wrf-pathplan`（`pathplan_20260915.nc` 的 06Z 场，T+6 h）
-- 真值：ERA5 0.25° 分析场（`truth_surf.npz`，`t2m_06/u10_06/v10_06`）
-- 网格：ERA5 全球 0.25°，仅填 WRF 域内 500 个格点，域外 NaN（`n_missing=1037740`）
+## 关键核验（已验证）
 
-## 正确性核验（已验证）
+1. `sample_curvilinear` 自采样精确性：在 WRF 格点自身坐标上误差 **0.0**；
+2. t2m 空间相关：WRF vs ERA5 **0.93**（映射正确，不是错位）；
+3. 朝向守卫通过（CFO 与真值网格同为纬度降序）；
+4. 两份产物 n 均为 500（同一子集），可逐点比较。
 
-1. `sample_curvilinear` 自采样精确性：在 WRF 格点自身坐标上采样，误差 **0.0**；
-2. 空间相关：t2m 空间相关 **0.93**（映射正确，不是错位）；
-3. 形状/朝向守卫：`scorecard._orientation_guard` 通过（CFO 与真值网格同向，纬度降序）。
+## 必须警惕的系统性冷偏差（未解释，不得写成"模型误差 5–7 K"）
 
-## 必须警惕的 t2m 偏差（未解释，不得直接写"WRF 误差 6.9 K"）
+两个**独立**模型（WRF 3 km 与 FengWu）都相对 ERA5 冷 5–6 K，且东段（低地）偏差更大（WRF 东段 −7.8 K）。
+若是"高原地形被 ERA5 平滑"，应西段偏差更大——**事实相反**。因此更可能是：
 
-t2m 系统性冷偏差（WRF 比 ERA5 低约 6 K），分东西段后**东段反而更大**（−7.8 K），西段 −4.1 K——
-如果是"高原地形被 ERA5 平滑"导致，应该西段偏差更大，**事实相反**。
+- ERA5 `t2m` 与该区域模式 2 m 温度的**地形代表性/口径差异**；或
+- 真值文件时次/变量语义与预期不符（本卡已核时次：init 00Z + 6 h = 06Z，truth 键 `t2m_06` 匹配）。
 
-结论：**偏差原因未定**，可能在：
-- 该 pathplan 输出的 WRF 配置（辐射/陆面/初始化）；
-- 或 `T2` 字段语义与 ERA5 `t2m` 不完全可比。
-
-**在查清之前，该记分卡只能作为"管道已打通"的证据，不能作为"WRF 2 m 温度精度"的结论。**
+**在查清之前，记分卡只证明"管道打通 + 模型间可比"，不能作为"绝对精度"结论。**
 
 ## 复现
 
 ```bash
-# 1) 从 pathplan nc 导出 06Z 场（wrf-processor 容器，有 netCDF4）
+# B：WRF 后处理场（pathplan 06Z）
 docker cp export_wrf06.py trae-wrf-processor:/tmp/ && docker exec trae-wrf-processor python3 /tmp/export_wrf06.py
-# 2) 模型层打分（model-engine 容器，已烘入 /app/model-layer）
 docker cp wrf06_fields.npz trae-uav-model-engine:/tmp/
-docker cp truth_surf.npz trae-uav-model-engine:/tmp/
-docker cp build_scorecard_wrf_era5.py trae-uav-model-engine:/tmp/
 docker exec trae-uav-model-engine python3 /tmp/build_scorecard_wrf_era5.py
+
+# A：风乌输出（fengwu_wrfdomain.nc → npz，字段与 B 同口径）
+#   export_fw.py 见本目录；然后：
+docker exec trae-uav-model-engine sh -c 'SC_FIELDS=/tmp/fengwu_fields.npz SC_MODEL_ID=fengwu-v2-fp16 \
+  SC_MODEL_VER=2026-09-15 SC_INIT=2026-09-15T00:00:00 SC_LEAD=6 \
+  SC_OUT=/tmp/scorecard_fengwu_era5.json python3 /tmp/build_scorecard_generic.py'
 ```
 
 ## 边界
 
-- 单例（2026-09-15）、单提前量（T+6 h）；
-- ERA5 是**分析场**，不是观测；
-- 仅域内 500 个 0.25° 格点，不是全球验证；
-- 服务侧未自动调用该脚本（当前是离线产物）。
+- 单例（2026-09-15）、单提前量（T+6 h）；ERA5 是**分析场**，不是观测；
+- 仅 WRF 域 bbox 内 500 个 0.25° 格点，不是全球验证；
+- 风乌用的是**已有输出**（`fengwu_wrfdomain.nc`，之前 GPU 跑出的案例），不是本轮重跑推理；
+- **provider 重跑仍缺 `input1.npy/input2.npy`**（风乌 69 通道初始场，需 ERA5/ARCO 重新组装）；
+- 模型层服务侧未自动调用记分卡（离线产物）。
