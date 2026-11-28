@@ -1,5 +1,6 @@
 package com.uav.path.planning.controller;
 import com.uav.common.dto.PathPlanningRequest;
+import com.uav.path.planning.service.PlanningJobService;
 import com.uav.common.script.PythonScriptInvoker;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
@@ -7,19 +8,26 @@ import java.util.Map;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/planning")
 public class PlanningController {
 
     private final PythonScriptInvoker pythonScriptInvoker;
+    private final PlanningJobService jobService;
 
     @Value("${planning.python-script}")
     private String pythonScriptPath;
 
-    public PlanningController(PythonScriptInvoker pythonScriptInvoker) {
+    public PlanningController(PythonScriptInvoker pythonScriptInvoker,
+                              PlanningJobService jobService) {
         this.pythonScriptInvoker = pythonScriptInvoker;
+        this.jobService = jobService;
     }
 
     @PostMapping("/vrptw")
@@ -40,6 +48,23 @@ public class PlanningController {
     @PostMapping("/full")
     public Map<String, Object> full(@Valid @RequestBody PathPlanningRequest request) {
         return pythonScriptInvoker.executeAsMap(pythonScriptPath, "full", toParams(request));
+    }
+
+    /** P4-4：提交批任务（异步执行，返回 jobId 供轮询）。 */
+    @PostMapping("/jobs")
+    public Map<String, Object> submitJob(@Valid @RequestBody PathPlanningRequest request) {
+        String algorithm = request.getAlgorithm() == null ? "full" : request.getAlgorithm();
+        return jobService.submit(toParams(request), algorithm);
+    }
+
+    /** P4-4：查询批任务状态（SUBMITTED/RUNNING/SUCCEEDED/FAILED）。 */
+    @GetMapping("/jobs/{jobId}")
+    public Map<String, Object> getJob(@PathVariable String jobId) {
+        Map<String, Object> job = jobService.get(jobId);
+        if (job == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "job not found: " + jobId);
+        }
+        return job;
     }
 
     private Map<String, Object> toParams(PathPlanningRequest request) {
