@@ -1,0 +1,60 @@
+{
+  "schema": "scorecard/1",
+  "truth": {
+    "name": "ERA5(ARCO)",
+    "detail": {
+      "available": true,
+      "keys": [
+        "msl_06",
+        "msl_12",
+        "msl_18",
+        "t2m_06",
+        "t2m_12",
+        "t2m_18",
+        "u10_06",
+        "u10_12",
+        "u10_18",
+        "v10_06",
+        "v10_12",
+        "v10_18"
+      ],
+      "source": "/tmp/truth_surf.npz"
+    }
+  },
+  "generated_at": "2026-11-28T08:45:25Z",
+  "rows": {
+    "fengwu-v2|006h": {
+      "t2m": {
+        "rmse": 5.812,
+        "bias": -4.94,
+        "n": 500,
+        "n_missing": 1037740
+      },
+      "u10": {
+        "rmse": 1.6067,
+        "bias": -0.833,
+        "n": 500,
+        "n_missing": 1037740
+      },
+      "v10": {
+        "rmse": 1.3018,
+        "bias": -0.2719,
+        "n": 500,
+        "n_missing": 1037740
+      }
+    }
+  },
+  "skipped": [],
+  "models": [
+    "fengwu-v2"
+  ],
+  "meta": {
+    "case": "2026-09-15",
+    "init_time": "2026-09-15T00:00:00Z",
+    "lead_hours": 6,
+    "target_points": 500,
+    "target_grid": "ERA5 global 0.25deg (bbox subset, NaN outside)",
+    "truth": "ERA5 analysis (truth_surf.npz), NOT observations",
+    "fields_npz": "fw_t6.npz"
+  }
+}

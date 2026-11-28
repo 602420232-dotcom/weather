@@ -51,3 +51,23 @@ docker exec trae-uav-model-engine sh -c 'SC_FIELDS=/tmp/fengwu_fields.npz SC_MOD
 - 风乌用的是**已有输出**（`fengwu_wrfdomain.nc`，之前 GPU 跑出的案例），不是本轮重跑推理；
 - **provider 重跑仍缺 `input1.npy/input2.npy`**（风乌 69 通道初始场，需 ERA5/ARCO 重新组装）；
 - 模型层服务侧未自动调用记分卡（离线产物）。
+
+## 多提前量扩展（2026-11-28，P3-4 部分完成）
+
+数据：2026-09-15 单例；风乌 `fengwu_wrfdomain_24h.nc`（leads 6/12/18/24 h），WRF 仅 T+6（pathplan 00–06Z）。
+
+| 模型 | lead | t2m RMSE / bias | u10 RMSE | v10 RMSE |
+|---|---|---|---|---|
+| WRF 3 km | 6 h | 6.92 / −6.03 | 2.12 | 1.71 |
+| 风乌 v2 | 6 h | 5.81 / −4.94 | 1.61 | 1.30 |
+| 风乌 v2 | 12 h | 5.66 / −5.31 | 1.39 | 1.07 |
+| 风乌 v2 | 18 h | 4.14 / −3.78 | 0.85 | 0.72 |
+
+**关键解释（别把表读成"预报越久越准"）**：RMSE 主要由 t2m 系统性冷偏差主导。
+风乌三档 t2m 均值 289.1→287.9→287.0 K（越报越冷），而真值 `t2m_18` 是三个时次里最冷的（290.0 K）——
+18 h 这一列"误差最小"是**偏差巧合**，不是技巧提升。u10/v10 随 lead 下降同样需要单独排查（可能是预报平滑 + 傍晚风速偏小的叠加）。
+
+17 例 × 3 提前量扩展**未完成**：本地只有单日 `truth_surf.npz`（06/12/18 各一帧），其余 16 个案例缺逐例 ERA5 真值；
+补齐需按 `fetch_all_cases.py` 逐例拉取 ARCO/ERA5（外部网络 + 凭据）。
+
+产物：`scorecard_fengwu_lead{6,12,18}_20261128.json`、`scorecard_fengwu_multilead_20261128.json`。
