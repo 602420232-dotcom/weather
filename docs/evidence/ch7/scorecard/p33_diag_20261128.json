@@ -1,0 +1,62 @@
+{
+  "truth_t2m_06_mean": 293.39,
+  "truth_t2m_12_mean": 292.4,
+  "truth_t2m_18_mean": 290.0,
+  "wrf_all": {
+    "n": 500,
+    "rmse": 6.922,
+    "bias": -6.03,
+    "truth_mean": 293.39,
+    "pred_mean": 287.36
+  },
+  "wrf_inside": {
+    "n": 266,
+    "rmse": 6.819,
+    "bias": -6.071,
+    "truth_mean": 294.42,
+    "pred_mean": 288.35
+  },
+  "fengwu_all": {
+    "n": 500,
+    "rmse": 5.812,
+    "bias": -4.94,
+    "truth_mean": 293.39,
+    "pred_mean": 288.45
+  },
+  "fengwu_inside": {
+    "n": 266,
+    "rmse": 6.117,
+    "bias": -5.359,
+    "truth_mean": 294.42,
+    "pred_mean": 289.06
+  },
+  "H1_corr_bias_hgt": 0.379,
+  "H1_strata": [
+    {
+      "hgt_range": "0-500",
+      "n": 154,
+      "bias": -7.58,
+      "hgt_mean": 375.0
+    },
+    {
+      "hgt_range": "500-1500",
+      "n": 123,
+      "bias": -6.82,
+      "hgt_mean": 827.0
+    },
+    {
+      "hgt_range": "1500-3000",
+      "n": 58,
+      "bias": -4.13,
+      "hgt_mean": 2207.0
+    },
+    {
+      "hgt_range": "3000-9000",
+      "n": 165,
+      "bias": -4.67,
+      "hgt_mean": 3848.0
+    }
+  ],
+  "corr_wrf_fengwu_t2m": 0.97,
+  "wrf_minus_fengwu_t2m_mean": -1.09
+}
