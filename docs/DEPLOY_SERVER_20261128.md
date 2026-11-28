@@ -234,7 +234,8 @@ server {
 | `scripts/check-production-env.sh` | ✅ 可执行；未设生产 env 时 rc=1（符合预期） |
 | ch7 冒烟（登录→注册→6 端点） | ✅ 全部 200（`run_20261128_132044/`） |
 
-**新踩的坑（#24）**：仓库 18 个 `.sh` 是 CRLF，Linux 下报 `$'\r': 未找到命令`。
-已全部转 LF 并新增 `.gitattributes`（`*.sh text eol=lf`）。
+**演练中遇到（#24，已纠正口径）**：Windows 工作区的 18 个 `.sh` 是 CRLF，WSL 经 `/mnt/d` 读取时报 `$'\r': 未找到命令`。
+但 `git cat-file -p HEAD:<script>` 确认**仓库 blob 是 LF**，真实 Linux 服务器 `git clone` 不受影响；
+仍已把工作区转 LF 并加 `.gitattributes`（`*.sh text eol=lf`）保证 Windows/WSL 一致。
 
 **未覆盖**：独立 dockerd 上的全新构建（14 镜像）、WSL 内 CUDA、子模块 `uav-platform-v2` 的脚本、init-db 重放。真正上服务器前建议补做"干净 Linux + 从源码 build"的演练。

@@ -15,9 +15,9 @@
 
 冒烟证据目录：`run_20261128_132044/`（`register.json`、`stats.json`、`data.json`、`height-layers.json`、`turbulence.json`、`visibility.json`、`lightning-risk.json`）。
 
-## 发现并修复的真问题（Linux 专属）
+## 发现并修复的问题（先纠一个口径）
 
-**18 个 `.sh` 脚本是 CRLF**。在 Linux 下直接报：
+**18 个 `.sh` 脚本在工作区是 CRLF**。在 WSL（经 `/mnt/d` 读 Windows 工作区）下直接报：
 
 ```
 scripts/check-production-env.sh: 行 15: $'\r': 未找到命令
@@ -28,6 +28,10 @@ scripts/check-production-env.sh: 第 16 行： set: pipefail
 处理：
 - 全部转 LF（26 个脚本，18 个转换、8 个原本已是 LF）；
 - 新增 `.gitattributes`：`*.sh text eol=lf`、`*.bash text eol=lf`，防 Windows checkout 再写回 CRLF。
+
+**重要纠正**：查 `git cat-file -p HEAD:scripts/check-production-env.sh` 确认**仓库 blob 本身是 LF（CRLF=0）**。
+CRLF 只出现在 Windows 工作区（`core.autocrlf`），WSL 经 `/mnt/d` 读的是工作区文件才触发。
+⇒ **真实 Linux 服务器 `git clone` 不会踩这个坑**；本次修复的价值是让 WSL 演练"faithful"、并给 Windows 侧一个确定性的 LF 工作区。
 
 ## 未覆盖 / 边界（如实标注）
 
