@@ -347,6 +347,14 @@ def model_layer_risk(lat: float, lon: float):
         "available": True,
         "lat": lat, "lon": lon,
         "gpr_abs_wind_residual_mps": value,
+        # ★ 2026-11-28：真值口径告警。truth_surf.npz 实际是 ARCO 2022-07-01 的数据
+        #   （assemble_inputs.py 默认 DATE 装错，见 docs/137 §9），不得再用于打分。
+        "truth_caliber": {
+            "name": "ARCO ERA5 raw chunk (GCS)",
+            "deprecated": "truth_surf.npz（实际为 2022-07-01 06Z，非 2026-09-15）",
+            "warning": "旧记分卡 t2m 列基于错误日期，已作废；本端点使用 ARCO 17 例聚合口径",
+            "doc": "D:/weather/docs/137_冷偏差调查立项_20261128.md §9",
+        },
         "artifact": artifact_path,
         "scorecard": scorecard,
         "fusion_allowed": fusion_allowed,

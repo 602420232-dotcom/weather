@@ -1,0 +1,23 @@
+{
+  "caliber": "batch (离线批处理：一次请求完成一架次集群批规划；不要求在线 ≤5s)",
+  "payload": {
+    "tasks": 200,
+    "drones": 10
+  },
+  "elapsed_s": 35.4,
+  "success": true,
+  "assigned_tasks": 50,
+  "unassigned_tasks": 150,
+  "planned_routes": 10,
+  "path_points": 3501,
+  "truncated_routes": 0,
+  "throughput": {
+    "segments_per_s": 100.0,
+    "tasks_assigned_per_s": 1.41
+  },
+  "acceptance": {
+    "batch_le_120s": true,
+    "capped_planning": false
+  },
+  "note": "cap: 每航线最多 4 个逐段规划任务（PLANNING_FULL_MAX_TASKS_PER_ROUTE），超出标 path_truncated"
+}

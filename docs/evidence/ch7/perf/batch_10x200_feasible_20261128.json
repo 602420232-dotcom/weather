@@ -1,0 +1,25 @@
+{
+  "caliber": "batch (离线批处理：一次请求完成集群批规划)",
+  "payload": {
+    "demand": 1.0,
+    "max_payload": 40.0,
+    "max_endurance": 3600,
+    "tasks": 200,
+    "drones": 10
+  },
+  "elapsed_s": 37.2,
+  "success": true,
+  "assigned_tasks": 200,
+  "unassigned_tasks": 0,
+  "planned_routes": 10,
+  "path_points": 2796,
+  "truncated_routes": 5,
+  "throughput": {
+    "tasks_assigned_per_s": 5.38,
+    "path_points_per_s": 75.2
+  },
+  "acceptance": {
+    "capped_planning": true,
+    "batch_le_120s": true
+  }
+}
