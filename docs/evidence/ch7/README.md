@@ -32,6 +32,8 @@
 | 20 | **独立 dockerd 全量构建 13/13 镜像**（WSL，~47 GB；含 model-engine 修复） | 7.x 可复现性 | ✅ | `native_build_20261128.md` |
 | 21 | **WSL CUDA 三层验证**：宿主 nvidia-smi / `cuInit=0` 设备数 1 / 容器 torch cuda True | 7.x 运行环境 | ✅ | `native_build_20261128.md` §CUDA |
 | 22 | **原生 dockerd 小栈起跑**：7 容器 healthy，登录/注册真实 wrfout/stats/前端全 200 | 7.x 可复现性 | ✅ | `p3_stack/`（README + override + smoke 证据） |
+| 23 | **规划防 OOM 改造**：10 架/200 点从 OOM 变为 39.9 s 有界返回（success、path_truncated）；≤5 s 未达标 | 7.x 局限/工程 | 🟡 部分 | `perf/README.md` §P3-2、`full_10x200_guarded_20261128.json` |
+| 24 | **model-layer 在线接入**：`GET /api/v1/model-layer/risk`（GPR 权重 + scorecard 门控；无卡拒绝融合） | 7.x 模型接入 | ✅ | `scorecard/README.md`、`scorecard/model_layer_risk_endpoint_20261128.json` |
 
 ---
 
@@ -73,4 +75,5 @@
 - ✅ 证据充分：数据流、鉴权、C1 E2E、部署路径、规划三项（19/13/12）、nowcast、GPR、多机、口径核定；
 - ❌ 明确不达标：条 4 性能（`full` 搜索 OOM，改造挂 TODO 板）；
 - ✅ Linux 侧：独立 dockerd 13/13 构建成功、CUDA 三层验证通过；
-- ❌ 明确未落地/未验证：原生引擎尚未起栈跑容器（P3-1）；model-layer 未接入在线推理（P3-5）。
+- ✅ Linux 侧：13/13 构建、CUDA 验证、原生引擎小栈 7 容器 healthy（P3-1）、规划防 OOM（P3-2 部分）、model-layer 在线接入（P3-5）；
+- ❌ 明确不达标：条 4 ≤5 s / 20 并发（39.9 s 有界返回，未达标）；记分卡 17 例扩展缺逐例真值。

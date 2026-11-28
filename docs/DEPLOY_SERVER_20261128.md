@@ -277,3 +277,12 @@ P3 任务与优先级见 `D:\weather\docs\138_P3任务规划_20261128.md`（平�
 
 `GET /api/v1/model-layer/risk?lat=&lon=`：GPR 权重 + scorecard 融合门控（无卡拒绝融合）。
 证据见 `docs/evidence/ch7/scorecard/README.md` 末节。
+
+
+### 14.6 规划服务内存防护（P3-2）
+
+`path-planning` 在 10 架/200 点下曾 OOM（rc=137，子进程 RSS 约 1.2 GB/4 s 增长）。已加：
+A* 自适应步长/节点预算/closed set、DE-RRT* 迭代上限、逐段任务上限、空风险场跳过 risk-aware A*、
+以及脚本内 `PLANNING_PROC_MEM_LIMIT_MB`（默认 2500）硬上限。
+结果：39.9 s 有界返回、不再 OOM；**≤5 s 仍未达标**（需常驻化/算法重构/异步模型）。
+容器内存上限相应提到 6 GB、Python 超时 300 s（见 `docker-compose.yml`）。

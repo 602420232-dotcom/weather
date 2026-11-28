@@ -89,3 +89,9 @@ docker exec trae-wrf-processor head -3 /app/python/wrf_processor.py   # 应是"�
 | 25 | Dockerfile 静默回退吞错 | model-engine "构建成功"但容器起不来：`exec: "uvicorn" not found` | `pip install -r requirements.txt 2>/dev/null \|\| pip install numpy scipy torch`，首次超时后静默装 3 个包 | 去掉回退，失败即失败；加 `PIP_DEFAULT_TIMEOUT=180`/`--retries 10`；重建验证 |
 | 26 | compose bake 重复重启后卡死 | 日志停在 `load local bake definitions` 不动 | bake 会话状态残留 | 改逐服务 `docker compose build <svc>`；必要时重启 dockerd |
 | 27 | Docker Hub DNS 被污染 | 拉取报 `dial tcp 31.13.83.34:443`（Facebook IP） | DNS 污染 | `/etc/docker/daemon.json` 配 `registry-mirrors`（daocloud 可用）；pip/maven/apt 同理换国内源 |
+
+## 补充（2026-11-28，条 4 性能改造）
+
+| # | 坑 | 现象 | 根因 | 处理 |
+|---|---|---|---|---|
+| 28 | `/api/planning/full` 内存无界增长 | 10 架/200 点在 60–105 s 被 OOM（rc=137），子进程 RSS 约 1.2 GB/4 s 增长 | A* 1 m 网格无上限 + 每任务搜索 + 10 线程并发 + risk-aware A* 10 m 网格 | A* 步长/节点预算/closed set、RRT/逐段上限、空风险场跳过、脚本内 `RLIMIT_AS` 硬上限；实测 39.9 s 有界返回、不再 OOM（≤5 s 未达标） |
