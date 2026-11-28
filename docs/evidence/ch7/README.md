@@ -34,6 +34,7 @@
 | 22 | **原生 dockerd 小栈起跑**：7 容器 healthy，登录/注册真实 wrfout/stats/前端全 200 | 7.x 可复现性 | ✅ | `p3_stack/`（README + override + smoke 证据） |
 | 23 | **规划防 OOM 改造**：10 架/200 点从 OOM 变为 39.9 s 有界返回（success、path_truncated）；≤5 s 未达标 | 7.x 局限/工程 | 🟡 部分 | `perf/README.md` §P3-2、`full_10x200_guarded_20261128.json` |
 | 24 | **model-layer 在线接入**：`GET /api/v1/model-layer/risk`（GPR 权重 + scorecard 门控；无卡拒绝融合） | 7.x 模型接入 | ✅ | `scorecard/README.md`、`scorecard/model_layer_risk_endpoint_20261128.json` |
+| 25 | **17 例 ARCO 真值记分卡**：WRF T+6 t2m 3.00 K / 风乌 1.61/1.54/1.34 K（n=8500） | 7.x 数值证据 | ✅ | `scorecard/scorecard_arco_17cases_20261128.json`、`figures/scorecard_lead_rmse.png`、`TRUTH_CALIBER.md` |
 
 ---
 
@@ -77,3 +78,19 @@
 - ✅ Linux 侧：独立 dockerd 13/13 构建成功、CUDA 三层验证通过；
 - ✅ Linux 侧：13/13 构建、CUDA 验证、原生引擎小栈 7 容器 healthy（P3-1）、规划防 OOM（P3-2 部分）、model-layer 在线接入（P3-5）；
 - ❌ 明确不达标：条 4 ≤5 s / 20 并发（39.9 s 有界返回，未达标）；记分卡 17 例扩展缺逐例真值。
+
+---
+
+## 五、记分卡数值证据（ARCO 真值，17 例 × 06/12/18）
+
+真值口径见 `scorecard/TRUTH_CALIBER.md`（`truth_surf.npz` 已废弃：实为 2022-07-01 数据）。
+
+| 模型 | 提前量 | t2m RMSE / bias | u10 RMSE | v10 RMSE |
+|---|---|---|---|---|
+| WRF 3 km | T+6 | **3.00 K / −1.17 K** | 1.23 m/s | 1.33 m/s |
+| 风乌 v2 | T+6 | **1.61 K / −0.16 K** | 0.62 | 0.70 |
+| 风乌 v2 | T+12 | **1.54 K / −0.03 K** | 0.58 | 0.62 |
+| 风乌 v2 | T+18 | **1.34 K / +0.08 K** | 0.54 | 0.56 |
+
+每例 500 个域内格点，17 例共 8500 点。图：`scorecard/figures/scorecard_lead_rmse.png`。
+结论：模型无系统性冷偏差；风乌三档 t2m 误差 1.3–1.6 K、风场 0.5–0.7 m/s；WRF 3 km 比风乌差 1.4–1.9 K。

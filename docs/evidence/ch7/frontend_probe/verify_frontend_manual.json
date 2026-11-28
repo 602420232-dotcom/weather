@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-28T12:13:31.225Z",
+  "checks": [
+    [
+      "GET 3000/",
+      200
+    ],
+    [
+      "GET 3000/login",
+      200
+    ],
+    [
+      "GET 3000/dashboard (no auth)",
+      200
+    ],
+    [
+      "GET 8088/actuator/health",
+      200
+    ],
+    [
+      "GET 8080/ (backend API)",
+      401
+    ],
+    [
+      "GET 8086/login (weather)",
+      200
+    ],
+    [
+      "login -> url",
+      "http://127.0.0.1:3000/dashboard"
+    ],
+    [
+      "dashboard has 服务模块",
+      true
+    ],
+    [
+      "dashboard has 项目简介",
+      true
+    ]
+  ],
+  "consoleErrors": []
+}

@@ -4,6 +4,7 @@ Model-Engine API 服务
 
 端口: 8087 (避开现有服务)
 """
+import json
 import logging
 import os
 from pathlib import Path
@@ -136,11 +137,51 @@ class ForecastResponse(BaseModel):
 # ── 核心管线 ────────────────────────────────────
 
 
+class ScorecardMissingError(RuntimeError):
+    """无有效记分卡 ⇒ 拒绝融合（model-layer 纪律）。"""
+
+
+def _load_fusion_scorecard() -> Dict:
+    """读取并校验融合门控用的记分卡；返回摘要，失败抛 ScorecardMissingError。"""
+    path = os.environ.get("MODEL_LAYER_SCORECARD",
+                          "/app/model-layer-scorecards/scorecard_arco_17cases_20261128.json")
+    if not os.path.exists(path):
+        raise ScorecardMissingError("scorecard 不存在: " + path)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            sc = json.load(fh)
+    except Exception as exc:  # noqa: BLE001
+        raise ScorecardMissingError("scorecard 读取失败: %s" % exc)
+    if sc.get("schema") != "scorecard/1" or not sc.get("rows"):
+        raise ScorecardMissingError("scorecard 无效（schema/rows）: " + path)
+    for key, row in sc["rows"].items():
+        t2m = (row or {}).get("t2m") or {}
+        rmse = t2m.get("rmse")
+        if isinstance(rmse, (int, float)) and (t2m.get("n") or 0) > 0:
+            return {"path": path, "row": key, "t2m_rmse": rmse, "n": int(t2m.get("n"))}
+    raise ScorecardMissingError("scorecard 没有有效的 t2m 行: " + path)
+
+
+def _scorecard_gate_status() -> Dict:
+    """不抛异常的门控状态（供 model/info 展示）。"""
+    try:
+        return {"allowed": True, "detail": _scorecard_gate()}
+    except ScorecardMissingError as exc:
+        return {"allowed": False, "reason": str(exc)}
+
+
+def _scorecard_gate() -> Dict:
+    """融合前门控：没有有效记分卡就不允许融合。"""
+    return _load_fusion_scorecard()
+
+
 def run_pipeline(request: ForecastRequest) -> Dict:
     """
     执行完整预测管线:
     拉取 → 订正 → 降尺度 → 融合 → 风险评分
     """
+    # P4-5：门控必须在数据源检查之前——缺记分卡要返回 409（拒绝融合），而不是被 503 掩盖
+    fusion_gate = _scorecard_gate()
     data_source = _require_real("多模型融合订正预报")
 
     # 1. 拉取多源数据
@@ -220,6 +261,7 @@ def run_pipeline(request: ForecastRequest) -> Dict:
         "status": "success",
         # ★ 数据来源必须显式 —— 下游要能一眼看出这条结果是不是真的
         "data_source": data_source,
+        "fusion_gate": fusion_gate,
         "fengwu_source": fengwu_status,
         "weights_loaded": bool(os.getenv("MODEL_ENGINE_REAL")),
         "timestamp": datetime.now().isoformat(),
@@ -411,6 +453,7 @@ def model_info():
         "unet_downscaler": "active" if ok else "RANDOM_INIT(未加载权重)",
         "gpr_risk": "active" if ok else "unavailable(无真实残差)",
         "fusion": fusion_engine.weights,
+        "fusion_gate": _scorecard_gate_status(),
         "data_source": ("real" if ok else "demo" if _DEMO else "unavailable"),
         "missing_for_real": missing,
         "device": str(device),
@@ -426,6 +469,10 @@ def forecast(request: Optional[ForecastRequest] = None):
         result = run_pipeline(request)
         result["model_weights"] = fusion_engine.weights
         return result
+    except ScorecardMissingError as e:
+        logger.warning("拒绝融合（无有效记分卡）: %s", e)
+        raise HTTPException(409, detail={"error": str(e),
+                                         "policy": "无有效记分卡 ⇒ 拒绝融合（model-layer 纪律）"})
     except Exception as e:
         logger.exception("预测失败")
         raise HTTPException(500, detail=str(e))
