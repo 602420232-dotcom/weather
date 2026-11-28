@@ -192,3 +192,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - **P6-5 入口/凭据 🟡**：`/v3/api-docs` 未认证 403、带 token 200；服务端口绑定 `127.0.0.1`；健康详情 `never`；**管理员密码已轮换**（admin123 失效，新密码 DPAPI 存 `.secrets/admin_20261129.dpapi.txt`）；deploy.sh 增加默认凭据门禁（实测"默认管理员凭据已禁用"）；访问矩阵 `docs/SECURITY_ACCESS_MATRIX_20261129.md`。**JWT/RBAC 身份迁移未执行（按计划先矩阵后迁移）**。
 - **P6-6 文档索引 ✅**：`uav-platform-v2/docs/api/README.md` 索引 + weather/risk/assimilation/utm 契约；OpenAPI 运行时 500 已标记为不可用；airworthiness 网关 404、tracking/ws 业务异常均标注；不做实时聚合。
 - 剩余：P6-5 身份迁移、P6-4 日志聚合（后续 Loki）、P6-7 外部项。
+
+
+## 2026-11-29 RBAC 迁移阶段 1 / GC 误报修复
+
+- JWT 增加 `permissions` claim（角色保留）；过滤器加载权限 authorities；`PermissionChecker` bean；planning-api mission/tasks 双轨校验。
+- 实测：admin 75 权限、OBSERVER 38 权限；OBSERVER 写被拒/读 200；admin mission 成功。
+- 迁移文档：`docs/P6_RBAC_MIGRATION_20261129.md`；剩余：其他服务迁移、AccessDenied→403。
+- **GC 告警误报修复**：原 `rate(sum)/rate(count) > 5` 在计数器重置/重启时除零放大；改为 `max by (job)(jvm_gc_pause_seconds_max) > 2`（严重）/`> 0.5`（警告），重载后 rules inactive，0 活跃告警。

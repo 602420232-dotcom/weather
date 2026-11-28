@@ -46,3 +46,12 @@
 - 管理员密码已轮换：新密码存 `G:\\FILES\\weather\\.secrets\\admin_20261129.dpapi.txt`；`admin123` 已失效（登录返回 401）。
 - JWT secret 轮换记录：`jwt_secret_20261129.dpapi.txt`；轮换后旧 token 全失效。
 - 回退约束：不得通过改 `.env`/DB 恢复默认密码；如必须应急，走密钥库取当前密码，禁止重开 `/v3/api-docs` 匿名访问。
+
+
+## 迁移阶段 1 结果（2026-11-29）
+
+- JWT 已含 `permissions` claim（admin=75 项；OBSERVER=38 项仅 GET）。
+- planning-api 双轨：`POST /mission` 权限 `api:v1:planning:POST:mission`；`GET /tasks` 权限 `api:v1:planning:GET:tasks`，均保留角色回退。
+- 实测：OBSERVER 提交被拒、读取 200；admin 正常。
+- **DB 实际角色**：SUPER_ADMIN / TENANT_ADMIN / OPERATOR / OBSERVER / ALGORITHM_ADMIN（与 seed 的 ADMIN/VIEWER 命名不一致，迁移时以 DB 为准）。
+- 阶段 2：逐服务迁移剩余控制器；统一 AccessDenied 为 HTTP 403；全部验证后移除角色回退。
