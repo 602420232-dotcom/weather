@@ -159,3 +159,14 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - **deploy.sh 自动刷新 console**：gateway 就绪后自动 `--force-recreate console` 并等待 healthy；实测日志"刷新前端控制台"→ console Recreated/healthy，登录 200，无需手工重启。
 - **密钥备份**：JWT_SECRET 已用 Windows DPAPI 加密备份到 `G:\FILES\weather\.secrets\jwt_secret_20261129.dpapi.txt`（ACL 仅当前用户，README 说明解密方法；不在 git 仓库内）。
 - 新 JWT 登录复验：console `admin/admin123` 登录后 dashboard 正常、dashboard 三接口 200（截图 `frontend_probe/20_new_jwt_login.png`）。
+
+
+## P5 收尾与 P6 入口（2026-11-29）
+
+- P5-1 ✅ 前端业务页联调、P5-2 ✅ Swagger 放行、P5-3 ✅ 监控默认启动；P5-4/P5-5 并入 P6。
+- **遗留风险**（P6 处理）：
+  - 权限命名三套并存（`ROLE_*` / `api:v1:*` 资源键 / 旧 `hasAuthority('x:read')`，controller 已改角色校验但未统一）；
+  - actuator/swagger 当前全放行，仅适合内网；对外部署前收敛；
+  - deploy.sh 构建 tag（`ghcr.io/uav-platform/*`）与 compose 镜像名（`uav-platform-v2-*`）未统一；
+  - JWT 密钥本地 DPAPI 备份，生产需 Vault/KMS。
+- 规划文档：`D:\weather\docs\141_P6任务规划_20261129.md`。
