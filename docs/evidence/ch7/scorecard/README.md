@@ -101,3 +101,22 @@ docker exec trae-uav-model-engine sh -c 'SC_FIELDS=/tmp/fengwu_fields.npz SC_MOD
 - 新产物：`scorecard_arco_truth_20261128.json`、`arco_model_cmp_20261128.json`、`arco_truth_check_20261128.json`；
 - 上文的 `scorecard_wrf_era5.json`、`scorecard_fengwu_*` 仅保留为"管道打通"证据，**t2m 数值不得引用**；
 - 复现：ARCO chunk 直取（`2m_temperature/<i>.0.0`，i = hours since 1900-01-01），解 blosc 后 reshape (721,1440)。
+
+## 17 例 × 06/12/18 ARCO 真值（2026-11-28 完成）
+
+真值：ARCO ERA5 原始 chunk（GCS HTTP 直取，`2m_temperature/10m_u/10m_v`，时次 06/12/18）。
+每例 500 个域内格点；17 例共 8500 点。
+
+| 模型 | 提前量 | t2m RMSE / bias | u10 RMSE | v10 RMSE |
+|---|---|---|---|---|
+| WRF 3 km | T+6 | **3.00 K / −1.17 K** | 1.23 m/s | 1.33 m/s |
+| 风乌 v2 | T+6 | **1.61 K / −0.16 K** | 0.62 | 0.70 |
+| 风乌 v2 | T+12 | **1.54 K / −0.03 K** | 0.58 | 0.62 |
+| 风乌 v2 | T+18 | **1.34 K / +0.08 K** | 0.54 | 0.56 |
+
+- 风乌三档偏差都很小（≤0.25 K），**不存在之前"5–6 K 冷偏差"**；
+- 风乌误差随 lead 略降（1.61→1.34 K），但幅度小且与个例/时次混合有关，**不写成"越久越准"**；
+- WRF 3 km 比风乌差约 1.4–1.9 K（t2m），风场差约 0.6–0.8 m/s，符合"区域模式转全球模型"的预期方向。
+
+产物：`scorecard_arco_17cases_20261128.json`（含 per_case 明细与聚合 rows）。
+复现：容器内 `/tmp/p34_batch.py`（17 例批量）+ `p34_retry.py`（失败重试）；数据 `/tmp/p34/<date>.npz`。

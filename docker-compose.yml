@@ -374,7 +374,7 @@ services:
       TIANZI_SERVICE_URL: http://uav-algorithm-engine:9090
       FENGLEI_SERVICE_URL: http://trae-uav-fenglei:8091
       MODEL_LAYER_ARTIFACT: /app/model-layer-artifacts/gpr_risk_artifact.joblib
-      MODEL_LAYER_SCORECARD: /app/model-layer-scorecards/scorecard_wrf_era5.json
+      MODEL_LAYER_SCORECARD: /app/model-layer-scorecards/scorecard_arco_17cases_20261128.json
     volumes:
       - ./docs/evidence/ch7/gpr:/app/model-layer-artifacts:ro
       - ./docs/evidence/ch7/scorecard:/app/model-layer-scorecards:ro

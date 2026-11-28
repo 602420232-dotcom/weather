@@ -333,12 +333,12 @@ def model_layer_risk(lat: float, lon: float):
         try:
             with open(scorecard_path, encoding="utf-8") as fh:
                 sc = json.load(fh)
-            row = None
-            for key in (sc.get("rows") or {}):
-                row = sc["rows"][key]
-                break
+            rows = sc.get("rows") or {}
+            # 优先用风乌行（P3-4 的 17 例聚合），否则取第一行
+            key = next((k for k in rows if k.startswith("FengWu")), None) or next(iter(rows), None)
+            row = rows.get(key) if key else None
             scorecard = {"path": scorecard_path, "schema": sc.get("schema"),
-                         "row": row, "note": "scorecard 依据；t2m 口径待核（见 docs/137）"}
+                         "row": row, "note": "scorecard 依据（ARCO 真值，17 例聚合，n=8500）"}
             fusion_allowed = True
         except Exception as exc:  # noqa: BLE001
             scorecard = {"path": scorecard_path, "error": str(exc)}
