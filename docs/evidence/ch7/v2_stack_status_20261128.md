@@ -184,3 +184,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - **P6-3 ✅ 并发回归**：3 个并发 10 架/200 单全部 SUCCESS（15.2–17.3 s），mission_plan +3 一致；证据 `perf/p6_concurrency_3x10x200.json`。
 - **P6-4 🟡 可观测性**：Prometheus 10/10 up、14 组/39 条规则；Alertmanager ready；Grafana 5 dashboards，数据源 `prometheus:9090` 健康 OK（此前误配 19091）；Grafana 密码 DPAPI 存 `.secrets`。**日志聚合/告警通知渠道待拍板**。
 - 记录：`p6_concurrency_observability_20261129.md`。
+
+
+## P6-4 / P6-5 / P6-6 进展（2026-11-29）
+
+- **P6-4 通知闭环 ✅（日志聚合暂缓）**：Alertmanager 只推 critical+resolved 到 `alert-receiver` 容器；critical 送达、resolved 送达、warning 被过滤、接收器停掉后 `notification_requests_failed_total=7` 可发现；记录 `p6_alert_notification_20261129.md`。
+- **P6-5 入口/凭据 🟡**：`/v3/api-docs` 未认证 403、带 token 200；服务端口绑定 `127.0.0.1`；健康详情 `never`；**管理员密码已轮换**（admin123 失效，新密码 DPAPI 存 `.secrets/admin_20261129.dpapi.txt`）；deploy.sh 增加默认凭据门禁（实测"默认管理员凭据已禁用"）；访问矩阵 `docs/SECURITY_ACCESS_MATRIX_20261129.md`。**JWT/RBAC 身份迁移未执行（按计划先矩阵后迁移）**。
+- **P6-6 文档索引 ✅**：`uav-platform-v2/docs/api/README.md` 索引 + weather/risk/assimilation/utm 契约；OpenAPI 运行时 500 已标记为不可用；airworthiness 网关 404、tracking/ws 业务异常均标注；不做实时聚合。
+- 剩余：P6-5 身份迁移、P6-4 日志聚合（后续 Loki）、P6-7 外部项。

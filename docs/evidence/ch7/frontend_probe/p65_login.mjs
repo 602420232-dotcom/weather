@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto('http://localhost:3002/login', { waitUntil: 'networkidle', timeout: 45000 });
+await page.locator('input').first().fill('admin');
+await page.locator('input[type="password"]').first().fill(process.env.ADMIN_PW);
+await page.getByRole('button', { name: /登\s*录/ }).click();
+await page.waitForTimeout(5000);
+console.log('dashboard url:', page.url());
+await page.goto('http://localhost:3002/planning', { waitUntil: 'networkidle', timeout: 30000 });
+await page.waitForTimeout(2500);
+console.log('planning url:', page.url(), '| text=', (await page.locator('body').innerText()).replace(/\n/g,' | ').slice(0,180));
+await page.screenshot({ path: 'D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/21_secure_login.png' });
+await browser.close();

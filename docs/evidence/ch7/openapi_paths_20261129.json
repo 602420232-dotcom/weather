@@ -1,0 +1,22 @@
+{
+  "weather": {
+    "http": 200,
+    "title": null,
+    "paths": null
+  },
+  "risk": {
+    "http": 200,
+    "title": null,
+    "paths": null
+  },
+  "assimilation": {
+    "http": 200,
+    "title": null,
+    "paths": null
+  },
+  "utm": {
+    "http": 200,
+    "title": null,
+    "paths": null
+  }
+}
