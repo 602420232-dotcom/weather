@@ -97,7 +97,7 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 |---|---|---|
 | 业务中台 | `/` | 仪表盘、气象数据、路径规划、数据同化、风险/适航、观测决策、UTM 管理、算法管理、操作手册 |
 | 科研平台 | `/research` | 科研沙箱、算法实验室、实验管理、报告中心、WRF 地形分析、边界层分析、积云参数化 |
-| API 运营 | `/api-ops` | 运营仪表盘、API 密钥、租户、用量分析、服务健康、告警规则、UTM 环境配置 |
+| API 运营 | `/api-ops` | 运营仪表盘、用量分析、告警规则、UTM 环境配置（租户/API Key/服务健康已去重移除） |
 | 系统管理 | `/system` | 租户、API Key、用户、角色、数据库、气象数据源 |
 
 ## 监控默认启动（2026-11-28 起）
@@ -107,3 +107,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
   - Grafana `http://127.0.0.1:3001`（`/api/health` 200）
   - Alertmanager `http://127.0.0.1:19093`（`/-/healthy` 200）
 - Grafana 管理员密码来自 `.env` 的 `GF_SECURITY_ADMIN_PASSWORD`（不写入文档）。
+
+
+## 前端去重（2026-11-28）
+
+- 删除与「系统管理」重复的 API 运营页：`/api-ops/tenants`（租户管理）、`/api-ops/api-keys`（API Key 管理）。
+- 删除空壳页 `/api-ops/health`（仅一句话占位，服务健康已在运营仪表盘展示）。
+- 移除对应 Sidebar / ApiOpsLayout 菜单项与 3 个未引用视图文件；新增 catch-all 路由，旧地址回落 `/dashboard`。
+- 验证（Playwright）：菜单无重复项；`/api-ops/tenants|api-keys|health` 均跳 `/dashboard`；截图 `docs/evidence/ch7/frontend_probe/13_console_slim.png`。

@@ -26,7 +26,7 @@
 |---|---|---|
 | 业务中台 | `/` | 仪表盘、气象数据、路径规划、数据同化、风险/适航、观测决策、UTM、算法管理、操作手册 |
 | 科研平台 | `/research` | 科研沙箱、算法实验室、实验管理、报告中心、WRF/边界层/积云分析 |
-| API 运营 | `/api-ops` | 运营仪表盘、API 密钥、租户、用量、服务健康、告警规则、UTM 环境 |
+| API 运营 | `/api-ops` | 运营仪表盘、用量分析、告警规则、UTM 环境配置 |
 | 系统管理 | `/system` | 租户、API Key、用户、角色、数据库、气象数据源 |
 
 ## 二·五、V2 已知限制
@@ -71,3 +71,5 @@ node docs/evidence/ch7/frontend_probe_dash.mjs   # 需 DEMO_PW 环境变量
   （3000/ 200、3000/login 200、3000/dashboard 200、8088 health 200、8080/ 401、8086/login 200；登录后 URL=/dashboard、含“服务模块/项目简介”，consoleErrors=[]）
 - 截图：`07_manual_verify_dashboard.png`
 - 探针脚本：`verify_frontend_manual.mjs`、`frontend_probe*.mjs`
+
+> 2026-11-28 前端去重：`/api-ops/{tenants,api-keys,health}` 已移除，租户/API Key 统一在 `/system` 下；旧地址回落 `/dashboard`。
