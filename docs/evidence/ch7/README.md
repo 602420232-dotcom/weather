@@ -28,7 +28,7 @@
 | 16 | **条 1/2/16 口径核定**：≤0.5 m/s 无数据支撑（0 h 即 ≈1.0）、5 min/次对 WRF 不成立、3 km 属中尺度 | 7.x 指标口径 | ✅ | `claims_1_2_16_20261128.md`、`wind_rmse_100m_20261128.json` |
 | 17 | **条 4 性能压测（不达标）**：10 架/200 点 4G 仍 OOM，`full` 搜索阶段无界增长 | 7.x 局限说明 | ❌ 不达标 | `perf/README.md`、`perf/results.json` |
 | 18 | 三个科学问题的系统级映射（SQ1/SQ2/SQ3 → 接口/数据） | 7.x 讨论 | 🟡 待论文侧成文 | 需与第 3–6 章口径对齐 |
-| 19 | 模型层（`model-layer`）落地 trae | 7.x 模型接入 | 🟡 部分（11-28） | 已入仓 `services/model-layer/`；model-engine `GET /api/v1/model-layer/status` 实测 available；自测 45 PASS/1 FAIL（仅缺外部 fp16 权重）；**scorecard 产物未出**（网格/真值不匹配，见 README） |
+| 19 | 模型层（`model-layer`）落地 trae | 7.x 模型接入 | ✅ 主体完成（11-28） | 入仓 + 服务引用（`/api/v1/model-layer/status` available）+ 两份记分卡（WRF t2m 6.92K / 风乌 t2m 5.81K，n=500）；GPU 已启用；**冷偏差待查、provider 重跑缺初始场** |
 
 ---
 
