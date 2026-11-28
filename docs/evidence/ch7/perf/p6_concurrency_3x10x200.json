@@ -1,0 +1,37 @@
+{
+  "test": "P6-3 concurrent missions (3 x 10 UAV / 200 tasks)",
+  "results": [
+    {
+      "concurrencyIndex": 1,
+      "taskNumericId": 18,
+      "taskUuid": "fe07f4fa02e54b75b24776f98bedb365",
+      "status": "SUCCESS",
+      "elapsed_s": 15.2,
+      "routes": 10,
+      "vehicles_used": 10,
+      "success": true
+    },
+    {
+      "concurrencyIndex": 0,
+      "taskNumericId": 19,
+      "taskUuid": "d3a1d565c2df4c3b9797e1cdd1738c04",
+      "status": "SUCCESS",
+      "elapsed_s": 17.3,
+      "routes": 10,
+      "vehicles_used": 10,
+      "success": true
+    },
+    {
+      "concurrencyIndex": 2,
+      "taskNumericId": 20,
+      "taskUuid": "dfe70df6306c4ee3837fa84dc39878c0",
+      "status": "SUCCESS",
+      "elapsed_s": 17.2,
+      "routes": 10,
+      "vehicles_used": 10,
+      "success": true
+    }
+  ],
+  "all_success": true,
+  "max_elapsed_s": 17.3
+}

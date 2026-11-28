@@ -177,3 +177,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - **P6-1 ✅ 部署/镜像一致性**：deploy.sh 本地镜像名统一为 `uav-platform-v2-<service>:latest`（与 compose 默认一致），`--push` 时 retag 到 `PUSH_REGISTRY`；python Dockerfile 的 COPY 改为上下文相对路径；`bash scripts/deploy.sh --build-only` 全链路成功（Java 8 个 + python + console），日志 `build_only_20261129.log`。
 - **P6-2 ✅ 根栈 legacy**：新增 `trae/docs/LEGACY_ROOT_STACK_20261129.md`，根 `docker-compose.yml` 顶部加 LEGACY banner；写明 jobs 端点废弃与 V2 对应关系。
 - 下一步：P6-3 并发回归、P6-4 可观测性、P6-5 安全加固、P6-6 API 文档聚合。
+
+
+## P6 进展（2026-11-29 续）
+
+- **P6-3 ✅ 并发回归**：3 个并发 10 架/200 单全部 SUCCESS（15.2–17.3 s），mission_plan +3 一致；证据 `perf/p6_concurrency_3x10x200.json`。
+- **P6-4 🟡 可观测性**：Prometheus 10/10 up、14 组/39 条规则；Alertmanager ready；Grafana 5 dashboards，数据源 `prometheus:9090` 健康 OK（此前误配 19091）；Grafana 密码 DPAPI 存 `.secrets`。**日志聚合/告警通知渠道待拍板**。
+- 记录：`p6_concurrency_observability_20261129.md`。
