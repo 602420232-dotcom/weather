@@ -115,3 +115,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 删除空壳页 `/api-ops/health`（仅一句话占位，服务健康已在运营仪表盘展示）。
 - 移除对应 Sidebar / ApiOpsLayout 菜单项与 3 个未引用视图文件；新增 catch-all 路由，旧地址回落 `/dashboard`。
 - 验证（Playwright）：菜单无重复项；`/api-ops/tenants|api-keys|health` 均跳 `/dashboard`；截图 `docs/evidence/ch7/frontend_probe/13_console_slim.png`。
+
+
+## P5-1 联调后修正（2026-11-28）
+
+- Prometheus 抓取 gateway `/actuator/prometheus` 会被网关自身路由成慢请求 → gateway OOM(137)；已从 `monitoring/prometheus.yml` 移除该 job，gateway 稳定。
+- console nginx `/api/` 增加 `proxy_set_header Origin "";`，解决同源 POST 被下游 CORS 白名单拒绝（403 Invalid CORS request）。
+- `common-web` CORS 默认白名单仍只有 5173/3000；如需直接跨域访问服务，需自行加 3002 或统一网关。
+- 业务接口全部 200（weather/risk/observation/assimilation/utm/planning），详见 `p5_frontend_integration_20261128.md`。

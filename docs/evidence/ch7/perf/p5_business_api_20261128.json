@@ -1,0 +1,42 @@
+{
+  "weather_point": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":{\"altitude\":null,\"cloudCover\":60.66713773287984,\"createdAt\":\"2026-11-28T15:27:48."
+  },
+  "weather_region": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":[{\"altitude\":null,\"cloudCover\":34.8551310652673,\"createdAt\":\"2026-11-28T15:27:49."
+  },
+  "risk_history": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":[{\"createdAt\":\"2026-11-28T15:27:54.494351499\",\"factorsJson\":null,\"id\":1,\"level\":2"
+  },
+  "risk_assess": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":{\"createdAt\":\"2026-11-28T15:27:54.719386129\",\"factorsJson\":\"{\\\"terrainScore\\\":42,"
+  },
+  "risk_map": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":[{\"createdAt\":\"2026-11-28T15:27:54.744968799\",\"factorsJson\":null,\"id\":0,\"level\":2"
+  },
+  "observation_tasks": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795879674926}"
+  },
+  "assimilation_tasks": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[],\"size\":10,\"total\":0},\"message\":\"success\",\"req"
+  },
+  "airspaces": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795879674979}"
+  },
+  "flight_plans": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795879675002}"
+  },
+  "planning_tasks": {
+    "http": 200,
+    "snippet": "{\"code\":200,\"data\":[{\"algorithmType\":\"VRPTW\",\"completedAt\":\"2026-11-28T13:40:39\",\"createdAt\":\"2026-1"
+  }
+}
