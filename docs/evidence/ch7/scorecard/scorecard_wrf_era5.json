@@ -1,0 +1,62 @@
+{
+  "schema": "scorecard/1",
+  "truth": {
+    "name": "ERA5(ARCO)",
+    "detail": {
+      "available": true,
+      "keys": [
+        "msl_06",
+        "msl_12",
+        "msl_18",
+        "t2m_06",
+        "t2m_12",
+        "t2m_18",
+        "u10_06",
+        "u10_12",
+        "u10_18",
+        "v10_06",
+        "v10_12",
+        "v10_18"
+      ],
+      "source": "/tmp/truth_surf.npz"
+    }
+  },
+  "generated_at": "2026-11-28T05:09:46Z",
+  "rows": {
+    "wrf-pathplan|006h": {
+      "t2m": {
+        "rmse": 6.9223,
+        "bias": -6.0301,
+        "n": 500,
+        "n_missing": 1037740
+      },
+      "u10": {
+        "rmse": 2.1151,
+        "bias": -0.847,
+        "n": 500,
+        "n_missing": 1037740
+      },
+      "v10": {
+        "rmse": 1.7104,
+        "bias": -0.3464,
+        "n": 500,
+        "n_missing": 1037740
+      }
+    }
+  },
+  "skipped": [],
+  "models": [
+    "wrf-pathplan"
+  ],
+  "meta": {
+    "case": "2026-09-15",
+    "init_time": "2026-09-15T00:00:00Z",
+    "valid_time": "2026-09-15T06:00:00Z",
+    "lead_hours": 6,
+    "target_points": 500,
+    "target_grid": "ERA5 global 0.25deg (domain subset only, NaN outside)",
+    "truth": "ERA5 analysis (truth_surf.npz), NOT observations",
+    "model": "WRF post-processed 3 km fields (pathplan_20260915.nc index 06Z)",
+    "caveat": "单例单提前量、小样本（约300点）；ERA5 为分析场，非观测真值"
+  }
+}
