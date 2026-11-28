@@ -221,3 +221,20 @@ server {
 
 - 本手册只覆盖**能跑起来**；论文用的**算法链路**（σ 场 → 选点 → 航线）还需要数据与接口对齐，见 `D:\weather\docs\134`。
 - 冻结代码基线是 `D:\weather\platform_snapshot\`（2026-10-25，`b6de08c` / 子模块 `81921b3`），服务器部署请用 git 仓库而不是快照。
+
+## 14. Linux 部署演练（WSL Ubuntu-24.04，2026-11-28）
+
+演练记录见 `docs/evidence/ch7/wsl_deploy_rehearsal_20261128.md`。要点：
+
+| 演练项 | 结果 |
+|---|---|
+| `docker compose config -q` | ✅（仅 version 字段过时警告） |
+| `bash -n` 全部脚本 | ✅（**修复 CRLF 后**） |
+| WSL → 网关 `:8088/actuator/health` | ✅ 200 |
+| `scripts/check-production-env.sh` | ✅ 可执行；未设生产 env 时 rc=1（符合预期） |
+| ch7 冒烟（登录→注册→6 端点） | ✅ 全部 200（`run_20261128_132044/`） |
+
+**新踩的坑（#24）**：仓库 18 个 `.sh` 是 CRLF，Linux 下报 `$'\r': 未找到命令`。
+已全部转 LF 并新增 `.gitattributes`（`*.sh text eol=lf`）。
+
+**未覆盖**：独立 dockerd 上的全新构建（14 镜像）、WSL 内 CUDA、子模块 `uav-platform-v2` 的脚本、init-db 重放。真正上服务器前建议补做"干净 Linux + 从源码 build"的演练。
