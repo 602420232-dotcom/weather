@@ -215,3 +215,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 角色权限基数：1/2/3/4/5 → 107/92/53/40/23。
 - OBSERVER+admin 复测 15/15（读 200、越权 403）；证据 `perf/p6_rbac_phase3.json`。
 - 角色回退保留，待 OPERATOR/TENANT_ADMIN 回归后再移除。
+
+
+## RBAC 阶段 4（权限-only，2026-11-29）
+
+- 移除 91 处角色回退，全仓 `hasAnyRole`=0；新增 223 条端点授权 seed（幂等 340→340）。
+- 角色权限 107/92/76/42/23；admin/operator/tenant 允许 200，observer 读 200/越权 403，无 token 403。
+- 证据 `perf/p6_rbac_permission_only.json`、`perf/p6_rbac_permission_only_observer.json`。

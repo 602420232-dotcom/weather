@@ -48,3 +48,17 @@
 - 角色权限基数：SUPER_ADMIN 107、TENANT_ADMIN 92、OPERATOR 53、OBSERVER 40、ALGORITHM_ADMIN 23。
 - 复测（OBSERVER + admin）：15/15 通过——9 个读接口 200（含 gpr uncertainty、observation decisions、utm conflict-alerts）；observer 访问 algorithms 403、写 mission 403；admin algorithms/experiments/tenants/utm-env 200。
 - **角色回退仍保留**（安全网）：待 OPERATOR/TENANT_ADMIN 全量回归后再移除，当前不宣称"已完全去角色化"。
+
+
+## 阶段 4（2026-11-29 深夜，权限-only）
+
+- 移除全部 91 处 `or hasAnyRole(...)` 回退，控制器仅保留 `@perm.has(resource_key)`；全仓 `hasAnyRole` 计数 0。
+- 新增 `scripts/seed-rbac-endpoint-grants.sql`：按控制器注解角色为 85 个权限键补全 223 条授权（幂等，340→340）；挂入 init + deploy.sh。
+- 角色权限基数：SUPER_ADMIN 107、TENANT_ADMIN 92、OPERATOR 76、OBSERVER 42、ALGORITHM_ADMIN 23。
+- 复测（权限-only）：
+  - admin：mission、algorithms 200；
+  - OPERATOR：mission、weather 写、risk 写、algorithms 200；utm environment switch 403（按设计）；
+  - TENANT_ADMIN：tenants、experiments、utm-env、algorithms 200；
+  - OBSERVER：5 个读接口 200；algorithms 403；mission 403；
+  - 无 token：403。
+- **重要运维**：重建 platform-api 后 console nginx 会缓存旧 upstream（登录返回空），必须 `--force-recreate console`；deploy.sh 已自动做，手工重建服务时需注意。

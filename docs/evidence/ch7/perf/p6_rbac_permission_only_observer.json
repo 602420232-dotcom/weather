@@ -1,0 +1,44 @@
+[
+  {
+    "name": "obs_weather",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_gpr",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_decisions",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_utm_conflicts",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_planning_tasks",
+    "http": 200,
+    "expected": 200,
+    "pass": true
+  },
+  {
+    "name": "obs_algorithms_denied",
+    "http": 403,
+    "expected": 403,
+    "pass": true
+  },
+  {
+    "name": "obs_mission_denied",
+    "http": 403,
+    "expected": 403,
+    "pass": true
+  }
+]

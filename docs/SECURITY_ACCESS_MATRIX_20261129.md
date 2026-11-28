@@ -69,3 +69,11 @@
 - 全部控制器端点已双轨（0 个纯角色注解）；新增 32 权限键（共 107）。
 - 角色权限：SUPER_ADMIN 107 / TENANT_ADMIN 92 / OPERATOR 53 / OBSERVER 40 / ALGORITHM_ADMIN 23。
 - OBSERVER+admin 复测 15/15；角色回退暂留，待 OPERATOR/TENANT_ADMIN 回归后移除。
+
+
+## 最终状态（权限-only，2026-11-29）
+
+- 控制器全部 `@perm.has(resource_key)`，无 `hasAnyRole` 回退；admin 由 PermissionChecker 的 SUPER_ADMIN/ADMIN 旁路。
+- 权限 107；角色授权 107/92/76/42/23（1/2/3/4/5）。
+- 回归：admin/operator/tenant 允许操作 200；observer 读 200、越权 403；无 token 403。
+- 运维注意：重建 platform-api 后需重建/重启 console（nginx upstream 缓存）。

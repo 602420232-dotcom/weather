@@ -1,0 +1,79 @@
+[
+  {
+    "name": "admin_mission",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026"
+  },
+  {
+    "name": "admin_algorithms",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[{\"createdAt\":\"2026-06-27T12"
+  },
+  {
+    "name": "operator_mission",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026"
+  },
+  {
+    "name": "operator_weather_write",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"altitude\":null,\"cloudCover\":71.46817233264261,\"createdAt\":\""
+  },
+  {
+    "name": "operator_risk_write",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"createdAt\":\"2026-11-28T20:14:35.183868877\",\"factorsJson\":\"{"
+  },
+  {
+    "name": "operator_algorithms",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[{\"createdAt\":\"2026-06-27T12"
+  },
+  {
+    "name": "operator_utm_switch_denied",
+    "http": 403,
+    "expected": 403,
+    "pass": false,
+    "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"t"
+  },
+  {
+    "name": "tenant_tenants",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":2000,\"data\":null,\"message\":\"服务器内部错误\",\"requestId\":null,\"success\":false,\"t"
+  },
+  {
+    "name": "tenant_experiments",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":2000,\"data\":null,\"message\":\"服务器内部错误\",\"requestId\":null,\"success\":false,\"t"
+  },
+  {
+    "name": "tenant_utm_env",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"currentMode\":\"HYBRID\",\"externalUtmApiKey\":\"***\",\"externalUt"
+  },
+  {
+    "name": "tenant_algorithms",
+    "http": 200,
+    "expected": 200,
+    "pass": true,
+    "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[{\"createdAt\":\"2026-06-27T12"
+  }
+]
