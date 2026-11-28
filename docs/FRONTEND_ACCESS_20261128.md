@@ -1,21 +1,31 @@
-# 前端访问手册（P4-2，2026-11-28）
+# 前端访问手册（P4-2，2026-11-28；**2026-11-28 晚更新：V2 为主**）
+
+> **当前主栈 = V2**：根栈（trae 项目）已于 2026-11-28 停掉（保留卷，可随时 `docker compose -p trae up -d` 重启）。
+> 日常访问用 **V2 console：http://localhost:3002**（默认账号 `admin / admin123`，见 `uav-platform-v2/docs/deployment-guide.md`）。
 
 ## 一、服务与端口
 
 | 地址 | 是什么 | 预期行为 |
 |---|---|---|
-| `http://localhost:3000/` | **主前端**（Vue SPA，nginx 容器 `trae-uav-frontend`） | 200，跳登录/首页 |
-| `http://localhost:3000/login` | 主前端登录页 | 200，登录表单 |
-| `http://localhost:3000/dashboard` | 主前端驾驶舱 | HTTP **200**（nginx 返回 SPA shell），未登录时**浏览器端路由守卫**跳 `/login?redirect=/dashboard`；登录后正常渲染 |
-| `http://localhost:8088/` | API 网关（Spring Cloud Gateway） | `/api/**` 路由；无页面 |
-| `http://localhost:8080/` | **uav-platform 后端 API**（Spring Boot），不是前端 | 401（安全过滤）；探活用 `/actuator/health` |
-| `http://localhost:8086/login` | `trae-uav-weather` 天气服务自带登录页 | 200，独立服务页面（"Please sign in"），不是主前端 |
+| `http://localhost:3002/` | **V2 主前端**（`uav-console`，nginx，SPA） | 200，未登录跳 /login；登录后 /dashboard |
+| `http://localhost:3002/login` | V2 登录页（默认 admin/admin123） | 200 |
+| `http://localhost:3002/dashboard` | V2 仪表盘 | 登录后 200 正常渲染（总租户/API Key/实验/服务健康 6/6） |
+| `http://localhost:8258/` | V2 API 网关（Spring Cloud Gateway） | `/api/**` 路由；无页面 |
+| `http://localhost:8251/` | V2 platform-api 后端，不是前端 | 403/404 正常；探活 `/actuator/health` |
+| 根栈遗留地址（:3000/:8080/:8086/:8088） | 根栈已停 | 连接拒绝或不响应；需要时重启根栈 |
 
 ## 二、登录（演示账号）
 
 - 用户名 `admin`，密码来自平台根 `.env` 的 `SECURITY_USER_PASSWORD`（不写入文档）
 - 登录成功后 `localStorage`：`uav_auth_token_v1`（JSON `{token,payload,expiresAt}`）、`uav_auth_user`
 - 前端路由守卫读 Pinia `useTokenManager`；token 必须是 JSON 格式（裸字符串会导致 401 循环）
+
+## 二·五、V2 已知限制
+
+1. **请用 `http://localhost:3002` 而不是 `127.0.0.1:3002`**：V2 网关镜像里 CORS 白名单硬编码了 localhost（`127.0.0.1` 会 403）；已在 compose 补 CORS 环境变量，重建网关镜像后两者都可用。
+2. **重建 uav-gateway 后要重启 uav-console**：nginx 启动时解析上游 IP 并缓存，网关换 IP 后 console 的 `/api` 会 `Host is unreachable`。
+3. `vite.svg` 404 是 V2 console 镜像缺静态图标，不影响功能。
+4. 默认账号 `admin / admin123` 来自 V2 RBAC 种子数据；生产部署必须改。
 
 ## 三、自查命令
 

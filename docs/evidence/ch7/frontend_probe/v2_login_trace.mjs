@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const PW = process.env.DEMO_PW;
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const reqs = [];
+page.on('request', r => { if (!r.url().includes('.js') && !r.url().includes('.css')) reqs.push('REQ ' + r.method() + ' ' + r.url()); });
+page.on('response', r => { if (!/\.(js|css|png|svg|woff)/.test(r.url())) reqs.push('RES ' + r.status() + ' ' + r.url()); });
+page.on('requestfailed', r => reqs.push('FAIL ' + r.url() + ' ' + (r.failure()?.errorText||'')));
+await page.goto('http://localhost:3002/login', { waitUntil: 'networkidle', timeout: 45000 });
+await page.locator('input').first().fill('admin');
+await page.locator('input[type="password"]').first().fill(PW);
+await page.getByRole('button', { name: /登\s*录/ }).click().catch(() => page.locator('button').first().click());
+await page.waitForTimeout(9000);
+console.log(reqs.join('\n'));
+await browser.close();

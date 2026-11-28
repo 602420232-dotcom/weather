@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const PW = process.env.DEMO_PW;
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const api = [];
+page.on('response', r => { if (r.url().includes('/api/')) api.push(r.status() + ' ' + r.url()); });
+await page.goto('http://localhost:3002/login', { waitUntil: 'networkidle', timeout: 45000 });
+await page.locator('input').first().fill('admin');
+await page.locator('input[type="password"]').first().fill(PW);
+await page.getByRole('button', { name: /登\s*录/ }).click().catch(() => page.locator('button').first().click());
+await page.waitForTimeout(7000);
+console.log('url:', page.url());
+console.log('api:', api.join(' ; '));
+console.log('body:', (await page.locator('body').innerText()).slice(0,300).replace(/\n/g,' | '));
+await page.screenshot({ path: 'D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/11_v2_login_ok.png' });
+await browser.close();

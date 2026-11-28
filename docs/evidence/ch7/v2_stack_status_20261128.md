@@ -37,3 +37,13 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d
 # 只起前端
 docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 ```
+
+
+## 栈切换（2026-11-28 晚，用户拍板）
+
+- **V2 为主**：根栈（`docker compose -p trae`，14 服务）已 `down`（容器删除、卷保留）；V2 15 容器全部 healthy。
+- 前端唯一入口：**http://localhost:3002**（`UAV Platform Console`，默认 `admin/admin123`）。
+- 根栈重启命令：`cd D:/Developer/workplace/py/iteam/trae && docker compose -p trae up -d`。
+- 已验证：V2 登录 200 → `/dashboard` 渲染（总租户/API Key/实验/服务健康 6/6）。
+- 已知项：`127.0.0.1:3002` 因 V2 网关镜像内 CORS 白名单未含该 origin 返回 403（compose 已补环境变量，重建镜像后生效）；重建 uav-gateway 后需重启 uav-console（nginx 缓存上游 IP）；`vite.svg` 404 为静态资源缺失。
+- 根菜单点：`D:\_dsh_scratch_20261128\`（本次会话在 D 盘根目录生成的 75 个临时脚本已归档，含 README 清单）。

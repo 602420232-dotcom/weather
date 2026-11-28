@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const PW = process.env.DEMO_PW;
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const notFound = [], errors = [];
+page.on('response', r => { if (r.status() === 404) notFound.push(r.url()); });
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0,200)); });
+await page.goto('http://127.0.0.1:3002/login', { waitUntil: 'networkidle', timeout: 45000 });
+console.log('404s:', JSON.stringify(notFound));
+await page.locator('input').first().fill('admin');
+await page.locator('input[type="password"]').first().fill(PW);
+await page.getByRole('button', { name: /登\s*录/ }).click().catch(() => page.locator('button').first().click());
+await page.waitForTimeout(5000);
+console.log('after login:', page.url());
+console.log('body:', (await page.locator('body').innerText()).slice(0,300).replace(/\n/g,' | '));
+await page.screenshot({ path: 'D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/09_v2_console_login.png' });
+console.log('errors:', JSON.stringify(errors));
+await browser.close();
