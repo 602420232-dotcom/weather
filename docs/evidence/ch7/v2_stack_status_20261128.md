@@ -17,6 +17,7 @@
 | uav-planning-api | 8256 | healthy |
 | uav-utm-api | 8259 | healthy |
 | uav-algorithm-engine | 9095 | healthy（102 algorithms） |
+| **uav-model-engine（model-layer 能力）** | **8087** | healthy，device=cuda；挂 gpr/scorecard 卷 |
 | uav-mysql / uav-redis / uav-nacos / uav-kafka / uav-zookeeper | 3307/6380/8950/19092/2181 | 基础设施 |
 
 ## 关键差异与坑
@@ -47,3 +48,20 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 已验证：V2 登录 200 → `/dashboard` 渲染（总租户/API Key/实验/服务健康 6/6）。
 - 已知项：`127.0.0.1:3002` 因 V2 网关镜像内 CORS 白名单未含该 origin 返回 403（compose 已补环境变量，重建镜像后生效）；重建 uav-gateway 后需重启 uav-console（nginx 缓存上游 IP）；`vite.svg` 404 为静态资源缺失。
 - 根菜单点：`D:\_dsh_scratch_20261128\`（本次会话在 D 盘根目录生成的 75 个临时脚本已归档，含 README 清单）。
+
+
+## model-engine 已并入 V2（2026-11-28 晚）
+
+- V2 compose 新增 `model-engine` 服务：镜像 `ghcr.io/602420232-dotcom/weather/model-engine:latest`，端口 8087，GPU 预留（nvidia，count all），内存上限 8G。
+- 挂载：`../docs/evidence/ch7/gpr:/app/model-layer-artifacts:ro`、`../docs/evidence/ch7/scorecard:/app/model-layer-scorecards:ro`。
+- 实测：
+  - `/health` → 200，`device=cuda`；
+  - `/api/v1/model-layer/status` → `available=true`（`/app/model-layer/cfo.py`）；
+  - `/api/v1/model-layer/risk?lat=30.6&lon=104.0` → 200，GPR 1.494 m/s，truth_caliber 告警，scorecard 依据（ARCO 17 例）。
+- 根栈已停，但 model-layer 能力不再丢失：现在由 V2 的 `uav-model-engine` 提供。
+
+## 目录关系更正
+
+`D:\weather\platform\uav-platform-v2` 与 `D:\Developer\workplace\py\iteam\trae\uav-platform-v2`
+是**同一物理目录**（`docker-compose.yml` 的 NTFS File ID 完全相同），不是两份副本。
+2026-11-28 曾误当副本归档，已恢复；**不要**再做"去重/归档"。
