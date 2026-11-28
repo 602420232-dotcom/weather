@@ -1,0 +1,44 @@
+[
+  {
+    "taskId": "37ffd5d702d5426481cffa4d40e8bb2f",
+    "balanceWeight": 0,
+    "status": "SUCCESS",
+    "elapsed_s": 3.1,
+    "routes": 7,
+    "vehicles_used": 7,
+    "total_cost": 3.7164593054498827,
+    "loads": [
+      3.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      18.0,
+      19.0
+    ],
+    "load_min": 3.0,
+    "load_max": 40.0,
+    "spread": 37.0
+  },
+  {
+    "taskId": "4b77f512755743f9a5470d9d411fa8ad",
+    "balanceWeight": 3,
+    "status": "SUCCESS",
+    "elapsed_s": 3.1,
+    "routes": 7,
+    "vehicles_used": 7,
+    "total_cost": 3.918763855101641,
+    "loads": [
+      28.0,
+      29.0,
+      29.0,
+      29.0,
+      29.0,
+      28.0,
+      28.0
+    ],
+    "load_min": 28.0,
+    "load_max": 29.0,
+    "spread": 1.0
+  }
+]
