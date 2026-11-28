@@ -31,6 +31,7 @@
 | 19 | 模型层（`model-layer`）落地 trae | 7.x 模型接入 | ✅ 主体完成（11-28） | 入仓 + 服务引用（`/api/v1/model-layer/status` available）+ 两份记分卡（WRF t2m 6.92K / 风乌 t2m 5.81K，n=500）；GPU 已启用；**冷偏差待查、provider 重跑缺初始场** |
 | 20 | **独立 dockerd 全量构建 13/13 镜像**（WSL，~47 GB；含 model-engine 修复） | 7.x 可复现性 | ✅ | `native_build_20261128.md` |
 | 21 | **WSL CUDA 三层验证**：宿主 nvidia-smi / `cuInit=0` 设备数 1 / 容器 torch cuda True | 7.x 运行环境 | ✅ | `native_build_20261128.md` §CUDA |
+| 22 | **原生 dockerd 小栈起跑**：7 容器 healthy，登录/注册真实 wrfout/stats/前端全 200 | 7.x 可复现性 | ✅ | `p3_stack/`（README + override + smoke 证据） |
 
 ---
 

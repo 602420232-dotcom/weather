@@ -1,0 +1,11 @@
+# P3-1 基础设施 override：不发布宿主端口（WSL mirrored 网络会与 Windows 栈冲突）
+# 用法：docker compose -p uav-platform-v2 \
+#   -f uav-platform-v2/docker-compose.yml \
+#   -f docs/evidence/ch7/p3_stack/p3-infra-override.yml up -d mysql redis nacos
+services:
+  mysql:
+    ports: !override []
+  redis:
+    ports: !override []
+  nacos:
+    ports: !override []

@@ -1,0 +1,24 @@
+# P3-1 原生引擎小栈 override（不修改主 compose）
+# 用法：docker compose -p p3 -f docker-compose.yml -f docs/evidence/ch7/p3_stack/p3-override.yml \
+#         --env-file .env up -d --no-deps uav-platform api-gateway wrf-processor
+services:
+  uav-platform:
+    ports: !override
+      - "18080:8080"
+
+  api-gateway:
+    ports: !override
+      - "18088:8088"
+
+  wrf-processor:
+    ports: !override
+      - "18081:8081"
+    # Windows 工作区路径在 WSL 原生引擎里必须用 /mnt/d
+    volumes: !override
+      - /mnt/d/weather/_platform_data/wrf:/data:ro
+    environment:
+      WRF_DATA_PATH: /app/data
+
+  frontend:
+    ports: !override
+      - "18000:80"
