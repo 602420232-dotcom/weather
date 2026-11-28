@@ -84,3 +84,20 @@ docker exec trae-uav-model-engine sh -c 'SC_FIELDS=/tmp/fengwu_fields.npz SC_MOD
 
 实测（30.6N, 104.0E）：GPR 1.494 m/s；有卡时 fusion_allowed=true；去掉 scorecard 路径后 fusion_allowed=false。
 证据：`model_layer_risk_endpoint_20261128.json`。
+
+
+## ⚠️ 重要更正（2026-11-28 晚）：旧 t2m 列作废
+
+用 ARCO ERA5 原始 chunk 重新打分后确认：**`truth_surf.npz` 在域内比 ARCO 同刻暖 4–5 K，u10/v10 也与 ARCO 不一致**（全局相关 0.46）。
+所以上文"冷偏差"结论作废——它是真值文件伪影，不是模型问题。
+
+| 对比（500 格点） | t2m RMSE | t2m bias | u10 | v10 |
+|---|---|---|---|---|
+| WRF vs ARCO 06Z | 2.73 K | −1.21 K | 1.13 m/s | 1.16 m/s |
+| 风乌 T+6 vs ARCO 06Z | 1.42 K | −0.12 K | 0.52 | 0.65 |
+| 风乌 T+12/18 vs ARCO | 1.40 / 1.18 K | −0.01 / +0.16 K | 0.46 / 0.43 | 0.48 / 0.53 |
+| truth 文件 vs ARCO（06/12/18） | 6.00 / 5.72 / 4.27 K | **+4.82 / +5.30 / +3.93 K** | — | — |
+
+- 新产物：`scorecard_arco_truth_20261128.json`、`arco_model_cmp_20261128.json`、`arco_truth_check_20261128.json`；
+- 上文的 `scorecard_wrf_era5.json`、`scorecard_fengwu_*` 仅保留为"管道打通"证据，**t2m 数值不得引用**；
+- 复现：ARCO chunk 直取（`2m_temperature/<i>.0.0`，i = hours since 1900-01-01），解 blosc 后 reshape (721,1440)。

@@ -1,0 +1,30 @@
+{
+  "t2m_06": {
+    "url": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/2m_temperature/1110678.0.0",
+    "shape": [
+      1,
+      721,
+      1440
+    ],
+    "arco_mean": 280.423,
+    "truth_mean": 281.084,
+    "mean_diff": -0.6612,
+    "max_abs_diff": 30.995,
+    "corr": 0.971738,
+    "identical": false
+  },
+  "u10_06": {
+    "url": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_u_component_of_wind/1110678.0.0",
+    "shape": [
+      1,
+      721,
+      1440
+    ],
+    "arco_mean": 0.574,
+    "truth_mean": -0.132,
+    "mean_diff": 0.7064,
+    "max_abs_diff": 33.2441,
+    "corr": 0.456444,
+    "identical": false
+  }
+}
