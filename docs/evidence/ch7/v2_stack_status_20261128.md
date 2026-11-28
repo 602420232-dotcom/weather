@@ -170,3 +170,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
   - deploy.sh 构建 tag（`ghcr.io/uav-platform/*`）与 compose 镜像名（`uav-platform-v2-*`）未统一；
   - JWT 密钥本地 DPAPI 备份，生产需 Vault/KMS。
 - 规划文档：`D:\weather\docs\141_P6任务规划_20261129.md`。
+
+
+## P6 进展（2026-11-29）
+
+- **P6-1 ✅ 部署/镜像一致性**：deploy.sh 本地镜像名统一为 `uav-platform-v2-<service>:latest`（与 compose 默认一致），`--push` 时 retag 到 `PUSH_REGISTRY`；python Dockerfile 的 COPY 改为上下文相对路径；`bash scripts/deploy.sh --build-only` 全链路成功（Java 8 个 + python + console），日志 `build_only_20261129.log`。
+- **P6-2 ✅ 根栈 legacy**：新增 `trae/docs/LEGACY_ROOT_STACK_20261129.md`，根 `docker-compose.yml` 顶部加 LEGACY banner；写明 jobs 端点废弃与 V2 对应关系。
+- 下一步：P6-3 并发回归、P6-4 可观测性、P6-5 安全加固、P6-6 API 文档聚合。
