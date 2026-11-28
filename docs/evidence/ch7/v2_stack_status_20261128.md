@@ -123,3 +123,12 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - console nginx `/api/` 增加 `proxy_set_header Origin "";`，解决同源 POST 被下游 CORS 白名单拒绝（403 Invalid CORS request）。
 - `common-web` CORS 默认白名单仍只有 5173/3000；如需直接跨域访问服务，需自行加 3002 或统一网关。
 - 业务接口全部 200（weather/risk/observation/assimilation/utm/planning），详见 `p5_frontend_integration_20261128.md`。
+
+
+## 网关管理端口与指标（2026-11-28，P5-1 收尾）
+
+- `gateway/api-gateway/application.yml`：`management.server.port=8089`，`management.endpoints.web.exposure.include=health,info,metrics,prometheus`；移除 `actuator` 自引用路由。
+- 网关健康检查改探 `http://localhost:8089/actuator/health`（compose）。
+- Prometheus 目标 `uav-gateway:8089` **up**；网关不再因抓取而 OOM。
+- 其余 Java 服务的 `/actuator/prometheus` 仍 403（安全策略未放行），监控 target 中显示 down；如需全量指标，需在 common-security 放行 actuator 后重建各服务（未做）。
+- 系统管理页权限表补齐：`scripts/patch-20261128-rbac.sql`（sys_user/sys_role/sys_permission 列差异）。

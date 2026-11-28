@@ -1,0 +1,234 @@
+{
+  "results": [
+    {
+      "path": "/dashboard",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/dashboard",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/weather",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/weather",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/planning",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/planning",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/assimilation",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/assimilation",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/risk",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/risk",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/observation",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/observation",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/utm",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/utm",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/algorithms",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/algorithms",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/manual",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/manual",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/research/sandbox",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/research/sandbox",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/research/algorithm-lab",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/research/algorithm-lab",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/research/experiments",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/research/experiments",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/research/reports",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/research/reports",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/research/wrf-analysis",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/research/wrf-analysis",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/research/pbl-analysis",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/research/pbl-analysis",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/research/cu-analysis",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/research/cu-analysis",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/api-ops/dashboard",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/api-ops/dashboard",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/api-ops/usage",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/api-ops/usage",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/api-ops/alerts",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/api-ops/alerts",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/api-ops/utm-env",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/api-ops/utm-env",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/system/tenants",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/system/tenants",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/system/api-keys",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/system/api-keys",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/system/users",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/system/users",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/system/roles",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/system/roles",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/system/database",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/system/database",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/system/weather-source",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/system/weather-source",
+      "pass": true,
+      "expectCatchAll": false
+    },
+    {
+      "path": "/api-ops/tenants",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/dashboard",
+      "pass": true,
+      "expectCatchAll": true
+    },
+    {
+      "path": "/api-ops/api-keys",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/dashboard",
+      "pass": true,
+      "expectCatchAll": true
+    },
+    {
+      "path": "/api-ops/health",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/dashboard",
+      "pass": true,
+      "expectCatchAll": true
+    },
+    {
+      "path": "/no-such-page",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/dashboard",
+      "pass": true,
+      "expectCatchAll": true
+    },
+    {
+      "path": "/a/b/c/d",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/dashboard",
+      "pass": true,
+      "expectCatchAll": true
+    },
+    {
+      "path": "/system/nope",
+      "http": 200,
+      "finalUrl": "http://localhost:3002/dashboard",
+      "pass": true,
+      "expectCatchAll": true
+    }
+  ],
+  "failed": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
