@@ -27,3 +27,14 @@
 - 其他服务仍用 `hasAnyRole`（角色回退），阶段 2 按同一模式逐服务迁移，全部验证后再移除角色回退。
 - AccessDenied 目前被全局异常处理包装为 HTTP 200 + `code=2000`；建议阶段 2 改为 HTTP 403 + 明确错误码（不改变授权结果）。
 - 回退：只回滚代码/claim；不得恢复默认密码或重开匿名 Swagger。
+
+
+## 阶段 2（2026-11-29 晚）
+
+- 迁移 6 服务（weather/risk/assimilation/observation/utm/platform）共 41 个 `@PreAuthorize` 双轨：`@perm.has(resource_key) or hasAnyRole(...)`。
+- `GlobalExceptionHandler` 新增 AccessDenied/AuthorizationDenied 分支 → **HTTP 403** `{"code":403,"message":"无权限访问该资源"}`（不再 200/code=2000）。
+- 读注解补 OBSERVER；OBSERVER 实际为 DB 角色（非 VIEWER）。
+- 新增 `scripts/seed-observer-perms.sql`（按 resource_key 授 GET+MENU，幂等；挂入 MySQL init + deploy.sh），重复执行 38→38。
+- 复测（OBSERVER token）：weather/risk/assimilation/observation/utm/planning 7 个读接口全 200；planning mission（合法体）/weather point/risk assess 写接口 403；**10/10 通过**；admin 写回归成功。
+- 剩余：约 50 个端点仍角色回退（缺对应 resource_key）；阶段 3 补齐权限数据后迁移并移除回退。
+- 注意：参数校验先于方法级鉴权，畸形请求体可能先返回业务 1000；拒绝语义用合法请求验证。

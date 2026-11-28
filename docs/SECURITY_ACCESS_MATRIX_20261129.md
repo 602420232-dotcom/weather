@@ -55,3 +55,10 @@
 - 实测：OBSERVER 提交被拒、读取 200；admin 正常。
 - **DB 实际角色**：SUPER_ADMIN / TENANT_ADMIN / OPERATOR / OBSERVER / ALGORITHM_ADMIN（与 seed 的 ADMIN/VIEWER 命名不一致，迁移时以 DB 为准）。
 - 阶段 2：逐服务迁移剩余控制器；统一 AccessDenied 为 HTTP 403；全部验证后移除角色回退。
+
+
+## 阶段 2 状态（2026-11-29 晚）
+
+- 6 服务 41 端点双轨；AccessDenied → HTTP 403；读注解含 OBSERVER。
+- OBSERVER 复测 10/10：7 读 200、3 写 403；admin 写回归成功；OBSERVER seed 幂等。
+- 剩余 50 端点角色回退（权限键未定义）。

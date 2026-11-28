@@ -200,3 +200,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 实测：admin 75 权限、OBSERVER 38 权限；OBSERVER 写被拒/读 200；admin mission 成功。
 - 迁移文档：`docs/P6_RBAC_MIGRATION_20261129.md`；剩余：其他服务迁移、AccessDenied→403。
 - **GC 告警误报修复**：原 `rate(sum)/rate(count) > 5` 在计数器重置/重启时除零放大；改为 `max by (job)(jvm_gc_pause_seconds_max) > 2`（严重）/`> 0.5`（警告），重载后 rules inactive，0 活跃告警。
+
+
+## RBAC 阶段 2（2026-11-29）
+
+- 6 服务 41 端点双轨迁移；AccessDenied 统一 HTTP 403；读回退含 OBSERVER。
+- OBSERVER 复测 10/10（7 读 200 / 3 写 403）；admin 写回归成功；seed 幂等 38→38。
+- 剩余约 50 端点角色回退待补权限键；证据 `perf/p6_rbac_phase2_observer.json`。
