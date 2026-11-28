@@ -18,6 +18,9 @@
 | uav-utm-api | 8259 | healthy |
 | uav-algorithm-engine | 9095 | healthy（102 algorithms） |
 | **uav-model-engine（model-layer 能力）** | **8087** | healthy，device=cuda；挂 gpr/scorecard 卷 |
+| uav-prometheus | 19091 | healthy（默认启动，非 profile） |
+| uav-grafana | 3001 | healthy（admin，密码见 .env `GF_SECURITY_ADMIN_PASSWORD`） |
+| uav-alertmanager | 19093 | healthy |
 | uav-mysql / uav-redis / uav-nacos / uav-kafka / uav-zookeeper | 3307/6380/8950/19092/2181 | 基础设施 |
 
 ## 关键差异与坑
@@ -86,3 +89,21 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 ## 接口文档
 
 - `uav-platform-v2/docs/api/planning-api.md`：planning-api 任务规划接口（含 `balanceWeight` 字段说明与实测参考）。
+
+
+## V2 console 四大模块（2026-11-28）
+
+| 模块 | 路由 | 页面 |
+|---|---|---|
+| 业务中台 | `/` | 仪表盘、气象数据、路径规划、数据同化、风险/适航、观测决策、UTM 管理、算法管理、操作手册 |
+| 科研平台 | `/research` | 科研沙箱、算法实验室、实验管理、报告中心、WRF 地形分析、边界层分析、积云参数化 |
+| API 运营 | `/api-ops` | 运营仪表盘、API 密钥、租户、用量分析、服务健康、告警规则、UTM 环境配置 |
+| 系统管理 | `/system` | 租户、API Key、用户、角色、数据库、气象数据源 |
+
+## 监控默认启动（2026-11-28 起）
+
+- prometheus / grafana / alertmanager 在 `docker-compose.yml` 中**无 profile**，`docker compose up -d` 默认全启；实测三者 healthy：
+  - Prometheus `http://127.0.0.1:19091`（`/-/healthy` 200）
+  - Grafana `http://127.0.0.1:3001`（`/api/health` 200）
+  - Alertmanager `http://127.0.0.1:19093`（`/-/healthy` 200）
+- Grafana 管理员密码来自 `.env` 的 `GF_SECURITY_ADMIN_PASSWORD`（不写入文档）。

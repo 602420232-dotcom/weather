@@ -20,6 +20,15 @@
 - 登录成功后 `localStorage`：`uav_auth_token_v1`（JSON `{token,payload,expiresAt}`）、`uav_auth_user`
 - 前端路由守卫读 Pinia `useTokenManager`；token 必须是 JSON 格式（裸字符串会导致 401 循环）
 
+## 二·四、V2 console 四大模块
+
+| 模块 | 路由 | 页面 |
+|---|---|---|
+| 业务中台 | `/` | 仪表盘、气象数据、路径规划、数据同化、风险/适航、观测决策、UTM、算法管理、操作手册 |
+| 科研平台 | `/research` | 科研沙箱、算法实验室、实验管理、报告中心、WRF/边界层/积云分析 |
+| API 运营 | `/api-ops` | 运营仪表盘、API 密钥、租户、用量、服务健康、告警规则、UTM 环境 |
+| 系统管理 | `/system` | 租户、API Key、用户、角色、数据库、气象数据源 |
+
 ## 二·五、V2 已知限制
 
 1. **请用 `http://localhost:3002` 而不是 `127.0.0.1:3002`**：V2 网关镜像里 CORS 白名单硬编码了 localhost（`127.0.0.1` 会 403）；已在 compose 补 CORS 环境变量，重建网关镜像后两者都可用。
