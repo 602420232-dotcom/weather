@@ -26,20 +26,34 @@ docker cp services/model-layer/. trae-uav-model-engine:/tmp/ml
 docker exec trae-uav-model-engine sh -c 'cd /tmp/ml && python3 tests/test_model_layer.py'
 ```
 
-**2026-11-28 实测结果：44 PASS / 2 FAIL**
+**2026-11-28 实测结果（路径已参数化后）：45 PASS / 1 FAIL**
 
 | 失败项 | 原因 | 属性 |
 |---|---|---|
-| E9 后处理复用已验证的 wrf_processor | 脚本里硬编码 Windows 路径 `G:\FILES\weather\wrf\scripts\platform\...`，Linux 容器不存在 | 环境/路径问题，非代码缺陷 |
-| F2 fp16 权重存在 | 需要 `D:\Developer\FengWu_All/FengWu/fengwu_v2_fp16.onnx`（12 GB 卡约束） | 缺权重文件 |
+| F2 fp16 权重存在 | 需要 `FengWu/fengwu_v2_fp16.onnx`（12 GB 卡约束） | 缺权重文件（外部产物） |
+
+路径已改为环境变量：`FENGWU_ALL`（默认原 Windows 路径）、`WRF_PLATFORM_DIR`（默认原 `G:\...\platform`）。容器内：
+`WRF_PLATFORM_DIR=/app/python FENGWU_ALL=/tmp/fengwu PYTHONPATH=... python3 tests/test_model_layer.py` → **45 PASS / 1 FAIL**。
 
 > 两条都在"Windows 本机"上可复现通过；容器/CI 需要把路径改为环境变量或相对定位。
 
+## 服务引用（2026-11-28 已接入）
+
+`trae-uav-model-engine` 已提供 `GET /api/v1/model-layer/status`：
+该端点懒加载 `cfo`/`scorecard`，返回 `available/dir/canonical_vars`。实测：
+
+```json
+{"available": true, "dir": "/app/model-layer",
+ "cfo": "/app/model-layer/cfo.py", "scorecard": "/app/model-layer/scorecard.py"}
+```
+
+镜像构建：`FROM model-engine:latest` + `COPY services/model-layer /app/model-layer` + `COPY api/main.py`。
+
 ## 尚未完成（P2-2 剩余）
 
-1. **服务引用**：目前没有服务 import 本目录（`model-engine` 用的是自己的 `gpr_risk/`、`active_obs/` 等）；
-2. **scorecard 产物**：需要真实运行数据才能生成记分卡 JSON（docs/80 §5.2 记的"扫 1090 个 JSON 无 scorecard.json"仍未消除）；
-3. 路径硬编码改造（E9/F2 类问题）。
+1. **scorecard 产物**：`score_one` 要求真值与预报**同形状**逐点相减；本机 WRF 数据是 3 km 曲线网格（149×129），ERA5 真值是 0.25° 全球（721×1440），而 `regrid_bilinear` 只支持规则网格、`sample_curvilinear` 需逐点采样。缺少"provider 原生 CFO（同网格）+ 对应真值"的现成产物 ⇒ **暂无真实 scorecard JSON**。
+   下一步：① 用 `WrfProvider.parse_wrfout` 生成 CFO 并落到真值网格（或用 FengWu 全球输出）；② 再跑 `scorecard.build` + `write`。
+2. 在线推理链路引用（目前只到 status 端点，未参与预测）。
 
 ## 溯源
 

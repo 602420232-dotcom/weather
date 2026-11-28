@@ -5,6 +5,7 @@ Model-Engine API 服务
 端口: 8087 (避开现有服务)
 """
 import logging
+import os
 from pathlib import Path
 from typing import Optional, Dict
 from datetime import datetime
@@ -294,6 +295,45 @@ def _mock_observations() -> torch.Tensor:
 @app.get("/health")
 def health():
     return {"status": "healthy", "device": str(device)}
+
+
+@app.get("/api/v1/model-layer/status")
+def model_layer_status():
+    """P2-2 服务引用：以包形式导入 `services/model-layer`（cfo/scorecard）。
+
+    容器内路径 `/app/model-layer`；本机仓库布局下为 `services/model-layer`。
+    懒加载 + 不抛异常：导入失败只报 unavailable，不影响服务启动。
+    """
+    import importlib
+    import os
+    import sys
+
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    candidates = [
+        os.environ.get("MODEL_LAYER_DIR", ""),
+        "/app/model-layer",
+        os.path.join(here, "model-layer"),
+        os.path.join(os.path.dirname(here), "model-layer"),
+    ]
+    errors = []
+    for base in candidates:
+        if not base or not os.path.isdir(base):
+            continue
+        if base not in sys.path:
+            sys.path.insert(0, base)
+        try:
+            cfo = importlib.import_module("cfo")
+            scorecard = importlib.import_module("scorecard")
+            return {
+                "available": True,
+                "dir": base,
+                "cfo": getattr(cfo, "__file__", ""),
+                "scorecard": getattr(scorecard, "__file__", ""),
+                "canonical_vars": sorted(getattr(cfo, "CANONICAL_VARS", {})),
+            }
+        except Exception as exc:  # noqa: BLE001
+            errors.append("%s: %s" % (base, exc))
+    return {"available": False, "errors": errors, "candidates": candidates}
 
 
 @app.get("/api/v1/model/info")

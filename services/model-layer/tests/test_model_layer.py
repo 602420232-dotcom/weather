@@ -45,7 +45,8 @@ PASS, FAIL = "PASS", "FAIL"
 _res = []
 GLOBAL = C.canonical_grid("global025")
 CHENGDU = C.canonical_grid("chengdu3km")
-FENGWU_ALL = r"D:\Developer\FengWu_All"
+FENGWU_ALL = os.environ.get("FENGWU_ALL", r"D:\Developer\FengWu_All")
+WRF_PLATFORM_DIR = os.environ.get("WRF_PLATFORM_DIR", r"G:\FILES\weather\wrf\scripts\platform")
 
 
 def check(name, ok, detail=""):
@@ -325,10 +326,10 @@ def sec_wrf():
         # E9 真的用合成 wrfout 跑一遍后处理 → CFO
         syn = os.path.join(d, "syn.nc")
         try:
-            sys.path.insert(0, os.path.join(r"G:\FILES\weather\wrf\scripts\platform"))
+            sys.path.insert(0, os.path.join(WRF_PLATFORM_DIR))
             import selftest_synthetic as SS
             SS.build(syn)
-            parser = os.path.join(r"G:\FILES\weather\wrf\scripts\platform",
+            parser = os.path.join(WRF_PLATFORM_DIR,
                                   "wrf_processor.py")
             wp = WrfProvider(os.path.join(d, "jobs2.json"), parser)
             payload = wp.parse_wrfout(syn)["payload"]

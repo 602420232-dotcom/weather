@@ -74,3 +74,9 @@ docker exec trae-wrf-processor head -3 /app/python/wrf_processor.py   # 应是"�
 | # | 坑 | 现象 | 根因 | 处理 |
 |---|---|---|---|---|
 | 22 | 服务 jar 实际路径与镜像构建位置不一致（第二种） | `/api/forecast/nowcast` 返回 500 `No static resource api/forecast/nowcast`（新端点不存在） | meteor-forecast 容器 `cwd=/app`，`java -jar app.jar` 实际加载 **`/app/app.jar`**；补丁被拷到 `/app.jar` | 镜像同时写 `/app/app.jar` 与 `/app.jar`（并 rc）。**每个服务都要确认 cwd 与 jar 路径**（uav-platform 是 `/app.jar`，meteor-forecast 是 `/app/app.jar`） |
+
+## 补充（2026-11-28，P2-2 model-layer 落地过程）
+
+| # | 坑 | 现象 | 根因 | 处理 |
+|---|---|---|---|---|
+| 23 | 仓库版 `model-engine/api/main.py` 缺 `import os` | 用仓库版覆盖镜像后容器崩溃：`NameError: name 'os' is not defined`（L74 `os.getenv`） | 部署镜像里的 main.py 是旧版（有 import），仓库版重构时漏了 import | 补 `import os`；**用仓库覆盖运行中镜像前，先确认该文件能独立跑起来** |
