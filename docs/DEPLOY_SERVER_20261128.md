@@ -242,7 +242,7 @@ server {
 
 ### 14.1 独立 dockerd 全量构建（2026-11-28 完成）
 
-在 WSL 里起独立 dockerd（`/var/lib/docker-native`，socket `/var/run/docker-native.sock`），**13/13 服务镜像全部从源码构建成功**（45.56 GB）。详见 `docs/evidence/ch7/native_build_20261128.md`。
+在 WSL 里起独立 dockerd（`/var/lib/docker-native`，socket `/var/run/docker-native.sock`），**13/13 服务镜像全部从源码构建成功**（约 47 GB）。详见 `docs/evidence/ch7/native_build_20261128.md`。
 
 关键经验（正式服务器会复用）：
 
@@ -250,4 +250,18 @@ server {
 2. **Maven/pip/apt 在国内会限速**：构建前在基础镜像层注入 aliyun 源（或服务器上配 `~/.m2/settings.xml`、`pip.conf`、`sources.list`），可把构build从数小时压到 ~1 小时；
 3. `docker compose build` 的 bake 模式在多次中断/重启后可能卡在 `load local bake definitions`，逐服务构建更稳；
 4. 后台构建务必 `setsid nohup`，否则父 shell 退出即被回收；
-5. model-engine（CUDA + torch）是最大镜像（9.79 GB），server 构建需预留 ≥50 GB 磁盘与 ≥30 GB 构建缓存空间。
+5. model-engine（CUDA + torch）是最大镜像（**10.8 GB**，重建后；首版 9.79 GB 缺 fastapi/uvicorn，见坑 #25），server 构建需预留 ≥50 GB 磁盘与 ≥30 GB 构建缓存空间。
+
+
+### 14.2 构建后抽检（构建成功 ≠ 镜像可用）
+
+13/13 构建成功后做了抽检，发现 **model-engine 首轮镜像缺 fastapi/uvicorn**：Dockerfile 的
+`pip install -r requirements.txt 2>/dev/null || fallback` 在 torch 下载超时时**静默回退**，只装了 3 个包。
+已修（去掉静默回退 + `PIP_DEFAULT_TIMEOUT=180` + `--retries 10`），重建后 10.8 GB、`fastapi 0.165/uvicorn 0.54/torch 2.15.0+cu132`，`docker run` 能起 uvicorn。
+
+其余抽检：api-gateway `/app/app.jar` 76 MB ✅、frontend nginx 1.31.10 + 资产 ✅。
+
+### 14.3 后续任务
+
+原生引擎只做了构建、未起栈；小栈起跑、条 4 改造、冷偏差、记分卡扩展、model-layer 在线接入等
+P3 任务与优先级见 `D:\weather\docs\138_P3任务规划_20261128.md`（平台侧执行计划）。

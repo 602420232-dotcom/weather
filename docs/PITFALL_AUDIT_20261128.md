@@ -80,3 +80,12 @@ docker exec trae-wrf-processor head -3 /app/python/wrf_processor.py   # 应是"�
 | # | 坑 | 现象 | 根因 | 处理 |
 |---|---|---|---|---|
 | 23 | 仓库版 `model-engine/api/main.py` 缺 `import os` | 用仓库版覆盖镜像后容器崩溃：`NameError: name 'os' is not defined`（L74 `os.getenv`） | 部署镜像里的 main.py 是旧版（有 import），仓库版重构时漏了 import | 补 `import os`；**用仓库覆盖运行中镜像前，先确认该文件能独立跑起来** |
+
+## 补充（2026-11-28，Linux 部署演练 / 独立构建）
+
+| # | 坑 | 现象 | 根因 | 处理 |
+|---|---|---|---|---|
+| 24 | Windows 工作区脚本 CRLF | WSL 经 `/mnt/d` 执行报 `$'\r': 未找到命令` | `core.autocrlf` 让工作区为 CRLF（仓库 blob 本身是 LF） | 工作区转 LF + `.gitattributes`（`*.sh text eol=lf`）；**真实服务器 clone 不受影响** |
+| 25 | Dockerfile 静默回退吞错 | model-engine "构建成功"但容器起不来：`exec: "uvicorn" not found` | `pip install -r requirements.txt 2>/dev/null \|\| pip install numpy scipy torch`，首次超时后静默装 3 个包 | 去掉回退，失败即失败；加 `PIP_DEFAULT_TIMEOUT=180`/`--retries 10`；重建验证 |
+| 26 | compose bake 重复重启后卡死 | 日志停在 `load local bake definitions` 不动 | bake 会话状态残留 | 改逐服务 `docker compose build <svc>`；必要时重启 dockerd |
+| 27 | Docker Hub DNS 被污染 | 拉取报 `dial tcp 31.13.83.34:443`（Facebook IP） | DNS 污染 | `/etc/docker/daemon.json` 配 `registry-mirrors`（daocloud 可用）；pip/maven/apt 同理换国内源 |

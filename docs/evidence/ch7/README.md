@@ -29,6 +29,8 @@
 | 17 | **条 4 性能压测（不达标）**：10 架/200 点 4G 仍 OOM，`full` 搜索阶段无界增长 | 7.x 局限说明 | ❌ 不达标 | `perf/README.md`、`perf/results.json` |
 | 18 | 三个科学问题的系统级映射（SQ1/SQ2/SQ3 → 接口/数据） | 7.x 讨论 | 🟡 待论文侧成文 | 需与第 3–6 章口径对齐 |
 | 19 | 模型层（`model-layer`）落地 trae | 7.x 模型接入 | ✅ 主体完成（11-28） | 入仓 + 服务引用（`/api/v1/model-layer/status` available）+ 两份记分卡（WRF t2m 6.92K / 风乌 t2m 5.81K，n=500）；GPU 已启用；**冷偏差待查、provider 重跑缺初始场** |
+| 20 | **独立 dockerd 全量构建 13/13 镜像**（WSL，~47 GB；含 model-engine 修复） | 7.x 可复现性 | ✅ | `native_build_20261128.md` |
+| 21 | **WSL CUDA 三层验证**：宿主 nvidia-smi / `cuInit=0` 设备数 1 / 容器 torch cuda True | 7.x 运行环境 | ✅ | `native_build_20261128.md` §CUDA |
 
 ---
 
@@ -69,4 +71,5 @@
 
 - ✅ 证据充分：数据流、鉴权、C1 E2E、部署路径、规划三项（19/13/12）、nowcast、GPR、多机、口径核定；
 - ❌ 明确不达标：条 4 性能（`full` 搜索 OOM，改造挂 TODO 板）；
-- ❌ 明确未落地：model-layer（设计有、仓库无、无引用）。
+- ✅ Linux 侧：独立 dockerd 13/13 构建成功、CUDA 三层验证通过；
+- ❌ 明确未落地/未验证：原生引擎尚未起栈跑容器（P3-1）；model-layer 未接入在线推理（P3-5）。
