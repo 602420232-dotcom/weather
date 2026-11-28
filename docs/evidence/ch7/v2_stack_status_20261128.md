@@ -150,3 +150,12 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - **deploy.sh 幂等验证**：默认会先 build_all（本机 Dockerfile 构建失败），已支持 `SKIP_BUILD=1` 复用镜像；`SKIP_BUILD=1 bash scripts/deploy.sh` 连续跑通，RBAC 补丁重复应用不报错、列保持不变、19 容器恢复 healthy。
 - **JWT_SECRET 修复**：`.env` 的 JWT_SECRET 不是合法 Base64，服务重建后 `JwtService` 校验失败导致 7 个服务退出；已轮换为 48 字节 Base64（64 字符），重建后全部 healthy。
 - 注意：deploy.sh 会 recreate gateway，**必须重启 console**（nginx 缓存上游 IP），否则登录 502。
+
+
+## 2026-11-29 构建与密钥收尾
+
+- **构建缺 mvn 根因**：Java 服务 Dockerfile 的 builder 阶段是 `eclipse-temurin:21-jdk`（不含 Maven），却执行 `mvn` → exit 127。已把 8 个 Dockerfile（7 services + gateway）builder 改为 `maven:3.9-eclipse-temurin-21`。
+- **deploy.sh 构建路径**：改为复用预构建 jar——gateway 用 `gateway/Dockerfile.simple`，服务用 `Dockerfile.jre --build-arg JAR_FILE=services/<svc>/target/<svc>-2.0.0.jar`。两条路径已实测 docker build 成功（本地 `test/*-validate` 镜像）；`maven:3.9-eclipse-temurin-21` 未缓存，源码构建路径首次需联网拉取。
+- **deploy.sh 自动刷新 console**：gateway 就绪后自动 `--force-recreate console` 并等待 healthy；实测日志"刷新前端控制台"→ console Recreated/healthy，登录 200，无需手工重启。
+- **密钥备份**：JWT_SECRET 已用 Windows DPAPI 加密备份到 `G:\FILES\weather\.secrets\jwt_secret_20261129.dpapi.txt`（ACL 仅当前用户，README 说明解密方法；不在 git 仓库内）。
+- 新 JWT 登录复验：console `admin/admin123` 登录后 dashboard 正常、dashboard 三接口 200（截图 `frontend_probe/20_new_jwt_login.png`）。

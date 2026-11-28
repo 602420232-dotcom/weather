@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto('http://localhost:3002/login', { waitUntil: 'networkidle', timeout: 45000 });
+await page.locator('input').first().fill('admin');
+await page.locator('input[type="password"]').first().fill('admin123');
+await page.getByRole('button', { name: /登\s*录/ }).click();
+await page.waitForTimeout(6000);
+console.log('url:', page.url());
+console.log('body:', (await page.locator('body').innerText()).replace(/\n/g,' | ').slice(0,200));
+await browser.close();
