@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1100 } });
+await page.goto('http://localhost:3001/login', { waitUntil: 'networkidle', timeout: 45000 });
+await page.locator('input[name="user"]').fill('admin');
+await page.locator('input[name="password"]').fill(process.env.GRAFANA_PW);
+await page.getByRole('button', { name: /log in|登录/i }).click();
+await page.waitForTimeout(4000);
+const tid = 'p6errlog20261129';
+await page.goto(`http://localhost:3001/d/uav-logs/?var-taskId=${tid}&from=now-12h&to=now`, { waitUntil: 'networkidle', timeout: 60000 });
+await page.waitForTimeout(9000);
+const body = (await page.locator('body').innerText()).replace(/\n+/g, ' | ');
+console.log('has_taskid:', body.includes(tid));
+console.log('has_failed:', body.includes('FAILED'));
+console.log('snippet:', body.slice(0, 900));
+await page.screenshot({ path: 'D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p6_loki_error_taskid.png', fullPage: true });
+await browser.close();

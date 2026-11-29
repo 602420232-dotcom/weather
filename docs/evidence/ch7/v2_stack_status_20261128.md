@@ -242,3 +242,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 
 - Loki retention=168h（1w），compactor 已启用并 ACTIVE；`/config` 已确认生效；实际删除需等待 compactor 周期与 >7d 数据，未观察到物理删除。
 - Grafana 日志看板新增 `taskId` 变量；浏览器打开带 `var-taskId=ab55966b86d74b8aa7c7c80516df64db` 可看到该任务日志，截图 `frontend_probe/p6_loki_dashboard_taskid.png`。
+
+
+## Loki retention 物理删除测试（2026-11-29）
+
+- 配置最终：retention 168h、compactor enabled、compaction_interval 10m、delete delay 2h、ingester max_chunk_age 2h、reject_old_samples true。
+- 8 天旧日志注入成功；retention marker 扫描执行（`action="deleted"` table 20778=1），但按 table-age 语义不会立即删除落在当前 table 的回填旧样本；通过 delete request 由 compactor 物理删除，compactor 日志 `delete request for user added`，查询归零。
+- taskId 报错日志：注入 FAILED 结果 `p6errlog20261129`，Grafana taskId 变量命中 FAILED 行（截图 p6_loki_error_taskid.png）。
+- kind 端口：registry 5000→1273（/v2/ 200）；cloud-provider 2376/12375（上游当前无 listener）。
