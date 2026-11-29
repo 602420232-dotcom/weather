@@ -311,3 +311,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 20 并发 × 10 UAV/200 单：20/20 SUCCESS，wall 109.8s，mission_plan 20/20 一致；Kafka 两消费组 LAG=0。
 - 5/10/20 并发耗时 31.1/53.5/109.8s，近似线性；瓶颈为 engine 串行，不是 Kafka。
 - 证据：`p8_2_capacity_20261129.md`、`perf/p8_capacity_20x10x200.json`。
+
+
+## P8-3 运维自动化（2026-11-29）
+
+- Windows 计划任务 `UAV-Loki-Backup`（每日 03:00）已创建 Ready；隔离卷恢复演练解包 40 个文件。
+- kind 端口用 Startup `uav-kind-ports.cmd` 持久化（ONLOGON schtasks 无管理员权限被拒）。
+- 真实告警渠道仍待 webhook URL；其他通知链路已完成。
+- 证据：`p8_3_ops_automation_20261129.md`。
