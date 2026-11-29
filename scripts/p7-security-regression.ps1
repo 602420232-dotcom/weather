@@ -154,6 +154,7 @@ $cases += Test-Case "operator_weather_write" POST "$WeatherUrl/api/v1/weather/po
 $cases += Test-Case "operator_risk_write" POST "$RiskUrl/api/v1/risk/assess" $op $riskBody @(200)
 $cases += Test-Case "operator_algorithms" GET "$PlatformUrl/api/v1/algorithms" $op $null @(200)
 $cases += Test-Case "operator_utm_switch_denied" POST "$UtmUrl/api/v1/utm/environment/switch" $op @{ mode = "REAL" } @(403)
+$cases += Test-Case "operator_tracking_conflicts" POST "$UtmUrl/api/v1/tracking/conflicts/check" $op @{ uavId = "U1"; plannedPath = @(@{ lon = 104.0; lat = 30.6; alt = 100.0; eta = "2026-11-29T05:00:00" }); timeWindow = @{ start = "2026-11-29T05:00:00"; end = "2026-11-29T06:00:00" } } @(200)
 $tenantHeaders = @{ "X-Tenant-Id" = "1" }
 $cases += Test-Case "tenant_algorithms" GET "$PlatformUrl/api/v1/algorithms" $tn $null @(200) $tenantHeaders
 $cases += Test-Case "tenant_utm_env" GET "$UtmUrl/api/v1/utm/environment/config" $tn $null @(200) $tenantHeaders
@@ -162,6 +163,7 @@ $cases += Test-Case "observer_weather_read" GET "$WeatherUrl/api/v1/weather/regi
 $cases += Test-Case "observer_assim_tasks" GET "$AssimUrl/api/v1/assimilation/tasks" $ob $null @(200)
 $cases += Test-Case "observer_observation_tasks" GET "$ObsUrl/api/v1/observation/tasks" $ob $null @(200)
 $cases += Test-Case "observer_utm_airspaces" GET "$UtmUrl/api/v1/airspaces" $ob $null @(200)
+$cases += Test-Case "observer_flight_plans" GET "$UtmUrl/api/v1/flight-plans" $ob $null @(200)
 $cases += Test-Case "observer_utm_conflicts" GET "$UtmUrl/api/v1/utm/conflict-alerts" $ob $null @(200)
 $cases += Test-Case "observer_planning_tasks" GET "$PlanningUrl/api/v1/planning/tasks" $ob $null @(200)
 $cases += Test-Case "observer_platform_403" GET "$PlatformUrl/api/v1/algorithms" $ob $null @(403)
@@ -213,6 +215,7 @@ foreach ($f in $seedFiles) {
     }
 }
 
+$observerPost = [int]((Invoke-Db "SELECT COUNT(*) FROM sys_role_permission rp JOIN sys_permission p ON p.id=rp.permission_id WHERE rp.role_id=4 AND p.resource_key LIKE '%:POST%'").Trim())
 $failed = @($cases | Where-Object { -not $_.pass })
 $result = [ordered]@{
     timestamp = (Get-Date).ToString("yyyy-MM-ddTHH:mm:sszzz")
@@ -224,7 +227,8 @@ $result = [ordered]@{
     cases = $cases
     rotation = $rotation
     seed_idempotency = $seedResults
-    passed = ($failed.Count -eq 0 -and $rotation.pass -and (@($seedResults | Where-Object { -not $_.pass }).Count -eq 0))
+    observer_post_permissions = $observerPost
+    passed = ($failed.Count -eq 0 -and $rotation.pass -and (@($seedResults | Where-Object { -not $_.pass }).Count -eq 0) -and $observerPost -eq 0)
 }
 $evidenceDir = Join-Path $repoRoot "docs\evidence\ch7"
 New-Item -ItemType Directory -Force -Path $evidenceDir | Out-Null
@@ -243,6 +247,8 @@ if (-not $KeepTestUsers) {
 }
 
 if (-not $result.passed) { exit 1 }
+
+
 
 
 
