@@ -350,3 +350,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 生产建议承诺 20 并发（<2min），30 试运行；50 仅作边界，需 engine 扩展/限流。
 - 压测期间 C 盘满导致 Docker 停机：清理 39.86GB trivy 缓存 + 临时转储，恢复 44.57GB，重启 Docker 与 V2；需定期清理/磁盘告警真实通知。
 - 证据：`p9_2_capacity_ext_20261129.md`、`perf/p9_capacity_{30,50}x10x200.json`。
+
+
+## P9 中期 / P10 入口（2026-11-29）
+
+- P9-1 多租户全覆盖、P9-2 容量扩展（20/30/50 并发）完成；P9-3/4/5 外部/维护窗口阻塞。
+- 当前基线：V2 healthy；安全回归 28/28；50 并发 50/50（200.2s）；C 盘 44.57GB。
+- C 盘满导致 Docker 停机已处置：清理 39.86GB trivy 缓存+约 1.1GB 临时转储，重启 Docker/Kafka，V2 恢复。
+- **P10 规划**：`D:\weather\docse_P10任务规划_20261129.md`（发布回滚、磁盘自愈、告警运维、引擎扩容、安全运营）。
