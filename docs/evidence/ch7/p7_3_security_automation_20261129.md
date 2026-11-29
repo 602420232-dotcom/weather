@@ -6,9 +6,9 @@
 | `scripts/p7-security-regression.ps1` | 四角色允许/拒绝 + 全服务 403 + seed 幂等 + 临时用户轮换演练，一键执行 |
 | `docs/runbooks/credential-rotation.md` | admin/JWT 轮换步骤与回滚约束 |
 | `scripts/p7-credential-rotation.ps1` | `validate`（校验 JWT/admin）、`admin`（真实轮换，需 -Confirm）、`jwt-plan`（只打印计划） |
-| `docs/evidence/ch7/p7_3_security_regression_20261129.json` | 最近一次全通过回归证据（26/26） |
+| `docs/evidence/ch7/p7_3_security_regression_20261129.json` | 最近一次全通过回归证据（28/28） |
 
-## 回归结果（26/26 通过）
+## 回归结果（28/28 通过）
 - admin：algorithms 200、mission 200（107 权限）
 - OPERATOR：mission/weather/risk/algorithms 200；tracking conflicts 200；utm switch 403（77 权限）
 - TENANT_ADMIN：algorithms/utm env 200；users 403（92 权限，请求带 X-Tenant-Id）
@@ -33,7 +33,7 @@
 2. **TENANT_ADMIN 租户上下文**：`/tenants`、`/experiments` 仍返回业务 500（带 X-Tenant-Id 也一样），已从回归移除并记录为待修；console `request.ts` 已补 `X-Tenant-Id`。
 3. Seed 幂等会先清理/补齐一次，随后稳定；回归脚本按"第二次执行不变"判定，并断言 OBSERVER POST=0。
 
-## 已知问题（待 P7-4/后端修复）
-- TENANT_ADMIN `/api/v1/tenants`、`/api/v1/experiments` 500（租户上下文/查询问题，非鉴权）。
+## 已知问题（P7-4 已修复）
+- TENANT_ADMIN `/api/v1/tenants`、`/api/v1/experiments` 500：已修复（Tenant 列映射 + Experiment 日期惰性解析），回归 28/28。
 - 未真实执行 admin/JWT 轮换（需维护窗口）；脚本与回滚步骤已就绪。
 

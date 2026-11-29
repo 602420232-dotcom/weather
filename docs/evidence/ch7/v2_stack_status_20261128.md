@@ -282,3 +282,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - OBSERVER seed 修复：从“所有 GET + 历史 POST”收紧为业务 GET 白名单（39 权限，无 POST）。
 - 新增凭据轮换 runbook/脚本（validate/admin/jwt-plan）；admin/JWT 真实轮换未执行，需窗口。
 - 已知：TENANT_ADMIN `/tenants`、`/experiments` 仍 500（租户上下文待修）；前端已补 X-Tenant-Id。
+
+
+## P7-4/P7-5 完成（2026-11-29）
+
+- **P7-4**：deploy.sh 全量重跑成功（seed 无警告、console 自动重建、默认凭据门禁通过、汇总 URL 修正）；TENANT_ADMIN 租户/实验 500 修复（Tenant 列映射 + Experiment 日期惰性解析）；springdoc 明确降级（/v3/api-docs 需认证但 404，源码契约）；前端 11 页 Playwright 冒烟无错误。
+- **P7-5**：5 并发 wall 31.1s / 10 并发 wall 53.5s，15/15 SUCCESS 且 mission_plan 一致；Kafka 两消费组 LAG=0；Loki 1h 写入约 2.49MB/16,371 行；对比 3 并发 15–17s 呈近似线性。
+- 证据：`p7_4_deploy_frontend_20261129.md`、`p7_5_capacity_20261129.md`、`perf/p7_capacity_{5,10}x10x200.json`、`frontend_probe/p7_frontend_smoke.json`。

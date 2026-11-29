@@ -1,0 +1,98 @@
+{
+  "concurrency": 10,
+  "wall_s": 53.5,
+  "all_success": true,
+  "max_elapsed_s": 53.4,
+  "results": [
+    {
+      "idx": 0,
+      "id": 59,
+      "taskId": "73af3ec01ca04697baded8b4f253c41f",
+      "status": "SUCCESS",
+      "elapsed_s": 9.0,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 1,
+      "id": 60,
+      "taskId": "b2e9f1e009e9484a9a07f42ed7611260",
+      "status": "SUCCESS",
+      "elapsed_s": 33.4,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 9,
+      "id": 68,
+      "taskId": "eb7df614726442ff91c0a87a793a6e31",
+      "status": "SUCCESS",
+      "elapsed_s": 39.2,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 4,
+      "id": 62,
+      "taskId": "2a72c834569648e0854e97069ced8004",
+      "status": "SUCCESS",
+      "elapsed_s": 39.8,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 5,
+      "id": 64,
+      "taskId": "f35bf90b8c6c425d847d1e1f3f5ec02d",
+      "status": "SUCCESS",
+      "elapsed_s": 41.8,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 7,
+      "id": 66,
+      "taskId": "67b6c447969e457493a2a1dfaf94a0e1",
+      "status": "SUCCESS",
+      "elapsed_s": 43.3,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 3,
+      "id": 61,
+      "taskId": "0a0cf777cd104442813e43e79dfa64c9",
+      "status": "SUCCESS",
+      "elapsed_s": 49.4,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 6,
+      "id": 65,
+      "taskId": "2f7c82a28a8149a489b0166a69b6f263",
+      "status": "SUCCESS",
+      "elapsed_s": 49.4,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 8,
+      "id": 67,
+      "taskId": "adbf0d6db5cf4992aaeea49cffb1402a",
+      "status": "SUCCESS",
+      "elapsed_s": 49.9,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 2,
+      "id": 63,
+      "taskId": "094746342ef44069b5a811261594f1ab",
+      "status": "SUCCESS",
+      "elapsed_s": 53.4,
+      "routes": 10,
+      "vehicles_used": 10
+    }
+  ]
+}

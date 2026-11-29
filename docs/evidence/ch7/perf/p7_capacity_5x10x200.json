@@ -1,0 +1,53 @@
+{
+  "concurrency": 5,
+  "wall_s": 31.1,
+  "all_success": true,
+  "max_elapsed_s": 31.0,
+  "results": [
+    {
+      "idx": 0,
+      "id": 54,
+      "taskId": "7c3442323f5848c38c9898955bc585a2",
+      "status": "SUCCESS",
+      "elapsed_s": 10.3,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 4,
+      "id": 55,
+      "taskId": "635e10259999475796fb14f1d89e4b83",
+      "status": "SUCCESS",
+      "elapsed_s": 28.9,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 3,
+      "id": 58,
+      "taskId": "8746d9de9d21419592ac8a87c5e25c61",
+      "status": "SUCCESS",
+      "elapsed_s": 29.0,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 1,
+      "id": 57,
+      "taskId": "017aca59c4f841a7a875a3b11ada1908",
+      "status": "SUCCESS",
+      "elapsed_s": 31.0,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 2,
+      "id": 56,
+      "taskId": "a8f16c5e635e4572a2ee03adf3f12984",
+      "status": "SUCCESS",
+      "elapsed_s": 31.0,
+      "routes": 10,
+      "vehicles_used": 10
+    }
+  ]
+}

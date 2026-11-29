@@ -1,0 +1,90 @@
+[
+  {
+    "name": "dashboard",
+    "path": "/dashboard",
+    "url": "http://localhost:3002/dashboard",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | 仪表盘 | 切换模块 |  开发环境 | 演示模式 | 关 | admin | 0 | 总租户数 | 0 | 有效 API Key | 0 | 今日总调用量 ",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_dashboard.png"
+  },
+  {
+    "name": "weather",
+    "path": "/weather",
+    "url": "http://localhost:3002/weather",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | 气象数据 | 切换模块 |  开发环境 | 演示模式 | 关 | a",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_weather.png"
+  },
+  {
+    "name": "planning",
+    "path": "/planning",
+    "url": "http://localhost:3002/planning",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | 路径规划 | 切换模块 |  开发环境 | 演示模式 | 关 | a",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_planning.png"
+  },
+  {
+    "name": "assimilation",
+    "path": "/assimilation",
+    "url": "http://localhost:3002/assimilation",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | 数据同化 | 切换模块 |  开发环境 | 演示模式 | 关 | a",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_assimilation.png"
+  },
+  {
+    "name": "risk",
+    "path": "/risk",
+    "url": "http://localhost:3002/risk",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | 风险/适航 | 切换模块 |  开发环境 | 演示模式 | 关 | ",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_risk.png"
+  },
+  {
+    "name": "observation",
+    "path": "/observation",
+    "url": "http://localhost:3002/observation",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | 观测决策 | 切换模块 |  开发环境 | 演示模式 | 关 | a",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_observation.png"
+  },
+  {
+    "name": "utm",
+    "path": "/utm",
+    "url": "http://localhost:3002/utm",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | UTM 管理 | 切换模块 |  开发环境 | 演示模式 | 关 |",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_utm.png"
+  },
+  {
+    "name": "algorithms",
+    "path": "/algorithms",
+    "url": "http://localhost:3002/algorithms",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 首页 | / | 算法管理 | 切换模块 |  开发环境 | 演示模式 | 关 | admin | 算法管理 | 全部算法 | 63 | 同化 | 14 | 规划 | 15 |",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_algorithms.png"
+  },
+  {
+    "name": "users",
+    "path": "/system/users",
+    "url": "http://localhost:3002/system/users",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 租户管理 | API Key 管理 | 用户管理 | 角色管理 | 数据库管理 | 首页 | / | 用户管理 | 切换模块 |  开发环境 | 演示模式 | 关 | admi",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_users.png"
+  },
+  {
+    "name": "roles",
+    "path": "/system/roles",
+    "url": "http://localhost:3002/system/roles",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 租户管理 | API Key 管理 | 用户管理 | 角色管理 | 数据库管理 | 首页 | / | 角色管理 | 切换模块 |  开发环境 | 演示模式 | 关 | admi",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_roles.png"
+  },
+  {
+    "name": "tenants",
+    "path": "/system/tenants",
+    "url": "http://localhost:3002/system/tenants",
+    "errors": [],
+    "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | API 运营管理 | API 运营管理 | 科研平台 | 科研平台 | 系统管理 | 系统管理 | 租户管理 | API Key 管理 | 用户管理 | 角色管理 | 数据库管理 | 首页 | / | 租户管理 | 切换模块 |  开发环境 | 演示模式 | 关 | admi",
+    "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p7_page_tenants.png"
+  }
+]

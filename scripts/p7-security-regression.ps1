@@ -156,6 +156,8 @@ $cases += Test-Case "operator_algorithms" GET "$PlatformUrl/api/v1/algorithms" $
 $cases += Test-Case "operator_utm_switch_denied" POST "$UtmUrl/api/v1/utm/environment/switch" $op @{ mode = "REAL" } @(403)
 $cases += Test-Case "operator_tracking_conflicts" POST "$UtmUrl/api/v1/tracking/conflicts/check" $op @{ uavId = "U1"; plannedPath = @(@{ lon = 104.0; lat = 30.6; alt = 100.0; eta = "2026-11-29T05:00:00" }); timeWindow = @{ start = "2026-11-29T05:00:00"; end = "2026-11-29T06:00:00" } } @(200)
 $tenantHeaders = @{ "X-Tenant-Id" = "1" }
+$cases += Test-Case "tenant_tenants" GET "$PlatformUrl/api/v1/tenants" $tn $null @(200) $tenantHeaders
+$cases += Test-Case "tenant_experiments" GET "$PlatformUrl/api/v1/experiments" $tn $null @(200) $tenantHeaders
 $cases += Test-Case "tenant_algorithms" GET "$PlatformUrl/api/v1/algorithms" $tn $null @(200) $tenantHeaders
 $cases += Test-Case "tenant_utm_env" GET "$UtmUrl/api/v1/utm/environment/config" $tn $null @(200) $tenantHeaders
 $cases += Test-Case "tenant_users_denied" GET "$PlatformUrl/api/v1/users" $tn $null @(403) $tenantHeaders
@@ -247,6 +249,7 @@ if (-not $KeepTestUsers) {
 }
 
 if (-not $result.passed) { exit 1 }
+
 
 
 
