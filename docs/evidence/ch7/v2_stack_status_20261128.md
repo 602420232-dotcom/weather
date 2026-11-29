@@ -289,3 +289,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - **P7-4**：deploy.sh 全量重跑成功（seed 无警告、console 自动重建、默认凭据门禁通过、汇总 URL 修正）；TENANT_ADMIN 租户/实验 500 修复（Tenant 列映射 + Experiment 日期惰性解析）；springdoc 明确降级（/v3/api-docs 需认证但 404，源码契约）；前端 11 页 Playwright 冒烟无错误。
 - **P7-5**：5 并发 wall 31.1s / 10 并发 wall 53.5s，15/15 SUCCESS 且 mission_plan 一致；Kafka 两消费组 LAG=0；Loki 1h 写入约 2.49MB/16,371 行；对比 3 并发 15–17s 呈近似线性。
 - 证据：`p7_4_deploy_frontend_20261129.md`、`p7_5_capacity_20261129.md`、`perf/p7_capacity_{5,10}x10x200.json`、`frontend_probe/p7_frontend_smoke.json`。
+
+
+## P7 收尾 / P8 入口（2026-11-29）
+
+- P7-1/3/4/5 完成；P7-2 待真实 webhook；P7-6 外部项挂起。
+- P7-4 修复租户/实验 500、springdoc 降级 404、deploy seed 无警告；前端 11 页冒烟无错误。
+- P7-5：5 并发 31.1s / 10 并发 53.5s，15/15 SUCCESS；Kafka lag=0。
+- **P8 规划**：`D:\weather\docsc_P8任务规划_20261129.md`（多租户 E2E、容量边界、运维自动化、交付准备）。
