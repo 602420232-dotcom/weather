@@ -358,3 +358,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 当前基线：V2 healthy；安全回归 28/28；50 并发 50/50（200.2s）；C 盘 44.57GB。
 - C 盘满导致 Docker 停机已处置：清理 39.86GB trivy 缓存+约 1.1GB 临时转储，重启 Docker/Kafka，V2 恢复。
 - **P10 规划**：`D:\weather\docse_P10任务规划_20261129.md`（发布回滚、磁盘自愈、告警运维、引擎扩容、安全运营）。
+
+
+## P10-1 磁盘/自愈（2026-11-29）
+
+- `disk-cleanup.ps1` 仅清理 trivy/dmp/临时 jar，每日 04:00 计划任务 Ready；C 盘 44.24GB。
+- 新增 HostCDiskUsageHigh/Critical 告警（node-exporter /mnt/host/c），promtool 23 条通过并已 reload。
+- `docker-health.ps1` + Startup `uav-docker-health.cmd`：检查/重启 Docker、拉起 V2、Kafka 重试；实测 22 容器全部 healthy。
+- 证据：`p10_1_disk_selfheal_20261129.md`。
