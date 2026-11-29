@@ -1,0 +1,262 @@
+{
+  "timestamp": "2026-11-29T13:47:07+08:00",
+  "admin": {
+    "roles": [
+      "SUPER_ADMIN",
+      "ADMIN",
+      "OPERATOR",
+      "USER"
+    ],
+    "permissions": 107
+  },
+  "roles": [
+    {
+      "role": "OBSERVER",
+      "user": "p7t_observer_4165",
+      "permissions": 39
+    },
+    {
+      "role": "OPERATOR",
+      "user": "p7t_operator_7511",
+      "permissions": 76
+    },
+    {
+      "role": "TENANT_ADMIN",
+      "user": "p7t_tenant_admin_5454",
+      "permissions": 92
+    }
+  ],
+  "cases": [
+    {
+      "name": "admin_algorithms",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[{\"createdAt\":\"2026-06-27T12:20:35\",\"description\":\"目标跟踪算法\",\"endpoint\":\"http://algorithm-"
+    },
+    {
+      "name": "admin_mission",
+      "method": "POST",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026-11-29T05:46:53.600824378\",\"errorMsg\":null,\"id\":42,\"paramsJs"
+    },
+    {
+      "name": "operator_mission",
+      "method": "POST",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026-11-29T05:46:53.623918175\",\"errorMsg\":null,\"id\":43,\"paramsJs"
+    },
+    {
+      "name": "operator_weather_write",
+      "method": "POST",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"altitude\":null,\"cloudCover\":97.35622820736751,\"createdAt\":\"2026-11-29T05:39:51.125403504\",\"forecastTime\":\"2026-11-29T05"
+    },
+    {
+      "name": "operator_risk_write",
+      "method": "POST",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"createdAt\":\"2026-11-29T05:46:53.663353557\",\"factorsJson\":\"{\\\"terrainScore\\\":18,\\\"weatherScore\\\":53,\\\"missionType\\\":null"
+    },
+    {
+      "name": "operator_algorithms",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[{\"createdAt\":\"2026-06-27T12:20:35\",\"description\":\"目标跟踪算法\",\"endpoint\":\"http://algorithm-"
+    },
+    {
+      "name": "operator_utm_switch_denied",
+      "method": "POST",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931213700}"
+    },
+    {
+      "name": "tenant_algorithms",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[{\"createdAt\":\"2026-06-27T12:20:35\",\"description\":\"目标跟踪算法\",\"endpoint\":\"http://algorithm-"
+    },
+    {
+      "name": "tenant_utm_env",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"currentMode\":\"HYBRID\",\"externalUtmApiKey\":\"***\",\"externalUtmBaseUrl\":\"http://external-utm-api:8080\",\"externalUtmEnabled"
+    },
+    {
+      "name": "tenant_users_denied",
+      "method": "GET",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931213756}"
+    },
+    {
+      "name": "observer_weather_read",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":[{\"altitude\":null,\"cloudCover\":18.255718071836636,\"createdAt\":\"2026-11-29T05:39:52.492858588\",\"forecastTime\":\"2026-11-29T"
+    },
+    {
+      "name": "observer_assim_tasks",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[],\"size\":10,\"total\":0},\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":"
+    },
+    {
+      "name": "observer_observation_tasks",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931218079}"
+    },
+    {
+      "name": "observer_utm_airspaces",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931218095}"
+    },
+    {
+      "name": "observer_utm_conflicts",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931218108}"
+    },
+    {
+      "name": "observer_planning_tasks",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":[{\"algorithmType\":\"VRPTW\",\"completedAt\":\"2026-11-29T05:46:54\",\"createdAt\":\"2026-11-29T05:46:54\",\"errorMsg\":null,\"id\":43,\""
+    },
+    {
+      "name": "observer_platform_403",
+      "method": "GET",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931218160}"
+    },
+    {
+      "name": "observer_weather_403",
+      "method": "POST",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931218172}"
+    },
+    {
+      "name": "observer_risk_403",
+      "method": "POST",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931218187}"
+    },
+    {
+      "name": "observer_assim_403",
+      "method": "POST",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931218236}"
+    },
+    {
+      "name": "observer_observation_403",
+      "method": "POST",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931218255}"
+    },
+    {
+      "name": "observer_utm_403",
+      "method": "POST",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931218268}"
+    },
+    {
+      "name": "observer_planning_403",
+      "method": "POST",
+      "status": 403,
+      "expected": "403",
+      "pass": true,
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931218278}"
+    },
+    {
+      "name": "no_token_planning",
+      "method": "GET",
+      "status": 403,
+      "expected": "401/403",
+      "pass": true,
+      "body": ""
+    }
+  ],
+  "rotation": {
+    "reset_http": 200,
+    "old_password_rejected": true,
+    "new_password_works": true,
+    "pass": true
+  },
+  "seed_idempotency": [
+    {
+      "seed": "seed-observer-perms.sql",
+      "permissions_before": 107,
+      "permissions_after_run1": 107,
+      "permissions_after_run2": 107,
+      "grants_before": 337,
+      "grants_after_run1": 331,
+      "grants_after_run2": 331,
+      "pass": true
+    },
+    {
+      "seed": "seed-rbac-phase3-perms.sql",
+      "permissions_before": 107,
+      "permissions_after_run1": 107,
+      "permissions_after_run2": 107,
+      "grants_before": 331,
+      "grants_after_run1": 331,
+      "grants_after_run2": 331,
+      "pass": true
+    },
+    {
+      "seed": "seed-rbac-endpoint-grants.sql",
+      "permissions_before": 107,
+      "permissions_after_run1": 107,
+      "permissions_after_run2": 107,
+      "grants_before": 331,
+      "grants_after_run1": 337,
+      "grants_after_run2": 337,
+      "pass": true
+    }
+  ],
+  "passed": true
+}

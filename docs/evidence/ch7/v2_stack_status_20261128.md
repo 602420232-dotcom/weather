@@ -274,3 +274,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - Prometheus 新增 loki/promtail/node targets（均 up），5 条自监控规则；node-exporter 127.0.0.1:19100。
 - Promtail 解析 level：Loki labels 含 level，planning-api INFO 命中，未丢行。
 - 备份脚本 `scripts/loki-backup.ps1` 演练成功（archive 151,757 B，健康恢复）；runbook `docs/runbooks/loki-backup-restore.md`。
+
+
+## P7-3 安全回归（2026-11-29）
+
+- `scripts/p7-security-regression.ps1`：四角色 24/24 通过；7 服务 AccessDenied 均 HTTP 403；seed 幂等；临时用户轮换演练通过。
+- OBSERVER seed 修复：从“所有 GET + 历史 POST”收紧为业务 GET 白名单（39 权限，无 POST）。
+- 新增凭据轮换 runbook/脚本（validate/admin/jwt-plan）；admin/JWT 真实轮换未执行，需窗口。
+- 已知：TENANT_ADMIN `/tenants`、`/experiments` 仍 500（租户上下文待修）；前端已补 X-Tenant-Id。
