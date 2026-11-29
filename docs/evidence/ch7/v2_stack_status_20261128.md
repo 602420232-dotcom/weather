@@ -46,7 +46,7 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 ## 栈切换（2026-11-28 晚，用户拍板）
 
 - **V2 为主**：根栈（`docker compose -p trae`，14 服务）已 `down`（容器删除、卷保留）；V2 15 容器全部 healthy。
-- 前端唯一入口：**http://localhost:3002**（`UAV Platform Console`，默认 `admin/admin123`）。
+- 前端唯一入口：**http://localhost:3002**（`UAV Platform Console`，管理员密码已轮换（`admin123` 已失效，见 `.secrets`））。
 - 根栈重启命令：`cd D:/Developer/workplace/py/iteam/trae && docker compose -p trae up -d`。
 - 已验证：V2 登录 200 → `/dashboard` 渲染（总租户/API Key/实验/服务健康 6/6）。
 - 已知项：`127.0.0.1:3002` 因 V2 网关镜像内 CORS 白名单未含该 origin 返回 403（compose 已补环境变量，重建镜像后生效）；重建 uav-gateway 后需重启 uav-console（nginx 缓存上游 IP）；`vite.svg` 404 为静态资源缺失。
@@ -250,3 +250,13 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 8 天旧日志注入成功；retention marker 扫描执行（`action="deleted"` table 20778=1），但按 table-age 语义不会立即删除落在当前 table 的回填旧样本；通过 delete request 由 compactor 物理删除，compactor 日志 `delete request for user added`，查询归零。
 - taskId 报错日志：注入 FAILED 结果 `p6errlog20261129`，Grafana taskId 变量命中 FAILED 行（截图 p6_loki_error_taskid.png）。
 - kind 端口：registry 5000→1273（/v2/ 200）；cloud-provider 2376/12375（上游当前无 listener）。
+
+
+## P6 收尾 / P7 入口（2026-11-29 晚）
+
+- **P6-1～P6-6 完成**：部署镜像一致、legacy 归档、并发回归、可观测性（Loki/Promtail + 告警自监控）、权限-only RBAC、API 文档索引。
+- **P6-7 外部项挂起**：UTM/雷达北斗/适航/正式服务器/PX4 均无输入，不可触发；核对见 `P6-7_UNWARP_STATUS_20261129.md`。
+- 新增运行组件：Loki 2.9.8（uav-loki:3100）、Promtail 2.9.8（uav-promtail）；Grafana 6 dashboards（含日志检索 taskId 变量）。
+- 关键限制：Loki retention 按 table 年龄；回填旧时间戳不会立即删；真实告警渠道 URL 未接；OpenAPI 仍 500；kind cloud-provider 无后端 listener（端口代理见 `scripts/kind-open-ports.ps1`）。
+- 管理员密码已轮换（`admin123` 失效）；JWT secret 在 `.secrets`。
+- **P7 规划**：`D:\weather\docsb_P7任务规划_20261129.md`（Loki 运维收口、告警渠道、安全自动化、部署/E2E、容量回归）。
