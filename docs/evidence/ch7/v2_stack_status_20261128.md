@@ -342,3 +342,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - A/B 交叉验证：planning 89/90、observation 1/2、assimilation 1/2 互不可见；跨租户详情均 404/任务不存在；api-key 跨租户 403/404。
 - 测试数据已清理；天气公共接口/UTM 全局资源不在租户域。
 - 证据：`p9_1_tenant_coverage_20261129.md`。
+
+
+## P9-2 容量扩展（2026-11-29）
+
+- 20/30/50 并发 × 10 UAV/200 单：109.8/118.5/200.2s，全部成功；mission_plan 与任务数一致；Kafka LAG=0。
+- 生产建议承诺 20 并发（<2min），30 试运行；50 仅作边界，需 engine 扩展/限流。
+- 压测期间 C 盘满导致 Docker 停机：清理 39.86GB trivy 缓存 + 临时转储，恢复 44.57GB，重启 Docker 与 V2；需定期清理/磁盘告警真实通知。
+- 证据：`p9_2_capacity_ext_20261129.md`、`perf/p9_capacity_{30,50}x10x200.json`。
