@@ -319,3 +319,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - kind 端口用 Startup `uav-kind-ports.cmd` 持久化（ONLOGON schtasks 无管理员权限被拒）。
 - 真实告警渠道仍待 webhook URL；其他通知链路已完成。
 - 证据：`p8_3_ops_automation_20261129.md`。
+
+
+## P8-4 发布准备（2026-11-29）
+
+- 版本 `2.1.0-p8`，本地 tag `v2.1.0-p8`；CHANGELOG/VERSION/RELEASE_CHECKLIST 已更新。
+- 本地镜像 10 个已就绪；远端推送需镜像仓库凭据（未提供）。
+- 发布清单包含 env/secret、部署/验证/回滚步骤与外部阻塞项；生产迁移待服务器窗口。
+- 剩余外部：镜像仓库凭据、告警 webhook、正式服务器。
