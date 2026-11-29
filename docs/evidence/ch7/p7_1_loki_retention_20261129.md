@@ -1,29 +1,42 @@
-# P7-1 Loki retention 物理删除验证（2026-11-29）
+# P7-1 Loki 运维收口（2026-11-29）
 
-## 目标
-验证 **真实 retention**（非 delete request）会物理删除过期 chunk，并确认 compactor 执行记录。
+## 1. Retention 物理删除验证 ✅
+- 隔离 Loki（retention=1m，compactor 1m/10s）验证通过：
+  - `retention_marker_count_total{table="index_20786"}=1`
+  - `retention_marker_table_processed_total{action="deleted",table="index_20786"}=1`
+  - chunk 文件 0；查询返回空
+- 测试实例已删除；V2 生产参数保持 168h / 10m / 2h。
 
-## 测试环境（隔离，不碰 V2 数据）
-- 临时容器：`loki-retention-test`（grafana/loki:2.9.8，127.0.0.1:3101）
-- 配置：`uav-platform-v2/monitoring/loki-retention-test.yaml`
-  - `schema_config.index.period: 24h`（TSDB 强制要求）
-  - `limits_config.retention_period: 1m`
-  - `compactor.compaction_interval: 1m`、`retention_delete_delay: 10s`、`retention_delete_worker_count: 10`
-- 数据：推送一条当前时间日志 `service="retention-real-test"`，`POST /flush` 强制落盘，等待 table 上传。
+## 2. Loki/Promtail/磁盘自监控 ✅
+Prometheus 新增 targets：
+| job | target | 状态 |
+|---|---|---|
+| loki | http://loki:3100/metrics | up |
+| promtail | http://promtail:9080/metrics | up |
+| node | http://node-exporter:9100/metrics | up |
 
-## 结果
-| 检查项 | 结果 |
-|---|---|
-| retention marker | `loki_boltdb_shipper_retention_marker_count_total{table="index_20786"} = 1` |
-| 处理动作 | `loki_boltdb_shipper_retention_marker_table_processed_total{action="deleted",table="index_20786"} = 1` |
-| 物理 chunk 文件 | `find /loki/storage -path "*fake*" -type f` = **0** |
-| 查询 | `GET /loki/api/v1/query_range?query={service="retention-real-test"}` → HTTP 200，`result: []` |
-| compactor 日志 | `applying retention with compaction` → `mark file created` → marker processed |
+新增规则（`observability_self_monitoring`，均 inactive 待触发）：
+- `LokiDown`（critical，2m）
+- `PromtailDown`（warning，5m）
+- `PromtailDroppingEntries`（`increase(promtail_dropped_entries_total[5m])>0`）
+- `LokiPushErrors`（Push 非 2xx）
+- `ObservabilityDiskUsageHigh`（node 根分区 >85%，Loki 卷位于 Docker 数据根目录）
+
+新增 `uav-node-exporter`（127.0.0.1:19100，挂载 `/:/host:ro`）。
+
+## 3. Promtail level 解析 ✅
+- `promtail-config.yaml` 增加 `match` 选择含级别行 + `regex` 提取 `level`；
+- 不含级别行不走该分支，**不会丢行**；
+- 验证：Loki labels 含 `level`；`{service="planning-api",level="INFO"}` 命中 1 条；Promtail 无解析错误。
+
+## 4. 备份/恢复 runbook ✅
+- Runbook：`trae/docs/runbooks/loki-backup-restore.md`
+- 脚本：`trae/scripts/loki-backup.ps1`
+- 首次备份演练：
+  - 归档 `G:\FILES\weather\backups\loki\loki-20261129-133735.tgz`（151,757 B）
+  - 含 `tsdb-shipper-cache` / 索引卷内容；配置 `loki-config.yaml`、`promtail-config.yaml` 已复制
+  - 备份后 Loki `/ready=ready`，Promtail/Loki/node targets 均为 up
+- 恢复为破坏性操作，runbook 要求先备份当前卷、二次确认、恢复后验证。
 
 ## 结论
-- retention=1m + compactor 正常时，过期 chunk **被物理删除**，查询返回空；marker 指标可证明删除任务执行。
-- 测试实例已删除（容器/卷），V2 Loki 未受影响。
-
-## 注意事项
-- 曾在 V2 Loki 用 8 天回填日志验证：retention 7d 对**当前 table** 中回填数据不会立即删除（table-age 语义），并出现过 chunk 已删但索引仍引用导致 500 的窗口；生产应避免回填超过 retention 的旧数据，或使用 delete request 清理。
-- retention 参数：生产为 168h / compaction 10m / delete delay 2h；测试实例为 1m/1m/10s，仅用于验证。
+P7-1 四项验收全部完成：retention 物理删除、组件/磁盘自监控、level 解析、备份恢复 runbook + 演练。

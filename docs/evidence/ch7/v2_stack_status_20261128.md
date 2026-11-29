@@ -267,3 +267,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 隔离 Loki（retention 1m，compactor 1m/10s）验证：`retention_marker_count_total{index_20786}=1`、`processed_total{action="deleted"}=1`、chunk 文件 0、查询空；测试实例已删除，V2 未受影响。
 - 证据：`p7_1_loki_retention_20261129.md`、`loki_retention_test_result.json`、`loki_retention_test.log`。
 - 注意：V2 的 7d retention 对当前 table 回填旧数据不会立即删除；避免回填超 retention 的旧数据。
+
+
+## P7-1 自监控/level/备份（2026-11-29）
+
+- Prometheus 新增 loki/promtail/node targets（均 up），5 条自监控规则；node-exporter 127.0.0.1:19100。
+- Promtail 解析 level：Loki labels 含 level，planning-api INFO 命中，未丢行。
+- 备份脚本 `scripts/loki-backup.ps1` 演练成功（archive 151,757 B，健康恢复）；runbook `docs/runbooks/loki-backup-restore.md`。
