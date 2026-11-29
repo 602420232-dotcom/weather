@@ -366,3 +366,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 新增 HostCDiskUsageHigh/Critical 告警（node-exporter /mnt/host/c），promtool 23 条通过并已 reload。
 - `docker-health.ps1` + Startup `uav-docker-health.cmd`：检查/重启 Docker、拉起 V2、Kafka 重试；实测 22 容器全部 healthy。
 - 证据：`p10_1_disk_selfheal_20261129.md`。
+
+
+## P10-4 引擎扩展（2026-11-29）
+
+- engine 并发 10→20，新增 `algorithm-engine-2` 共用 Kafka 消费组，6 分区 3/3 分担。
+- 50 并发两次：108.5s / 102.7s，50/50 成功，mission_plan 50/50，Kafka LAG=0；较单副本 200s 约 1.9x。
+- 证据：`p10_4_engine_scaling_20261129.md`、`perf/p10_capacity_50_2replica*.json`。
