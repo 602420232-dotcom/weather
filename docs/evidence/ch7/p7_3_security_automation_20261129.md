@@ -10,7 +10,7 @@
 
 ## 回归结果（26/26 通过）
 - admin：algorithms 200、mission 200（107 权限）
-- OPERATOR：mission/weather/risk/algorithms 200；tracking conflicts 200；utm switch 403（76 权限）
+- OPERATOR：mission/weather/risk/algorithms 200；tracking conflicts 200；utm switch 403（77 权限）
 - TENANT_ADMIN：algorithms/utm env 200；users 403（92 权限，请求带 X-Tenant-Id）
 - OBSERVER：business GET（含 flight-plans）200；platform algorithms 403；各服务写 403（37 权限，**POST=0**）
 - 无 token：planning tasks 403
@@ -24,9 +24,9 @@
 ## Seed 幂等（最新）
 | seed | permissions before/run1/run2 | grants before/run1/run2 | 结果 |
 |---|---|---|---|
-| seed-observer-perms.sql | 107/107/107 | 331/331/331 | ✅ |
-| seed-rbac-phase3-perms.sql | 107/107/107 | 331/331/331 | ✅ |
-| seed-rbac-endpoint-grants.sql | 107/107/107 | 331/337/337 | ✅ |
+| seed-observer-perms.sql | 107/107/107 | 336/332/332 | ✅ |
+| seed-rbac-phase3-perms.sql | 107/107/107 | 332/332/332 | ✅ |
+| seed-rbac-endpoint-grants.sql | 107/107/107 | 332/336/336 | ✅ |
 
 ## 发现并修复
 1. **OBSERVER 越权（高危）**：旧 seed 把业务前缀下所有权限（含 POST）授给 OBSERVER；且 FlightPlan/Tracking 控制器权限键复制粘贴错位（GET 使用 POST key、`complete/start/reject` 错位）。已修为只授 `%:GET%` + 业务白名单，并修正 6 处权限键；OBSERVER 37 权限、POST=0，回归脚本新增断言。
@@ -36,3 +36,4 @@
 ## 已知问题（待 P7-4/后端修复）
 - TENANT_ADMIN `/api/v1/tenants`、`/api/v1/experiments` 500（租户上下文/查询问题，非鉴权）。
 - 未真实执行 admin/JWT 轮换（需维护窗口）；脚本与回滚步骤已就绪。
+
