@@ -304,3 +304,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 修复 Experiment 租户写入/列表过滤/详情校验；Tenant 列表/详情按 X-Tenant-Id 过滤。
 - A/B 租户 API 隔离通过（实验、租户列表互不串；跨租户详情 404）；租户 UI 4 页无错误，请求携带 X-Tenant-Id。
 - 证据：`p8_1_tenant_e2e_20261129.md`、`p8_1_tenant_isolation_20261129.json`、`frontend_probe/p8_tenant_ui_smoke.json`。
+
+
+## P8-2 容量边界（2026-11-29）
+
+- 20 并发 × 10 UAV/200 单：20/20 SUCCESS，wall 109.8s，mission_plan 20/20 一致；Kafka 两消费组 LAG=0。
+- 5/10/20 并发耗时 31.1/53.5/109.8s，近似线性；瓶颈为 engine 串行，不是 Kafka。
+- 证据：`p8_2_capacity_20261129.md`、`perf/p8_capacity_20x10x200.json`。

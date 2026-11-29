@@ -1,0 +1,189 @@
+{
+  "concurrency": 20,
+  "wall_s": 109.8,
+  "all_success": true,
+  "max_elapsed_s": 109.5,
+  "success_count": 20,
+  "results": [
+    {
+      "idx": 0,
+      "id": 69,
+      "taskId": "55cb0af727364d41936bc51e0d286561",
+      "status": "SUCCESS",
+      "elapsed_s": 10.3,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 5,
+      "id": 74,
+      "taskId": "e43553b5194d4a7db90931a65a712ff0",
+      "status": "SUCCESS",
+      "elapsed_s": 26.4,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 9,
+      "id": 78,
+      "taskId": "3c4952f5004e4b2a9b2d6fe5634b47b1",
+      "status": "SUCCESS",
+      "elapsed_s": 28.6,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 10,
+      "id": 77,
+      "taskId": "ec125aba08a24d7b80f2a75883334a53",
+      "status": "SUCCESS",
+      "elapsed_s": 44.7,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 3,
+      "id": 71,
+      "taskId": "a15231ffbfaa48c2a3df6004f827ab5a",
+      "status": "SUCCESS",
+      "elapsed_s": 50.7,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 1,
+      "id": 72,
+      "taskId": "341539fd357144248e2c89bc19ada939",
+      "status": "SUCCESS",
+      "elapsed_s": 52.8,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 2,
+      "id": 70,
+      "taskId": "116029ba8d6c4ff5b7ec0e92cf41351a",
+      "status": "SUCCESS",
+      "elapsed_s": 54.8,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 4,
+      "id": 73,
+      "taskId": "2b51f122b7474d6b858267fc7cccff85",
+      "status": "SUCCESS",
+      "elapsed_s": 56.7,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 6,
+      "id": 75,
+      "taskId": "1d32052a2b0e498497c545b103f6ed20",
+      "status": "SUCCESS",
+      "elapsed_s": 56.7,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 7,
+      "id": 76,
+      "taskId": "8870f4958ffb4982b1560f7ebcf4a84b",
+      "status": "SUCCESS",
+      "elapsed_s": 56.9,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 8,
+      "id": 79,
+      "taskId": "0aa49e0d68ed4d3cb4d6336e83c9bce9",
+      "status": "SUCCESS",
+      "elapsed_s": 65.1,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 11,
+      "id": 80,
+      "taskId": "e125c9d456a24965b598ad2294e515a0",
+      "status": "SUCCESS",
+      "elapsed_s": 81.1,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 12,
+      "id": 81,
+      "taskId": "d9206a8baafc4d53b8a70c38f913cd1c",
+      "status": "SUCCESS",
+      "elapsed_s": 83.0,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 15,
+      "id": 85,
+      "taskId": "6581f599168841cdad59e192338e91df",
+      "status": "SUCCESS",
+      "elapsed_s": 101.3,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 14,
+      "id": 83,
+      "taskId": "af6be27c5d8345b4afd35b746b5acbe1",
+      "status": "SUCCESS",
+      "elapsed_s": 103.4,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 16,
+      "id": 82,
+      "taskId": "434a6eb08bed4b19ad2b5ab2b415f47e",
+      "status": "SUCCESS",
+      "elapsed_s": 107.3,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 17,
+      "id": 84,
+      "taskId": "e7ddb9fe34594df7b3daea7a70d53ef9",
+      "status": "SUCCESS",
+      "elapsed_s": 109.3,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 19,
+      "id": 87,
+      "taskId": "cc969feb6bd94ac383fb3702ca3c35e4",
+      "status": "SUCCESS",
+      "elapsed_s": 109.3,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 18,
+      "id": 88,
+      "taskId": "01d47071efd641058ec424546f321020",
+      "status": "SUCCESS",
+      "elapsed_s": 109.4,
+      "routes": 10,
+      "vehicles_used": 10
+    },
+    {
+      "idx": 13,
+      "id": 86,
+      "taskId": "839af0a979144611984ef6e4d0bdf066",
+      "status": "SUCCESS",
+      "elapsed_s": 109.5,
+      "routes": 10,
+      "vehicles_used": 10
+    }
+  ]
+}
