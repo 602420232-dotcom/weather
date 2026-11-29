@@ -1,0 +1,9 @@
+{
+  "drill": "rerun",
+  "baseline": "15",
+  "failures_after_stop": "22",
+  "self_monitor_state": "firing",
+  "recovery_delivered": true,
+  "timestamp": "2026-11-29T11:05:07+08:00",
+  "increase5m_value": "7.37"
+}

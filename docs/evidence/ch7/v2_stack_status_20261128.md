@@ -228,3 +228,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 
 - Prometheus 新增 alertmanager 抓取（alertmanager:9093，up）；规则 `AlertmanagerNotificationFailing`（increase 失败 >0，5m 窗口）。
 - 演练：停接收器后失败计数 7→15，规则 firing（value≈9.63）；恢复接收器可正常送达；证据 `p6_alertmanager_selfmonitor_20261129.md`。
+
+
+## Loki 日志聚合（提前完成，2026-11-29）
+
+- Loki 2.9.8 + Promtail 2.9.8 接入 V2（10 个容器）；Grafana Loki 数据源健康 OK，新增「UAV Platform - 日志检索」dashboard（3 panels）。
+- 同一 taskId `ab55966b86d74b8aa7c7c80516df64db` 在 planning-api 与 algorithm-engine 各命中 1 条；按日志行文本检索，不记录原始请求体。
+- 限制：Promtail 未做 JSON 解析（避免纯文本丢行）；未设 retention。证据 `p6_loki_20261129.md`。
+- Alertmanager 失败演练复跑：失败计数 15→22，自监控规则 firing（value≈7.37），接收器恢复后通知送达（P6Recovery2 收到）。
