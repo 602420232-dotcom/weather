@@ -1,0 +1,8 @@
+{
+  "test": "isolated Loki retention 1m",
+  "marker_metric": "# HELP loki_boltdb_shipper_retention_marker_count_total Total count of markers created per table. | # TYPE loki_boltdb_shipper_retention_marker_count_total counter | loki_boltdb_shipper_retention_marker_count_total{object_store=\"filesystem\",table=\"index_20786\"} 1 | # HELP loki_boltdb_shipper_retention_marker_table_processed_total Total amount of table processed for each user per action. Empty string for user_id is for common index | # TYPE loki_boltdb_shipper_retention_marker_table_processed_total counter | loki_boltdb_shipper_retention_marker_table_processed_total{action=\"deleted\",object_store=\"filesystem\",table=\"index_20786\",user_id=\"fake\"} 1",
+  "chunk_files": "0",
+  "query_http": 200,
+  "query_error": "{\"status\":\"success\",\"data\":{\"resultType\":\"streams\",\"result\":[],\"stats\":{\"summary\":{\"bytesProcessedPerSecond\":0,\"linesProcessedPerSecond\":0,\"totalBytesProcessed\":0,\"totalLinesProcessed\":0,\"execTime\":0.00601,\"queueTime\":0.000135,\"subqueries\":0,\"totalEntriesReturned\":0,\"splits\":3,\"shards\":0,\"totalPostF",
+  "timestamp": "2026-11-29T13:33:47+08:00"
+}

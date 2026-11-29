@@ -260,3 +260,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 关键限制：Loki retention 按 table 年龄；回填旧时间戳不会立即删；真实告警渠道 URL 未接；OpenAPI 仍 500；kind cloud-provider 无后端 listener（端口代理见 `scripts/kind-open-ports.ps1`）。
 - 管理员密码已轮换（`admin123` 失效）；JWT secret 在 `.secrets`。
 - **P7 规划**：`D:\weather\docsb_P7任务规划_20261129.md`（Loki 运维收口、告警渠道、安全自动化、部署/E2E、容量回归）。
+
+
+## P7-1 retention 物理删除验证（2026-11-29）
+
+- 隔离 Loki（retention 1m，compactor 1m/10s）验证：`retention_marker_count_total{index_20786}=1`、`processed_total{action="deleted"}=1`、chunk 文件 0、查询空；测试实例已删除，V2 未受影响。
+- 证据：`p7_1_loki_retention_20261129.md`、`loki_retention_test_result.json`、`loki_retention_test.log`。
+- 注意：V2 的 7d retention 对当前 table 回填旧数据不会立即删除；避免回填超 retention 的旧数据。
