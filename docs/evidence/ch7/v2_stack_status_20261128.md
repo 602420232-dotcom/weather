@@ -334,3 +334,11 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - P8-1/2/3 完成；P8-4 版本 2.1.0-p8 与发布清单完成，镜像推送/生产迁移外部阻塞。
 - 当前基线：安全回归 28/28；11 页前端冒烟；5/10/20 并发（20 并发 20/20，109.8s）；Loki 备份每日 03:00 计划任务；kind 端口 Startup 持久化。
 - **P9 规划**：`D:\weather\docsd_P9任务规划_20261129.md`（多租户全覆盖、容量扩展、正式发布回滚、告警运维演练、安全运营）。
+
+
+## P9-1 多租户全覆盖（2026-11-29）
+
+- 修复 planning/observation/assimilation/risk/api-keys 的租户写入、列表过滤、详情/状态/取消校验。
+- A/B 交叉验证：planning 89/90、observation 1/2、assimilation 1/2 互不可见；跨租户详情均 404/任务不存在；api-key 跨租户 403/404。
+- 测试数据已清理；天气公共接口/UTM 全局资源不在租户域。
+- 证据：`p9_1_tenant_coverage_20261129.md`。

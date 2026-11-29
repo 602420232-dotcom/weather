@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "A_list_own",
+      "http": 200,
+      "success": true,
+      "code": 200,
+      "message": "success"
+    },
+    {
+      "name": "A_list_B",
+      "http": 200,
+      "success": false,
+      "code": 403,
+      "message": "无权访问其他租户 API Key"
+    },
+    {
+      "name": "A_get_B_key",
+      "http": 200,
+      "success": false,
+      "code": 404,
+      "message": "API Key 不存在"
+    },
+    {
+      "name": "A_delete_B_key",
+      "http": 200,
+      "success": false,
+      "code": 404,
+      "message": "API Key 不存在"
+    }
+  ],
+  "created": {
+    "a_tenant": 3,
+    "b_id": 2,
+    "b_tenant": 4,
+    "a_id": 1
+  }
+}

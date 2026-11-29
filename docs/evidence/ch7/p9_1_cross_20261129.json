@@ -1,0 +1,37 @@
+[
+  {
+    "name": "plan_get_B_by_A",
+    "http": 200,
+    "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":\"2026-11-29T06:54:01\",\"createdAt\":\"2026-11-29T06:54:01\",\"errorMsg\":null,\"id\":90,\"paramsJson\":\"{\\\"uavLi"
+  },
+  {
+    "name": "plan_mission_B_by_A",
+    "http": 200,
+    "body": "{\"code\":200,\"data\":{\"createdAt\":\"2026-11-29T06:54:01\",\"id\":83,\"overallScore\":null,\"scheduleJson\":\"{\\\"routes\\\":[{\\\"waypoints\\\":[[30.75,104.15],[30.61,104.01],[30"
+  },
+  {
+    "name": "obs_get_B_by_A",
+    "http": 200,
+    "body": "{\"code\":200,\"data\":{\"actualPathJson\":\"[]\",\"assimilationFeedbackJson\":\"{}\",\"createdAt\":\"2026-11-29T06:54:12.651684332\",\"dataQuality\":0.0,\"id\":2,\"plannedPathJson\""
+  },
+  {
+    "name": "assim_get_B_by_A",
+    "http": 200,
+    "body": "{\"code\":200,\"data\":{\"algorithmType\":\"3DVAR\",\"completedAt\":\"2026-11-29T06:54:15.193347067\",\"createdAt\":\"2026-11-29T06:54:12.694594161\",\"errorMsg\":null,\"id\":2,\"pa"
+  },
+  {
+    "name": "assim_cancel_B_by_A",
+    "http": 200,
+    "body": "{\"code\":1000,\"data\":null,\"message\":\"非法状态转换: SUCCESS -> CANCELLED\",\"requestId\":null,\"success\":false,\"timestamp\":1795935264678}"
+  },
+  {
+    "name": "obs_status_B_by_A",
+    "http": 200,
+    "body": "{\"code\":200,\"data\":{\"actualPathJson\":\"[]\",\"assimilationFeedbackJson\":\"{}\",\"createdAt\":\"2026-11-29T06:54:12.651684332\",\"dataQuality\":0.0,\"id\":2,\"plannedPathJson\""
+  },
+  {
+    "name": "plan_cancel_B_by_A",
+    "http": 200,
+    "body": "{\"code\":3000,\"data\":null,\"message\":\"任务不存在\",\"requestId\":null,\"success\":false,\"timestamp\":1795935264723}"
+  }
+]
