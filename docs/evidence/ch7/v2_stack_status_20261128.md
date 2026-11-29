@@ -236,3 +236,9 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - 同一 taskId `ab55966b86d74b8aa7c7c80516df64db` 在 planning-api 与 algorithm-engine 各命中 1 条；按日志行文本检索，不记录原始请求体。
 - 限制：Promtail 未做 JSON 解析（避免纯文本丢行）；未设 retention。证据 `p6_loki_20261129.md`。
 - Alertmanager 失败演练复跑：失败计数 15→22，自监控规则 firing（value≈7.37），接收器恢复后通知送达（P6Recovery2 收到）。
+
+
+## Loki retention 与看板 taskId（2026-11-29）
+
+- Loki retention=168h（1w），compactor 已启用并 ACTIVE；`/config` 已确认生效；实际删除需等待 compactor 周期与 >7d 数据，未观察到物理删除。
+- Grafana 日志看板新增 `taskId` 变量；浏览器打开带 `var-taskId=ab55966b86d74b8aa7c7c80516df64db` 可看到该任务日志，截图 `frontend_probe/p6_loki_dashboard_taskid.png`。
