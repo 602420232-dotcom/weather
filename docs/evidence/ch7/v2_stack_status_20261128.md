@@ -297,3 +297,10 @@ docker compose -p uav-platform-v2 -f docker-compose.yml up -d --no-deps console
 - P7-4 修复租户/实验 500、springdoc 降级 404、deploy seed 无警告；前端 11 页冒烟无错误。
 - P7-5：5 并发 31.1s / 10 并发 53.5s，15/15 SUCCESS；Kafka lag=0。
 - **P8 规划**：`D:\weather\docsc_P8任务规划_20261129.md`（多租户 E2E、容量边界、运维自动化、交付准备）。
+
+
+## P8-1 多租户 E2E（2026-11-29）
+
+- 修复 Experiment 租户写入/列表过滤/详情校验；Tenant 列表/详情按 X-Tenant-Id 过滤。
+- A/B 租户 API 隔离通过（实验、租户列表互不串；跨租户详情 404）；租户 UI 4 页无错误，请求携带 X-Tenant-Id。
+- 证据：`p8_1_tenant_e2e_20261129.md`、`p8_1_tenant_isolation_20261129.json`、`frontend_probe/p8_tenant_ui_smoke.json`。

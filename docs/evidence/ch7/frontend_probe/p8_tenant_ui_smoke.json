@@ -1,0 +1,79 @@
+{
+  "user": "p8ta_a_143627",
+  "tenantHeaders": [
+    {
+      "url": "http://localhost:3002/api/v1/system/config/demo-mode",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/system/config/demo-mode",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/dashboard/global",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/dashboard/api-ops",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/dashboard/research",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/system/config/demo-mode",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/system/config/demo-mode",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/dashboard/global",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/dashboard/api-ops",
+      "tenant": "1"
+    },
+    {
+      "url": "http://localhost:3002/api/v1/dashboard/research",
+      "tenant": "1"
+    }
+  ],
+  "pages": [
+    {
+      "name": "dashboard",
+      "path": "/dashboard",
+      "url": "http://localhost:3002/dashboard",
+      "errors": [],
+      "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | API 运营管理 | API 运营管理 | 首页 | / | 仪表盘 | 切换模块 |  开发环境 | 演示模式 | 关 | p8tenantA143627 | p8ta_a_143627 | 2 | 总租户数 | 0 | 有效 API Key | 0 | 今日总调用量 | ",
+      "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p8_tenant_dashboard.png"
+    },
+    {
+      "name": "weather",
+      "path": "/weather",
+      "url": "http://localhost:3002/weather",
+      "errors": [],
+      "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 首页 | / | 气象数据 | 切换模块 |  开发环境 | 演示模式 | 关 | p8tenantA143627 | p8ta_a_1436",
+      "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p8_tenant_weather.png"
+    },
+    {
+      "name": "observation",
+      "path": "/observation",
+      "url": "http://localhost:3002/observation",
+      "errors": [],
+      "text": "UAV Platform | 运营模式 | 仪表盘 | 业务服务 | 业务服务 | 气象数据 | 路径规划 | 数据同化 | 风险/适航 | 观测决策 | UTM 管理 | API 运营管理 | API 运营管理 | 首页 | / | 观测决策 | 切换模块 |  开发环境 | 演示模式 | 关 | p8tenantA143627 | p8ta_a_1436",
+      "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p8_tenant_observation.png"
+    },
+    {
+      "name": "experiments",
+      "path": "/research/experiments",
+      "url": "http://localhost:3002/research/experiments",
+      "errors": [],
+      "text": "科研平台 | 科研沙箱 | 算法实验室 | 实验管理 | 报告中心 | WRF分析 | 数据源: 模拟数据 | 返回控制台 | 0 | 总实验数 | 2 | 运行中 | 0 | 已完成 | 0 | 失败 | 状态筛选 | 至 | 搜索 | 重置 | 对比 (0) | \t | 实验名称 | \t | 算法名称 | \t | 分类 | \t | 状态 | \t | 执行",
+      "screenshot": "D:/Developer/workplace/py/iteam/trae/docs/evidence/ch7/frontend_probe/p8_tenant_experiments.png"
+    }
+  ]
+}

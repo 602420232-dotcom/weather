@@ -1,0 +1,83 @@
+{
+  "tenants": [
+    {
+      "key": "A",
+      "id": 1,
+      "name": "p8tenantA143627"
+    },
+    {
+      "key": "B",
+      "id": 2,
+      "name": "p8tenantB143627"
+    }
+  ],
+  "users": [
+    {
+      "key": "A",
+      "name": "p8ta_a_143627"
+    },
+    {
+      "key": "B",
+      "name": "p8ta_b_143627"
+    }
+  ],
+  "experiments": {
+    "A": [
+      {
+        "id": 1,
+        "name": "exp-A-1-143627"
+      },
+      {
+        "id": 2,
+        "name": "exp-A-2-143627"
+      }
+    ],
+    "B": [
+      {
+        "id": 3,
+        "name": "exp-B-1-143627"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "tenant": "A",
+      "experiments": [
+        "exp-A-1-143627",
+        "exp-A-2-143627"
+      ],
+      "only_own": true,
+      "has_own": true,
+      "count": 2
+    },
+    {
+      "tenant": "A-tenants",
+      "experiments": "1",
+      "only_own": true,
+      "has_own": true,
+      "count": 1
+    },
+    {
+      "tenant": "B",
+      "experiments": [
+        "exp-B-1-143627"
+      ],
+      "only_own": true,
+      "has_own": true,
+      "count": 1
+    },
+    {
+      "tenant": "B-tenants",
+      "experiments": "2",
+      "only_own": true,
+      "has_own": true,
+      "count": 1
+    }
+  ],
+  "cross_detail": {
+    "http": 200,
+    "code": 404,
+    "message": "实验不存在: 3",
+    "success": false
+  }
+}
