@@ -1,29 +1,29 @@
 {
-  "timestamp": "2026-11-29T13:53:22+08:00",
+  "timestamp": "2026-11-29T14:15:16+08:00",
   "admin": {
+    "permissions": 107,
     "roles": [
       "SUPER_ADMIN",
       "ADMIN",
       "OPERATOR",
       "USER"
-    ],
-    "permissions": 107
+    ]
   },
   "roles": [
     {
+      "role": "TENANT_ADMIN",
+      "user": "p7t_tenant_admin_7788",
+      "permissions": 92
+    },
+    {
       "role": "OBSERVER",
-      "user": "p7t_observer_8803",
-      "permissions": 37
+      "user": "p7t_observer_2354",
+      "permissions": 33
     },
     {
       "role": "OPERATOR",
-      "user": "p7t_operator_3629",
+      "user": "p7t_operator_4202",
       "permissions": 77
-    },
-    {
-      "role": "TENANT_ADMIN",
-      "user": "p7t_tenant_admin_8058",
-      "permissions": 92
     }
   ],
   "cases": [
@@ -41,7 +41,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026-11-29T05:53:10.059723501\",\"errorMsg\":null,\"id\":48,\"paramsJs"
+      "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026-11-29T06:14:58.79974916\",\"errorMsg\":null,\"id\":52,\"paramsJso"
     },
     {
       "name": "operator_mission",
@@ -49,7 +49,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026-11-29T05:53:10.081693906\",\"errorMsg\":null,\"id\":49,\"paramsJs"
+      "body": "{\"code\":200,\"data\":{\"algorithmType\":\"VRPTW\",\"completedAt\":null,\"createdAt\":\"2026-11-29T06:14:58.835272292\",\"errorMsg\":null,\"id\":53,\"paramsJs"
     },
     {
       "name": "operator_weather_write",
@@ -57,7 +57,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":{\"altitude\":null,\"cloudCover\":45.15708452088071,\"createdAt\":\"2026-11-29T05:52:03.689511248\",\"forecastTime\":\"2026-11-29T05"
+      "body": "{\"code\":200,\"data\":{\"altitude\":null,\"cloudCover\":48.72611032537709,\"createdAt\":\"2026-11-29T06:07:56.868447238\",\"forecastTime\":\"2026-11-29T06"
     },
     {
       "name": "operator_risk_write",
@@ -65,7 +65,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":{\"createdAt\":\"2026-11-29T05:53:10.11569169\",\"factorsJson\":\"{\\\"terrainScore\\\":16,\\\"weatherScore\\\":31,\\\"missionType\\\":null,"
+      "body": "{\"code\":200,\"data\":{\"createdAt\":\"2026-11-29T06:14:58.908301017\",\"factorsJson\":\"{\\\"terrainScore\\\":24,\\\"weatherScore\\\":45,\\\"missionType\\\":null"
     },
     {
       "name": "operator_algorithms",
@@ -81,7 +81,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931590149}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932898958}"
     },
     {
       "name": "operator_tracking_conflicts",
@@ -89,7 +89,23 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931590201}"
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795932898980}"
+    },
+    {
+      "name": "tenant_tenants",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[],\"size\":10,\"total\":0},\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":"
+    },
+    {
+      "name": "tenant_experiments",
+      "method": "GET",
+      "status": 200,
+      "expected": "200",
+      "pass": true,
+      "body": "{\"code\":200,\"data\":{\"current\":1,\"pages\":0,\"records\":[],\"size\":10,\"total\":0},\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":"
     },
     {
       "name": "tenant_algorithms",
@@ -113,7 +129,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931590255}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932899092}"
     },
     {
       "name": "observer_weather_read",
@@ -121,7 +137,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":[{\"altitude\":null,\"cloudCover\":78.08254711513855,\"createdAt\":\"2026-11-29T05:52:04.248333674\",\"forecastTime\":\"2026-11-29T0"
+      "body": "{\"code\":200,\"data\":[{\"altitude\":null,\"cloudCover\":37.750331312376375,\"createdAt\":\"2026-11-29T06:07:58.012109427\",\"forecastTime\":\"2026-11-29T"
     },
     {
       "name": "observer_assim_tasks",
@@ -137,7 +153,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931593672}"
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795932903708}"
     },
     {
       "name": "observer_utm_airspaces",
@@ -145,7 +161,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931593691}"
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795932903725}"
     },
     {
       "name": "observer_flight_plans",
@@ -153,7 +169,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931593707}"
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795932903744}"
     },
     {
       "name": "observer_utm_conflicts",
@@ -161,7 +177,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795931593724}"
+      "body": "{\"code\":200,\"data\":[],\"message\":\"success\",\"requestId\":null,\"success\":true,\"timestamp\":1795932903760}"
     },
     {
       "name": "observer_planning_tasks",
@@ -169,7 +185,7 @@
       "status": 200,
       "expected": "200",
       "pass": true,
-      "body": "{\"code\":200,\"data\":[{\"algorithmType\":\"VRPTW\",\"completedAt\":\"2026-11-29T05:53:10\",\"createdAt\":\"2026-11-29T05:53:10\",\"errorMsg\":null,\"id\":49,\""
+      "body": "{\"code\":200,\"data\":[{\"algorithmType\":\"VRPTW\",\"completedAt\":\"2026-11-29T06:14:59\",\"createdAt\":\"2026-11-29T06:14:59\",\"errorMsg\":null,\"id\":53,\""
     },
     {
       "name": "observer_platform_403",
@@ -177,7 +193,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931593770}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932903892}"
     },
     {
       "name": "observer_weather_403",
@@ -185,7 +201,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931593783}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932903907}"
     },
     {
       "name": "observer_risk_403",
@@ -193,7 +209,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931593800}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932903926}"
     },
     {
       "name": "observer_assim_403",
@@ -201,7 +217,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931593812}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932903942}"
     },
     {
       "name": "observer_observation_403",
@@ -209,7 +225,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931593823}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932903959}"
     },
     {
       "name": "observer_utm_403",
@@ -217,7 +233,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931593838}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932903971}"
     },
     {
       "name": "observer_planning_403",
@@ -225,7 +241,7 @@
       "status": 403,
       "expected": "403",
       "pass": true,
-      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795931593851}"
+      "body": "{\"code\":403,\"data\":null,\"message\":\"无权限访问该资源\",\"requestId\":null,\"success\":false,\"timestamp\":1795932903986}"
     },
     {
       "name": "no_token_planning",
@@ -248,7 +264,7 @@
       "permissions_before": 107,
       "permissions_after_run1": 107,
       "permissions_after_run2": 107,
-      "grants_before": 336,
+      "grants_before": 332,
       "grants_after_run1": 332,
       "grants_after_run2": 332,
       "pass": true
