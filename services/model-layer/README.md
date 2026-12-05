@@ -58,5 +58,5 @@ docker exec trae-uav-model-engine sh -c 'cd /tmp/ml && python3 tests/test_model_
 ## 溯源
 
 - 原路径：`D:\weather\model-layer`（2026-11-28）
-- 原始快照：`D:\weather\platform_snapshot`（2026-10-25，`b6de08c` / 子模块 `81921b3`）不包含本目录（当时未入仓）
+- 原始快照：`D:\weather\platform_snapshot`（2026-10-25，`c4e50a6` / 子模块 `81921b3`）不包含本目录（当时未入仓）
 - 论文相关：`docs/42_模型层落地记录`（原声称"已落地"），本次落地是把它变成**可核验的仓库资产**

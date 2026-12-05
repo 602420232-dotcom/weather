@@ -34,7 +34,7 @@ cd trae
 git submodule update --init --recursive   # uav-platform-v2
 ```
 
-> 必须包含 2026-11-28 的修复提交：`217208e`（网关路由/compose JWT）、`cfeb4ad`（demo 登录/网关 /api/auth）、
+> 必须包含 2026-11-28 的修复提交：`143638e`（网关路由/compose JWT）、`374ebd9`（demo 登录/网关 /api/auth）、
 > 以及 `uav-platform-v2/scripts/init-db.sql` 的补库提交。旧 tag 镜像（ghcr 上 6 月构建）**不含这些修复**。
 
 ---
@@ -220,7 +220,7 @@ server {
 ## 13. 与"论文复现"相关的说明
 
 - 本手册只覆盖**能跑起来**；论文用的**算法链路**（σ 场 → 选点 → 航线）还需要数据与接口对齐，见 `D:\weather\docs\134`。
-- 冻结代码基线是 `D:\weather\platform_snapshot\`（2026-10-25，`b6de08c` / 子模块 `81921b3`），服务器部署请用 git 仓库而不是快照。
+- 冻结代码基线是 `D:\weather\platform_snapshot\`（2026-10-25，`c4e50a6` / 子模块 `81921b3`），服务器部署请用 git 仓库而不是快照。
 
 ## 14. Linux 部署演练（WSL Ubuntu-24.04，2026-11-28）
 

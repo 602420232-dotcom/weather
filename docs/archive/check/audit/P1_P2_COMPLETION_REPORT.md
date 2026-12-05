@@ -519,7 +519,7 @@ kubectl apply -f deployments/kubernetes/monitoring.yml
 ### Git提交
 
 ```
-commit e41aa50
+commit 34b05c2
 feat: 完成P1任务 - Flutter Token刷新 + K8s Secrets + CI/CD增强
 
 P1任务完成:

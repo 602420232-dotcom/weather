@@ -179,7 +179,7 @@ kubectl create secret generic elasticsearch-secrets \
 ---
 
 **审计任务状态**: ✅ **已完成**  
-**Git 提交**: `0e8d7b6`  
+**Git 提交**: `d473e3d`  
 **安全评级**: 🟢 **已满足安全要求**
 
 ---

@@ -12,7 +12,7 @@
 |------|----|
 | 远程仓库 | `git@github.com:602420232-dotcom/weather.git` |
 | 本地当前分支 | `main` |
-| 本地 HEAD | `8fa0a1c` |
+| 本地 HEAD | `169b9ef` |
 | 远程分支 | `origin/main`, `origin/chenlingqian`, `origin/master`, `origin/fix/deploy-bugs` |
 
 ---
@@ -22,21 +22,21 @@
 **结论：本地 `main` 领先于 `origin/main` 共 4 个提交。**
 
 ```
-8fa0a1c (HEAD -> main) fix: 修复测试配置文件中的未知属性问题
-40949ed fix: 修复UAV配置属性问题
-5268ad7 fix: 修复application.yml中文乱码问题
-47fc8a4 fix: 统一JWT配置前缀为uav.jwt
-60344a9 (origin/main, origin/HEAD) fix: 修复 CI/CD 构建缺少环境变量的问题
+169b9ef (HEAD -> main) fix: 修复测试配置文件中的未知属性问题
+550d8f8 fix: 修复UAV配置属性问题
+310739b fix: 修复application.yml中文乱码问题
+ca021d1 fix: 统一JWT配置前缀为uav.jwt
+eaf38ed (origin/main, origin/HEAD) fix: 修复 CI/CD 构建缺少环境变量的问题
 ```
 
 ### 本地领先提交详情
 
 | 提交 | 描述 |
 |------|------|
-| `8fa0a1c` | 修复测试配置文件中的未知属性问题 |
-| `40949ed` | 修复UAV配置属性问题 |
-| `5268ad7` | 修复application.yml中文乱码问题 |
-| `47fc8a4` | 统一JWT配置前缀为uav.jwt |
+| `169b9ef` | 修复测试配置文件中的未知属性问题 |
+| `550d8f8` | 修复UAV配置属性问题 |
+| `310739b` | 修复application.yml中文乱码问题 |
+| `ca021d1` | 统一JWT配置前缀为uav.jwt |
 
 ---
 
@@ -76,7 +76,7 @@
 
 | 属性 | 值 |
 |------|----|
-| 提交 | `632edb0` |
+| 提交 | `936d0e2` |
 | 描述 | `fix: disable PathPlanningIntegrationTest due to CommonSecurityConfig permission changes` |
 | 上游 | `origin/main` |
 
@@ -100,7 +100,7 @@
 
 | 属性 | 值 |
 |------|----|
-| 提交 | `a283bf8` |
+| 提交 | `6f58800` |
 | 描述 | `init one` |
 | 与 main 差异 | 大量 |
 
